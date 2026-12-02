@@ -1,0 +1,18 @@
+<!-- @dsCard group="Feedback" height=104 subtitle="seis tons, com e sem ponto" -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Badge</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var DS = window.DS, h = React.createElement;
+  var items = [['neutral', 'Rascunho'], ['primary', 'Novo'], ['success', 'Aprovado'], ['warning', 'Pendente'], ['danger', 'Atrasado'], ['info', 'Em análise']];
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { className: 'ds-demo' },
+      h('div', { className: 'ds-demo__row' }, items.map(function (it) { return h(DS.Badge, { key: it[0], tone: it[0] }, it[1]); })),
+      h('div', { className: 'ds-demo__row' }, items.map(function (it) { return h(DS.Badge, { key: it[0], tone: it[0], dot: true }, it[1]); }))
+    )
+  );
+</script>
+</body>
+</html>

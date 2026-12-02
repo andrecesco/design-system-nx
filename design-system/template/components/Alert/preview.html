@@ -1,0 +1,23 @@
+<!-- @dsCard group="Feedback" height=448 subtitle="info, success, warning, danger" -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Alert</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var DS = window.DS, h = React.createElement;
+  function noop() {}
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { className: 'ds-demo', style: { maxWidth: 640 } },
+      h(DS.Alert, { tone: 'info', title: 'Importação em andamento', onClose: noop }, 'Isso pode levar alguns minutos. Você pode continuar usando o sistema.'),
+      h(DS.Alert, { tone: 'success', title: 'Cliente cadastrado', onClose: noop }, 'Maria Souza já aparece na lista de clientes.'),
+      h(DS.Alert, {
+        tone: 'warning', title: 'Certificado vence em 7 dias',
+        actions: [h(DS.Button, { key: 1, size: 'sm', variant: 'secondary' }, 'Renovar agora')]
+      }, 'Sem a renovação, a emissão de notas para no dia 08/12/2026.'),
+      h(DS.Alert, { tone: 'danger', title: 'Não foi possível salvar' }, 'A conexão caiu. Suas alterações estão guardadas neste navegador; tente de novo em instantes.')
+    )
+  );
+</script>
+</body>
+</html>

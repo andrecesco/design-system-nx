@@ -1,0 +1,39 @@
+<!-- @dsCard group="Layout" height=280 subtitle="outlined e elevated" -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Card</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var DS = window.DS, h = React.createElement;
+  var num = { font: '700 30px/38px var(--font-sans)', letterSpacing: '-0.01em', fontVariantNumeric: 'tabular-nums', margin: '0 0 4px' };
+  var meta = { margin: 0, color: 'var(--text-secondary)' };
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { className: 'ds-demo' },
+      h('div', { className: 'ds-demo__grid' },
+        h(DS.Card, {
+          title: 'Saldo disponível',
+          subtitle: 'Atualizado há 5 minutos',
+          headerAction: h(DS.Badge, { tone: 'success', dot: true }, 'Ativa'),
+          actions: [
+            h(DS.Button, { key: 1, variant: 'ghost', size: 'sm' }, 'Extrato'),
+            h(DS.Button, { key: 2, size: 'sm' }, 'Transferir')
+          ]
+        },
+          h('p', { style: num }, 'R$ 248.310,72'),
+          h('p', { style: meta }, '+2,4% em relação ao mês anterior')
+        ),
+        h(DS.Card, {
+          variant: 'elevated',
+          title: 'Relatório mensal',
+          subtitle: 'Novembro de 2026',
+          actions: [h(DS.Button, { key: 1, variant: 'secondary', size: 'sm' }, 'Baixar PDF')]
+        },
+          h('p', { style: { margin: 0 } }, 'O relatório consolidado de todas as carteiras está pronto para revisão.')
+        )
+      )
+    )
+  );
+</script>
+</body>
+</html>

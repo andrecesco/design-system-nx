@@ -1,0 +1,21 @@
+<!-- @dsCard group="Formulários" height=216 subtitle="padrão, erro e desabilitado" -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Input</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var DS = window.DS, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { className: 'ds-demo' },
+      h('div', { className: 'ds-demo__grid' },
+        h(DS.Input, { label: 'Nome completo', placeholder: 'Ex.: Maria Souza', helperText: 'Como aparece no documento.', required: true }),
+        h(DS.Input, { label: 'CPF', defaultValue: '123.456.789-0', error: 'CPF inválido. Confira os 11 dígitos.', required: true }),
+        h(DS.Input, { label: 'E-mail', type: 'email', defaultValue: 'maria@empresa.com.br', helperText: 'Usado para enviar relatórios.' }),
+        h(DS.Input, { label: 'Código do cliente', defaultValue: 'CLI-000184', disabled: true, helperText: 'Gerado automaticamente.' })
+      )
+    )
+  );
+</script>
+</body>
+</html>

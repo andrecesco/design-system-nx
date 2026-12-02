@@ -1,0 +1,36 @@
+<!-- @dsCard group="Ações" height=264 subtitle="primary, secondary, ghost, danger · sm, md, lg · estados" -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Button</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var DS = window.DS, h = React.createElement;
+  function Row(label, kids) {
+    return h('div', { style: { display: 'flex', flexDirection: 'column', gap: 8 } },
+      h('p', { className: 'ds-demo__label' }, label),
+      h('div', { className: 'ds-demo__row' }, kids));
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { className: 'ds-demo' },
+      Row('Variantes', [
+        h(DS.Button, { key: 1, variant: 'primary' }, 'Salvar alterações'),
+        h(DS.Button, { key: 2, variant: 'secondary' }, 'Cancelar'),
+        h(DS.Button, { key: 3, variant: 'ghost' }, 'Ver detalhes'),
+        h(DS.Button, { key: 4, variant: 'danger' }, 'Excluir cliente')
+      ]),
+      Row('Tamanhos', [
+        h(DS.Button, { key: 1, size: 'sm' }, 'Pequeno'),
+        h(DS.Button, { key: 2, size: 'md' }, 'Médio'),
+        h(DS.Button, { key: 3, size: 'lg' }, 'Grande')
+      ]),
+      Row('Estados', [
+        h(DS.Button, { key: 1, loading: true }, 'Gerando…'),
+        h(DS.Button, { key: 2, disabled: true }, 'Desabilitado'),
+        h(DS.Button, { key: 3, variant: 'secondary', disabled: true }, 'Desabilitado')
+      ])
+    )
+  );
+</script>
+</body>
+</html>

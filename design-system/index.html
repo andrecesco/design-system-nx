@@ -1,0 +1,1162 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Guia de design system para os sistemas Nexus com tokens, acessibilidade e modelos DEV e HML."
+    />
+    <title>Design system · Sistemas Nexus</title>
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="guide.css" />
+    <script src="guide.js" defer></script>
+  </head>
+  <body>
+    <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-grid" viewBox="0 0 24 24">
+        <rect x="4" y="4" width="6" height="6" rx="1" />
+        <rect x="14" y="4" width="6" height="6" rx="1" />
+        <rect x="4" y="14" width="6" height="6" rx="1" />
+        <rect x="14" y="14" width="6" height="6" rx="1" />
+      </symbol>
+      <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h16m-4-4 4 4-4 4M20 16H4m4-4-4 4 4 4" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16M8 15l4-5 3 2 5-6" /></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+      <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10m-7 6h4" /></symbol>
+      <symbol id="i-sort" viewBox="0 0 24 24"><path d="M12 5v14m-5-5 5 5 5-5" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6" /></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="m14 6 4 4M4 20l4.5-1 11-11a2.8 2.8 0 0 0-4-4l-11 11z" /></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v7m4-7v7" /></symbol>
+    </svg>
+
+    <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+    <header class="guide-header">
+      <div class="guide-width topbar">
+        <a href="#inicio" class="guide-brand"
+          ><img src="../../src/assets/images/logo.png" alt="Nexus Investimentos" width="104" height="37" /><span
+            >Sistemas</span
+          ></a
+        >
+        <nav aria-label="Seções do guia">
+          <a href="#tokens">Tokens</a><a href="#ambientes">Ambientes</a><a href="#fundamentos">Fundamentos</a
+          ><a href="#componentes">Componentes</a><a href="#acessibilidade">Acessibilidade</a
+          ><a href="#acessibilidade">Acessibilidade</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo" class="guide-width">
+      <section id="inicio" class="hero" aria-labelledby="guide-title">
+        <div class="hero-copy">
+          <p class="hero-label">Sistemas Nexus · Guia visual</p>
+          <h1 id="guide-title">Design system</h1>
+          <p>Padrões de ambiente, componentes e acessibilidade para as interfaces Nexus.</p>
+          <div class="hero-links">
+            <a class="hero-link" href="#telas">Ver modelos DEV, HML e PRD <span aria-hidden="true">↗</span></a
+            ><a class="hero-link" href="design-system.md">Ler em Markdown</a>
+          </div>
+        </div>
+        <svg class="hero-art" viewBox="0 0 610 345" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <pattern id="grid" width="41" height="41" patternUnits="userSpaceOnUse">
+              <path d="M41 0H0v41" fill="none" stroke="#b9d5fd" stroke-opacity=".17" />
+            </pattern>
+            <linearGradient id="area" x2="0" y2="1" gradientUnits="objectBoundingBox">
+              <stop stop-color="#77baf3" stop-opacity=".45" />
+              <stop offset="1" stop-color="#77baf3" stop-opacity=".02" />
+            </linearGradient>
+            <linearGradient id="line">
+              <stop stop-color="#7db8f3" stop-opacity=".2" />
+              <stop offset="1" stop-color="#acdfff" />
+            </linearGradient>
+          </defs>
+          <path fill="url(#grid)" d="M70 0h540v345H70z" />
+          <path fill="url(#area)" d="M10 300 92 266l63 11 65-65 55 19 64-52 61 16 61-83 54 23 75-86 20 6v290H10z" />
+          <path
+            fill="none"
+            stroke="#64d1bf"
+            stroke-opacity=".7"
+            stroke-width="2"
+            stroke-dasharray="6 8"
+            d="m60 310 96-67 70 11 59-42 59 17 72-44 54 12 57-44 83-16"
+          />
+          <path
+            fill="none"
+            stroke="url(#line)"
+            stroke-width="3"
+            d="M10 300 92 266l63 11 65-65 55 19 64-52 61 16 61-83 54 23 75-86 20 6"
+          />
+          <circle cx="461" cy="112" r="5" fill="#b9e5ff" />
+          <circle cx="590" cy="49" r="6" fill="#ccecff" />
+        </svg>
+      </section>
+
+      <section id="tokens" class="guide-section" aria-labelledby="token-title">
+        <div class="spec-panel token-intro">
+          <div>
+            <h2 id="token-title">O que é um token?</h2>
+            <p>
+              Um token é um nome reutilizável para uma decisão de design. Ele indica a função de um valor, como a cor da
+              ação principal, o espaçamento entre campos ou a altura de uma linha.
+            </p>
+          </div>
+          <div class="token-example">
+            <code>--nx-brand</code><span>Ação principal</span
+            ><strong>DEV <code>#6A2C91</code> · HML <code>#12664B</code> · PRD <code>#1D3660</code></strong>
+          </div>
+          <p>
+            Use o token pelo nome no componente. O tema aplica o valor do ambiente. Espaçamentos e tamanhos também têm
+            nomes, como <code>--nx-space-4</code> para 16 px. <a href="tokens.css">Arquivo de tokens CSS</a>.
+          </p>
+        </div>
+      </section>
+
+      <section id="ambientes" class="guide-section" aria-labelledby="environment-title">
+        <div class="section-heading">
+          <h2 id="environment-title">Cores por ambiente</h2>
+          <p>Roxo em desenvolvimento, verde em homologação e azul Nexus em produção.</p>
+        </div>
+        <div class="environment-grid">
+          <article class="environment-card" data-environment="dev">
+            <div class="environment-head"><strong>DEV</strong><span>Desenvolvimento</span></div>
+            <dl>
+              <div>
+                <dt>
+                  Ação principal<small><code>--nx-brand</code></small>
+                </dt>
+                <dd><span style="--swatch: #6a2c91" aria-hidden="true"></span><code>#6A2C91</code></dd>
+              </div>
+              <div>
+                <dt>
+                  Hover da ação<small><code>--nx-brand-hover</code></small>
+                </dt>
+                <dd><span style="--swatch: #59227d" aria-hidden="true"></span><code>#59227D</code></dd>
+              </div>
+              <div>
+                <dt>
+                  Ação pressionada<small><code>--nx-brand-pressed</code></small>
+                </dt>
+                <dd><span style="--swatch: #471969" aria-hidden="true"></span><code>#471969</code></dd>
+              </div>
+              <div>
+                <dt>
+                  Link / foco<small><code>--nx-link / --nx-focus</code></small>
+                </dt>
+                <dd><span style="--swatch: #702d9c" aria-hidden="true"></span><code>#702D9C</code></dd>
+              </div>
+              <div>
+                <dt>
+                  Menu e cabeçalho<small><code>--nx-menu</code></small>
+                </dt>
+                <dd><span style="--swatch: #342048" aria-hidden="true"></span><code>#342048</code></dd>
+              </div>
+              <div>
+                <dt>
+                  Item ativo do menu<small><code>--nx-menu-active</code></small>
+                </dt>
+                <dd><span style="--swatch: #5a3379" aria-hidden="true"></span><code>#5A3379</code></dd>
+              </div>
+              <div>
+                <dt>
+                  Fundo da página<small><code>--nx-canvas</code></small>
+                </dt>
+                <dd><span style="--swatch: #f7f2fa" aria-hidden="true"></span><code>#F7F2FA</code></dd>
+              </div>
+              <div>
+                <dt>
+                  Seleção em superfície clara<small><code>--nx-selected</code></small>
+                </dt>
+                <dd><span style="--swatch: #ede1f6" aria-hidden="true"></span><code>#EDE1F6</code></dd>
+              </div>
+            </dl>
+            <a href="#modelo-dev">Ver modelo DEV</a>
+          </article>
+          <article class="environment-card" data-environment="hml">
+            <div class="environment-head"><strong>HML</strong><span>Homologação</span></div>
+            <dl>
+              <div>
+                <dt>
+                  Ação principal<small><code>--nx-brand</code></small>
+                </dt>
+                <dd><span style="--swatch: #12664b" aria-hidden="true"></span><code>#12664B</code></dd>
+              </div>
+              <div>
+                <dt>
+                  Hover da ação<small><code>--nx-brand-hover</code></small>
+                </dt>
+                <dd><span style="--swatch: #0e543d" aria-hidden="true"></span><code>#0E543D</code></dd>
+              </div>
+              <div>
+                <dt>
+                  Ação pressionada<small><code>--nx-brand-pressed</code></small>
+                </dt>
+                <dd><span style="--swatch: #0a4532" aria-hidden="true"></span><code>#0A4532</code></dd>
+              </div>
+              <div>
+                <dt>
+                  Link / foco<small><code>--nx-link / --nx-focus</code></small>
+                </dt>
+                <dd><span style="--swatch: #13694d" aria-hidden="true"></span><code>#13694D</code></dd>
+              </div>
+              <div>
+                <dt>
+                  Menu e cabeçalho<small><code>--nx-menu</code></small>
+                </dt>
+                <dd><span style="--swatch: #14392c" aria-hidden="true"></span><code>#14392C</code></dd>
+              </div>
+              <div>
+                <dt>
+                  Item ativo do menu<small><code>--nx-menu-active</code></small>
+                </dt>
+                <dd><span style="--swatch: #1b5a42" aria-hidden="true"></span><code>#1B5A42</code></dd>
+              </div>
+              <div>
+                <dt>
+                  Fundo da página<small><code>--nx-canvas</code></small>
+                </dt>
+                <dd><span style="--swatch: #f0f7f3" aria-hidden="true"></span><code>#F0F7F3</code></dd>
+              </div>
+              <div>
+                <dt>
+                  Seleção em superfície clara<small><code>--nx-selected</code></small>
+                </dt>
+                <dd><span style="--swatch: #e0f0e7" aria-hidden="true"></span><code>#E0F0E7</code></dd>
+              </div>
+            </dl>
+            <a href="#modelo-hml">Ver modelo HML</a>
+          </article>
+          <article class="environment-card" data-environment="prd">
+            <div class="environment-head"><strong>PRD</strong><span>Produção</span></div>
+            <dl>
+              <div>
+                <dt>
+                  Ação principal<small><code>--nx-brand</code></small>
+                </dt>
+                <dd><span style="--swatch: #1d3660" aria-hidden="true"></span><code>#1D3660</code></dd>
+              </div>
+              <div>
+                <dt>
+                  Hover da ação<small><code>--nx-brand-hover</code></small>
+                </dt>
+                <dd><span style="--swatch: #294979" aria-hidden="true"></span><code>#294979</code></dd>
+              </div>
+              <div>
+                <dt>
+                  Ação pressionada<small><code>--nx-brand-pressed</code></small>
+                </dt>
+                <dd><span style="--swatch: #142746" aria-hidden="true"></span><code>#142746</code></dd>
+              </div>
+              <div>
+                <dt>
+                  Link / foco<small><code>--nx-link / --nx-focus</code></small>
+                </dt>
+                <dd><span style="--swatch: #1674b4" aria-hidden="true"></span><code>#1674B4</code></dd>
+              </div>
+              <div>
+                <dt>
+                  Menu e cabeçalho<small><code>--nx-menu</code></small>
+                </dt>
+                <dd><span style="--swatch: #06253a" aria-hidden="true"></span><code>#06253A</code></dd>
+              </div>
+              <div>
+                <dt>
+                  Item ativo do menu<small><code>--nx-menu-active</code></small>
+                </dt>
+                <dd><span style="--swatch: #294979" aria-hidden="true"></span><code>#294979</code></dd>
+              </div>
+              <div>
+                <dt>
+                  Fundo da página<small><code>--nx-canvas</code></small>
+                </dt>
+                <dd><span style="--swatch: #f3f6fa" aria-hidden="true"></span><code>#F3F6FA</code></dd>
+              </div>
+              <div>
+                <dt>
+                  Seleção em superfície clara<small><code>--nx-selected</code></small>
+                </dt>
+                <dd><span style="--swatch: #e8f1fc" aria-hidden="true"></span><code>#E8F1FC</code></dd>
+              </div>
+            </dl>
+          </article>
+        </div>
+        <div class="spec-panel guide-followup">
+          <ul class="spec-list">
+            <li>
+              Use os tokens do ambiente em ações principais, links, foco, navegação e fundo da página. Use texto branco
+              sobre o menu e a ação principal.
+            </li>
+            <li>
+              Identifique o ambiente com o texto DEV, HML ou PRD no cabeçalho. Marque o item ativo do menu com cor, peso
+              do texto e uma faixa lateral em alto contraste.
+            </li>
+            <li>
+              Mantenha superfícies, tipografia e cores de estado compartilhadas. O verde de HML identifica o ambiente. O
+              texto Concluído identifica o resultado de uma operação.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="fundamentos" class="guide-section" aria-labelledby="foundation-title">
+        <div class="section-heading">
+          <h2 id="foundation-title">Fundamentos compartilhados</h2>
+          <p>Aplique as mesmas regras de leitura, hierarquia e formatação em todos os sistemas.</p>
+        </div>
+        <div class="swatches" aria-label="Cores compartilhadas">
+          <div class="swatch" style="--swatch: var(--nx-surface)">
+            <span aria-hidden="true"></span>
+            <div><strong>Superfície</strong><code>#FFFFFF</code><code>--nx-surface</code></div>
+          </div>
+          <div class="swatch" style="--swatch: var(--nx-text)">
+            <span aria-hidden="true"></span>
+            <div><strong>Texto principal</strong><code>#14233C</code><code>--nx-text</code></div>
+          </div>
+          <div class="swatch" style="--swatch: var(--nx-muted)">
+            <span aria-hidden="true"></span>
+            <div><strong>Texto auxiliar</strong><code>#4D5D73</code><code>--nx-muted</code></div>
+          </div>
+          <div class="swatch" style="--swatch: var(--nx-divider)">
+            <span aria-hidden="true"></span>
+            <div><strong>Divisor decorativo</strong><code>#D7E0EB</code><code>--nx-divider</code></div>
+          </div>
+          <div class="swatch" style="--swatch: var(--nx-control-border)">
+            <span aria-hidden="true"></span>
+            <div><strong>Borda de controle</strong><code>#74859A</code><code>--nx-control-border</code></div>
+          </div>
+        </div>
+        <div class="guide-grid">
+          <article class="spec-panel">
+            <h3>Tipografia de interface</h3>
+            <p>
+              Use Roboto com Segoe UI ou Arial como alternativas locais. Use numerais tabulares em valores e
+              quantidades.
+            </p>
+            <div class="type-sample"><span class="type-title">Transferências</span><code>32 / 40 · 700</code></div>
+            <div class="type-sample">
+              <span class="type-section">Revisão da operação</span><code>24 / 32 · 600</code>
+            </div>
+            <div class="type-sample">
+              <span class="type-card">Movimentos vinculados</span><code>18 / 24 · 600</code>
+            </div>
+            <div class="type-sample"><span class="type-body-lg">Dados da operação</span><code>16 / 24 · 400</code></div>
+            <div class="type-sample">
+              <span class="number">Valor total · R$ 48.750,00</span><code>14 / 20 · 400</code>
+            </div>
+            <div class="type-sample"><small>Data de atualização</small><code>12 / 16 · 400</code></div>
+            <p>Os pares representam tamanho e altura de linha em pixels. O último número indica o peso.</p>
+          </article>
+          <article class="spec-panel">
+            <h3>Espaçamento, forma e marca</h3>
+            <p>Use uma escala em múltiplos de 4 px.</p>
+            <div class="spacing-scale" aria-label="Escala de 4, 8, 12, 16, 24, 32 e 48 pixels">
+              <div style="--step: var(--nx-space-1)">4</div>
+              <div style="--step: var(--nx-space-2)">8</div>
+              <div style="--step: var(--nx-space-3)">12</div>
+              <div style="--step: var(--nx-space-4)">16</div>
+              <div style="--step: var(--nx-space-6)">24</div>
+              <div style="--step: var(--nx-space-8)">32</div>
+              <div style="--step: var(--nx-space-12)">48</div>
+            </div>
+            <ul class="spec-list">
+              <li>Use 8 px entre ícone e texto, 16 px entre controles e 24 px entre seções.</li>
+              <li>Use raio de 8 px em campos e botões, e de 12 px em cartões e diálogos.</li>
+              <li>
+                Use controles de 40 px no desktop, área de toque de 44 × 44 px e linhas de tabela de 48 px como base.
+              </li>
+              <li>
+                Use a marca colorida em fundo claro e a branca em fundo escuro. Preserve a proporção e mantenha 16 px de
+                respiro interno ao redor da marca em cabeçalhos, menus e telas de acesso. Use a textura institucional na
+                autenticação.
+              </li>
+            </ul>
+          </article>
+          <article class="spec-panel">
+            <h3>Estados operacionais</h3>
+            <p>
+              Exiba o texto genérico na interface. Use texto simples em tabelas e mantenha a cor como apoio visual.
+              Aplique estas combinações de texto e fundo em mensagens de feedback.
+            </p>
+            <ul class="status-spec">
+              <li>
+                <span class="state-text success">Concluído</span><code>#13604A / #E6F5EE</code><code>--nx-success</code>
+              </li>
+              <li>
+                <span class="state-text warning">Ação necessária</span><code>#805000 / #FFF2D9</code
+                ><code>--nx-warning</code>
+              </li>
+              <li><span class="state-text danger">Erro</span><code>#A61E35 / #FCE9EC</code><code>--nx-danger</code></li>
+              <li>
+                <span class="state-text info">Informação</span><code>#145487 / #E7F2FC</code><code>--nx-info</code>
+              </li>
+              <li>
+                <span class="state-text neutral">Neutro</span><code>#45566E / #EDF1F6</code><code>--nx-neutral</code>
+              </li>
+            </ul>
+          </article>
+          <article class="spec-panel">
+            <h3>Marca em fundo claro e escuro</h3>
+            <div class="brand-specimens">
+              <div>
+                <img
+                  src="../../src/assets/images/logo.png"
+                  alt="Logo Nexus na versão colorida"
+                  width="138"
+                  height="50"
+                />
+              </div>
+              <div class="brand-dark">
+                <img
+                  src="../../src/assets/images/logo-white.png"
+                  alt="Logo Nexus na versão branca"
+                  width="138"
+                  height="49"
+                />
+              </div>
+            </div>
+            <p>Use a versão apropriada ao fundo. Preserve a área de respiro em cabeçalhos, menus e telas de acesso.</p>
+          </article>
+        </div>
+        <article class="spec-panel guide-followup presentation">
+          <h3>Paleta e tipografia para apresentações</h3>
+          <p>
+            Use Poppins nas apresentações e materiais institucionais. O PDF exemplifica os tamanhos 10, 12, 13, 14, 16,
+            18 e 20. Aplique as cores principais em composições institucionais. Reserve as complementares a gráficos e
+            situações específicas com contraste validado.
+            <a href="Paleta%20e%20formata%C3%A7%C3%B5es.pdf">Paleta e Formatações.pdf</a>.
+          </p>
+          <h4>Principais</h4>
+          <ul class="palette-list">
+            <li class="palette-color">
+              <span style="--swatch: #eaded0" aria-hidden="true"></span><code>#EADED0</code>
+            </li>
+            <li class="palette-color">
+              <span style="--swatch: #c5b2a1" aria-hidden="true"></span><code>#C5B2A1</code>
+            </li>
+            <li class="palette-color">
+              <span style="--swatch: #626262" aria-hidden="true"></span><code>#626262</code>
+            </li>
+            <li class="palette-color">
+              <span style="--swatch: #06253a" aria-hidden="true"></span><code>#06253A</code>
+            </li>
+          </ul>
+          <h4>Complementares</h4>
+          <ul class="palette-list">
+            <li class="palette-color">
+              <span style="--swatch: #ffffff" aria-hidden="true"></span><code>#FFFFFF</code>
+            </li>
+            <li class="palette-color">
+              <span style="--swatch: #d6c8bc" aria-hidden="true"></span><code>#D6C8BC</code>
+            </li>
+            <li class="palette-color">
+              <span style="--swatch: #e2d9d0" aria-hidden="true"></span><code>#E2D9D0</code>
+            </li>
+            <li class="palette-color">
+              <span style="--swatch: #7f7f7f" aria-hidden="true"></span><code>#7F7F7F</code>
+            </li>
+            <li class="palette-color">
+              <span style="--swatch: #8a8a8a" aria-hidden="true"></span><code>#8A8A8A</code>
+            </li>
+            <li class="palette-color">
+              <span style="--swatch: #dbdbdb" aria-hidden="true"></span><code>#DBDBDB</code>
+            </li>
+            <li class="palette-color">
+              <span style="--swatch: #f2f2f2" aria-hidden="true"></span><code>#F2F2F2</code>
+            </li>
+            <li class="palette-color">
+              <span style="--swatch: #093757" aria-hidden="true"></span><code>#093757</code>
+            </li>
+            <li class="palette-color">
+              <span style="--swatch: #0f5f95" aria-hidden="true"></span><code>#0F5F95</code>
+            </li>
+            <li class="palette-color">
+              <span style="--swatch: #b7ddf7" aria-hidden="true"></span><code>#B7DDF7</code>
+            </li>
+            <li class="palette-color">
+              <span style="--swatch: #1f4e79" aria-hidden="true"></span><code>#1F4E79</code>
+            </li>
+            <li class="palette-color">
+              <span style="--swatch: #8faadc" aria-hidden="true"></span><code>#8FAADC</code>
+            </li>
+            <li class="palette-color">
+              <span style="--swatch: #b4c7e7" aria-hidden="true"></span><code>#B4C7E7</code>
+            </li>
+          </ul>
+        </article>
+      </section>
+
+      <section id="componentes" class="guide-section" aria-labelledby="component-title">
+        <div class="section-heading">
+          <h2 id="component-title">Componentes</h2>
+          <p>Use estes padrões em interfaces de consulta, cadastro e operação.</p>
+        </div>
+        <div class="guide-grid">
+          <article class="spec-panel">
+            <h3>Botões e campos</h3>
+            <div class="button-samples">
+              <span class="button primary">Salvar</span><span class="button secondary">Cancelar</span
+              ><span class="button destructive">Excluir</span><span class="button disabled">Salvando…</span>
+            </div>
+            <label class="field example-field"
+              ><span>Valor de saída em reais</span
+              ><span class="currency-field"
+                ><span aria-hidden="true">R$</span
+                ><input inputmode="decimal" value="48.750,00" aria-describedby="value-help" /></span
+              ><small id="value-help">Informe o valor na moeda da origem.</small></label
+            >
+            <p>
+              Use uma ação principal por região e mantenha o verbo no celular. Durante o envio, exiba o progresso e
+              bloqueie o reenvio. Use ícones Material de 20–24 px e dê um nome acessível a botões só com ícone.
+            </p>
+          </article>
+          <article class="spec-panel">
+            <h3>Tabelas</h3>
+            <ul class="spec-list">
+              <li>Use cabeçalhos com a unidade pertinente e mantenha a ordenação visível na coluna ativa.</li>
+              <li>
+                Exiba o símbolo de moeda em cada valor monetário, inclusive quando o cabeçalho já informa a moeda e
+                quando o valor é zero.
+              </li>
+              <li>
+                Use o formato pt-BR. Exemplos de valores monetários são R$ 1.234,56, US$ 1.234,56 e € 1.234,56. Use $ em
+                um contexto que identifique uma única moeda sem ambiguidade.
+              </li>
+              <li>
+                Quando a tabela reunir moedas que compartilham $, use símbolos distintos ou exiba também o código ISO da
+                moeda.
+              </li>
+              <li>Alinhe valores à direita e use numerais tabulares para comparar montantes.</li>
+              <li>
+                Use duas casas decimais como padrão para valores monetários. Aplique a precisão da moeda ou da operação
+                quando houver regra específica.
+              </li>
+              <li>Exiba quantidades, percentuais e cotações com a unidade e a precisão do domínio.</li>
+              <li>
+                Use dd/MM/aaaa para datas. Use — para valor ausente e exiba zero monetário com o símbolo, como R$ 0,00.
+              </li>
+              <li>
+                Reserve a coluna Ações para os ícones de editar e excluir. Dê a cada botão um nome acessível que
+                identifique a ação e o registro.
+              </li>
+              <li>
+                No celular, use cartões para listas simples. Em dados comparativos, mantenha as colunas e limite a
+                rolagem horizontal ao grid.
+              </li>
+            </ul>
+          </article>
+          <article class="spec-panel">
+            <h3>Filtros</h3>
+            <ul class="spec-list">
+              <li>Dê um rótulo visível a cada filtro e mostre o resultado após aplicar os critérios.</li>
+              <li>
+                Em filtros monetários, identifique a moeda e mantenha o símbolo visível junto de cada campo da faixa,
+                como valor mínimo R$ e valor máximo R$.
+              </li>
+              <li>Em uma lista multimoeda, selecione a moeda antes de comparar ou filtrar montantes.</li>
+              <li>Mostre os filtros aplicados, a quantidade de resultados e a ação Limpar.</li>
+              <li>Ao aplicar ou limpar filtros, volte à primeira página. Limpar restaura os valores padrão.</li>
+              <li>
+                No carregamento, use linhas de estrutura e anuncie o estado. Quando a busca vier vazia, mostre como
+                ajustar ou limpar os filtros.
+              </li>
+              <li>Se a consulta falhar, preserve os critérios e ofereça a ação Tentar novamente.</li>
+            </ul>
+          </article>
+          <article class="spec-panel">
+            <h3>Modais</h3>
+            <div class="modal-diagram" aria-label="Diagrama de modal">
+              <strong>Topo fixo</strong><span>Corpo rolável</span><strong>Rodapé fixo</strong>
+            </div>
+            <ul class="spec-list">
+              <li>Use cabeçalho para título, contexto e ação de fechar. Use rodapé para as ações do fluxo.</li>
+              <li>
+                Permita rolagem vertical somente no corpo do modal. Mantenha o topo e o rodapé fixos dentro do modal,
+                inclusive em telas pequenas e com zoom.
+              </li>
+              <li>
+                Limite a altura do modal à janela, bloqueie a rolagem da página ao fundo e mantenha o corpo flexível. Em
+                MUI, use DialogTitle, DialogContent com a rolagem e DialogActions.
+              </li>
+              <li>Mostre erros junto ao campo e preserve o preenchimento ao voltar de etapa ou ao tentar novamente.</li>
+              <li>Na exclusão, identifique o registro e explique a consequência. Dê foco inicial à ação segura.</li>
+            </ul>
+          </article>
+          <article class="spec-panel">
+            <h3>Gráficos</h3>
+            <figure class="chart-spec">
+              <svg
+                viewBox="0 0 440 116"
+                role="img"
+                aria-label="Variação acumulada de setembro a novembro. A posição vai de 0 a 10 por cento e a referência vai de 0 a 7 por cento."
+              >
+                <path class="chart-grid" d="M40 20h384M40 53h384M40 86h384" />
+                <path class="chart-line position-line" d="m44 86 86-25 90 5 93-27 99-19" />
+                <path class="chart-line reference-line" d="m44 86 86-13 90-7 93-14 99-12" />
+                <text x="6" y="24">10%</text>
+                <text x="11" y="57">5%</text>
+                <text x="11" y="90">0%</text>
+                <text x="40" y="107">Set</text>
+                <text x="209" y="107">Out</text>
+                <text x="399" y="107">Nov</text>
+              </svg>
+              <figcaption>
+                <span class="series">Posição</span><span class="series reference-series">Referência</span>
+              </figcaption>
+            </figure>
+            <p>
+              Rotule período, unidade e séries. Combine cor com traço, marcador ou rótulo. Ofereça os valores em tabela
+              ou texto. Use a paleta complementar do PDF quando o gráfico precisar de séries adicionais e valide seu
+              contraste.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="telas" class="guide-section example-pages" aria-labelledby="screen-title" hidden>
+        <div class="section-heading">
+          <h2 id="screen-title">Modelos de Transferências</h2>
+          <p>
+            O Back Office ilustra o padrão com os mesmos dados fictícios nos três ambientes. Experimente os filtros, a
+            edição, a exclusão, os Toasts e o formulário.
+          </p>
+        </div>
+        <section
+          id="modelo-dev"
+          class="environment-model"
+          data-model="dev"
+          data-environment="dev"
+          aria-labelledby="titulo-dev"
+        >
+          <div class="model-heading">
+            <span class="environment-label">DEV</span>
+            <h3 id="titulo-dev">Transferências · Desenvolvimento</h3>
+          </div>
+          <figure class="screen-figure">
+            <div class="product-demo"></div>
+            <figcaption class="exports">
+              <span>Imagens do modelo DEV</span><a href="transferencias-dev-desktop.png">Listagem desktop · PNG</a
+              ><a href="transferencias-dev-modal.png">Formulário · PNG</a
+              ><a href="transferencias-dev-mobile.png">Listagem mobile · PNG</a>
+            </figcaption>
+          </figure>
+        </section>
+        <section
+          id="modelo-hml"
+          class="environment-model"
+          data-model="hml"
+          data-environment="hml"
+          aria-labelledby="titulo-hml"
+        >
+          <div class="model-heading">
+            <span class="environment-label">HML</span>
+            <h3 id="titulo-hml">Transferências · Homologação</h3>
+          </div>
+          <figure class="screen-figure">
+            <div class="product-demo"></div>
+            <figcaption class="exports">
+              <span>Imagens do modelo HML</span><a href="transferencias-hml-desktop.png">Listagem desktop · PNG</a
+              ><a href="transferencias-hml-modal.png">Formulário · PNG</a
+              ><a href="transferencias-hml-mobile.png">Listagem mobile · PNG</a>
+            </figcaption>
+          </figure>
+        </section>
+        <section id="toasts" class="guide-section toast-guide" aria-labelledby="toast-title">
+          <div class="section-heading">
+            <h2 id="toast-title">Toasts</h2>
+            <p>
+              Feedback breve de ações concluídas, falhas e avisos. O componente aparece no canto superior direito e
+              desaparece após 7 segundos.
+            </p>
+          </div>
+          <div class="toast-gallery">
+            <article class="toast-card success">
+              <strong>Sucesso</strong><span>Concluído. Transferência salva com sucesso.</span
+              ><code>Texto #13604A · RGB (19, 96, 74) · Fundo #E6F5EE · RGB (230, 245, 238)</code>
+            </article>
+            <article class="toast-card error">
+              <strong>Erro</strong><span>Erro. Não foi possível salvar a transferência.</span
+              ><code>Texto #A61E35 · RGB (166, 30, 53) · Fundo #FCE9EC · RGB (252, 233, 236)</code>
+            </article>
+            <article class="toast-card warning">
+              <strong>Warning</strong><span>Ação necessária. Revise os dados antes de continuar.</span
+              ><code>Texto #805000 · RGB (128, 80, 0) · Fundo #FFF2D9 · RGB (255, 242, 217)</code>
+            </article>
+          </div>
+          <div class="spec-panel">
+            <ul class="spec-list">
+              <li>
+                Posicione o Toast no canto superior direito, com 16 px de distância das bordas no desktop e 12 px no
+                celular.
+              </li>
+              <li>Use texto e cor juntos. A cor reforça o significado e não substitui a mensagem.</li>
+              <li>Defina duração de 7.000 ms. Inclua botão de fechar para quem quiser dispensar antes.</li>
+              <li>
+                Use <code>role="status"</code> para Sucesso e Warning. Use <code>role="alert"</code> para Erro quando a
+                ação exigir atenção imediata.
+              </li>
+              <li>
+                Não use Toast para validação de campo. Mostre o erro junto ao campo e use o Toast para o resultado geral
+                da ação.
+              </li>
+            </ul>
+          </div>
+        </section>
+        <noscript
+          ><p>
+            Os links para as imagens dos modelos estão disponíveis acima. Ative JavaScript para interagir com as telas.
+          </p></noscript
+        >
+      </section>
+
+      <section id="acessibilidade" class="guide-section" aria-labelledby="accessibility-title">
+        <div class="section-heading">
+          <h2 id="accessibility-title">Contraste e teclado</h2>
+          <p>
+            Contraste ajuda a ler e identificar controles. Navegação por teclado permite operar os mesmos controles sem
+            mouse.
+          </p>
+        </div>
+        <div class="guide-grid">
+          <article class="spec-panel">
+            <h3>O que é contraste?</h3>
+            <ul class="spec-list">
+              <li>
+                Contraste é a diferença de luminosidade entre dois elementos. A razão 4,5:1 indica que suas luminâncias
+                ajustadas têm uma relação de 4,5 para 1.
+              </li>
+              <li>
+                Adote WCAG 2.2 AA como referência. Exija pelo menos 4,5:1 para texto comum e 3:1 para texto grande.
+                Exija 3:1 para partes visuais necessárias para identificar um controle, um estado ou um elemento
+                gráfico.
+              </li>
+              <li>
+                Meça o par real de frente e fundo em cada ambiente. Inclua texto auxiliar, links, ícones de ação, bordas
+                necessárias e indicadores de foco.
+              </li>
+            </ul>
+            <p>Texto branco sobre a ação principal tem contraste de 8,82:1 em DEV, 6,94:1 em HML e 12,01:1 em PRD.</p>
+            <h4>Como medir 4,5:1</h4>
+            <ol class="spec-list">
+              <li>
+                Converta cada canal RGB de 0–255 para 0–1 e aplique a conversão sRGB. Para cada canal, use
+                <code>c/12,92</code> quando <code>c ≤ 0,04045</code> e <code>((c + 0,055) / 1,055)²,⁴</code> nos demais
+                casos.
+              </li>
+              <li>Calcule a luminância relativa <code>L = 0,2126R + 0,7152G + 0,0722B</code>.</li>
+              <li>
+                Separe a maior luminância <code>L1</code> da menor <code>L2</code> e calcule
+                <code>(L1 + 0,05) / (L2 + 0,05)</code>. O resultado deve ser pelo menos <code>4,5</code> para texto
+                comum.
+              </li>
+              <li>
+                Meça sempre a combinação real de texto e fundo. Por exemplo, texto branco <code>#FFFFFF</code> sobre DEV
+                <code>#6A2C91</code> resulta em aproximadamente <code>8,82:1</code>.
+              </li>
+            </ol>
+            <p>
+              Ferramentas de inspeção de contraste fazem essas quatro etapas automaticamente. A fórmula no guia permite
+              auditar o número e comparar ambientes.
+            </p>
+            <p class="references">
+              <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">Contraste de texto</a> ·
+              <a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html"
+                >Contraste de controles e gráficos</a
+              >
+            </p>
+          </article>
+          <article class="spec-panel">
+            <h3>Como funciona a navegação por teclado?</h3>
+            <ul class="spec-list">
+              <li>
+                Acessibilidade por teclado permite usar a interface sem mouse. Foco é o indicador visível do controle
+                que recebe a próxima ação.
+              </li>
+              <li>
+                Tab avança e Shift+Tab retorna. Enter ativa links e botões. Espaço também ativa botões. Use a ordem
+                visual da tela como referência para a ordem do foco.
+              </li>
+              <li>
+                Mostre um contorno de foco de 2 px com afastamento de 2 px. Use o foco do ambiente sobre superfícies
+                claras e branco no menu escuro.
+              </li>
+              <li>
+                Em modais, mova o foco para o diálogo, mantenha a ordem de Tab dentro dele, permita fechar com Esc e
+                devolva o foco ao controle de origem ou a outro ponto lógico se o registro tiver sido removido.
+              </li>
+              <li>
+                Use nomes acessíveis em ícones e anuncie a atualização da contagem, mensagens de erro e conclusões.
+              </li>
+            </ul>
+            <p class="references">
+              <a href="https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html">Operação por teclado</a> ·
+              <a href="https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html">Indicador de foco</a>
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="validacao" class="guide-section" aria-labelledby="implementation-title">
+        <div class="section-heading"><h2 id="implementation-title">Adoção nos sistemas</h2></div>
+        <article class="spec-panel">
+          <ul class="spec-list">
+            <li>
+              Aplique os tokens no tema raiz a partir do ambiente configurado. Em MUI, mapeie paleta, tipografia,
+              espaçamento e componentes no ThemeProvider.
+            </li>
+            <li>
+              Use os limites de 600 px para controles em telas estreitas e 900 px para navegação compacta como ponto de
+              partida. Teste o layout com teclado, zoom e rolagem interna de modais.
+            </li>
+            <li>
+              Em telas existentes, preserve as regras de negócio e mapeie os estados específicos para a apresentação
+              definida pelo sistema. O protótipo utiliza dados fictícios e as mudanças ficam na documentação.
+            </li>
+          </ul>
+        </article>
+      </section>
+    </main>
+    <footer class="guide-footer guide-width">Nexus Investimentos · Design system</footer>
+
+    <template id="transfer-model">
+      <div class="product-shell">
+        <aside class="product-sidebar" id="demo-nav" aria-label="Menu ilustrativo do Back Office">
+          <img src="../../src/assets/images/logo-white.png" alt="Nexus Investimentos" width="115" height="41" />
+          <div class="product-nav" role="list">
+            <div class="nav-parent" role="listitem">
+              <svg class="icon" aria-hidden="true"><use href="#i-grid" /></svg>Cadastros
+            </div>
+            <div class="nav-parent" role="listitem">
+              <svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>Conciliações
+            </div>
+            <div class="nav-parent current-group" role="listitem">
+              <svg class="icon" aria-hidden="true"><use href="#i-swap" /></svg>Movimentos
+            </div>
+            <div class="nav-child" role="listitem">Boletagem</div>
+            <div class="nav-child" role="listitem">Conta bancária</div>
+            <div class="nav-child current-page" role="listitem" aria-current="page">Transferências</div>
+            <div class="nav-parent" role="listitem">
+              <svg class="icon" aria-hidden="true"><use href="#i-chart" /></svg>Posição
+            </div>
+          </div>
+        </aside>
+        <div class="product-content">
+          <div class="product-top">
+            <button
+              type="button"
+              class="button icon-button menu-toggle"
+              aria-label="Menu do protótipo"
+              aria-controls="demo-nav"
+              aria-expanded="false"
+            >
+              <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>
+            </button>
+            <span>Gestão de Carteiras</span><span class="environment-label" id="environment-name"></span>
+          </div>
+          <div class="product-body">
+            <div class="breadcrumb">Movimentos <span aria-hidden="true">/</span> Transferências</div>
+            <div class="page-head">
+              <div>
+                <h3>Transferências</h3>
+                <p>Consulte e registre movimentações entre contas e operações de câmbio.</p>
+              </div>
+              <div class="page-actions">
+                <button
+                  class="button secondary filter-toggle"
+                  id="filter-toggle"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="filter-form"
+                >
+                  <svg class="icon" aria-hidden="true"><use href="#i-filter" /></svg>FILTROS
+                  <span aria-hidden="true">⌄</span>
+                </button>
+                <button class="button primary" id="new-transfer" type="button">
+                  <svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg>NOVA TRANSFERÊNCIA
+                </button>
+              </div>
+            </div>
+            <div class="toast-region" id="save-feedback" aria-live="polite" aria-atomic="false"></div>
+            <div class="table-card">
+              <form id="filter-form" class="filters" aria-label="Filtrar transferências" hidden>
+                <label class="field"
+                  ><span>Busca livre</span
+                  ><input id="filter-search" type="search" placeholder="Conta, operação ou observação"
+                /></label>
+                <label class="field"
+                  ><span>Conta (filtro interno)</span
+                  ><input id="filter-account" list="account-options" placeholder="Digite para filtrar" /><datalist
+                    id="account-options"
+                  >
+                    <option value="Carteira Administrada"></option>
+                    <option value="Conta investimento"></option>
+                    <option value="Conta corrente"></option></datalist
+                ></label>
+                <label class="field"
+                  ><span>Tipo de transferência</span
+                  ><select id="filter-type">
+                    <option value="">Todos os tipos</option>
+                    <option value="contas">Entre contas</option>
+                    <option value="cambio">Câmbio</option>
+                  </select></label
+                >
+                <label class="field"
+                  ><span>Estado</span
+                  ><select id="filter-status">
+                    <option value="">Todos os estados</option>
+                    <option value="success">Concluído</option>
+                    <option value="warning">Ação necessária</option>
+                    <option value="danger">Erro</option>
+                    <option value="info">Informação</option>
+                    <option value="neutral">Neutro</option>
+                  </select></label
+                >
+                <label class="field"
+                  ><span>Tipos (multi-seleção)</span
+                  ><select id="filter-types" multiple size="2">
+                    <option value="contas">Entre contas</option>
+                    <option value="cambio">Câmbio</option>
+                  </select></label
+                >
+                <label class="field"><span>Data inicial</span><input id="filter-date-start" type="date" /></label>
+                <label class="field"><span>Data final</span><input id="filter-date-end" type="date" /></label>
+                <label class="field"
+                  ><span>Valor inicial (R$)</span
+                  ><input id="filter-value-start" inputmode="decimal" placeholder="R$ 0,00"
+                /></label>
+                <label class="field"
+                  ><span>Valor final (R$)</span><input id="filter-value-end" inputmode="decimal" placeholder="R$ 0,00"
+                /></label>
+                <fieldset class="field boolean-filter">
+                  <legend>Ativa</legend>
+                  <label><input type="radio" name="filter-active" value="all" checked /> Todos</label
+                  ><label><input type="radio" name="filter-active" value="yes" /> Sim</label
+                  ><label><input type="radio" name="filter-active" value="no" /> Não</label>
+                </fieldset>
+                <button class="button secondary" type="submit">
+                  <svg class="icon" aria-hidden="true"><use href="#i-filter" /></svg>FILTRAR
+                </button>
+                <button
+                  class="button quiet icon-button"
+                  type="reset"
+                  aria-label="Limpar filtros"
+                  title="Limpar filtros"
+                >
+                  <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
+                </button>
+              </form>
+              <div id="applied-filters" class="applied-filters" hidden>
+                <span id="applied-filters-text"></span
+                ><button id="filter-detail-toggle" class="link-button" type="button">Expandir Detalhamento</button>
+                <div id="filter-detail" hidden></div>
+              </div>
+              <div class="table-heading">
+                <span id="result-count" aria-live="polite"></span
+                ><button
+                  type="button"
+                  id="mobile-sort"
+                  class="button quiet mobile-sort"
+                  aria-label="Ordenar por data. Mais recentes primeiro"
+                >
+                  <span>Mais recentes primeiro</span><svg class="icon" aria-hidden="true"><use href="#i-sort" /></svg>
+                </button>
+              </div>
+              <div class="table-scroll" role="region" aria-labelledby="table-title" tabindex="0">
+                <table aria-labelledby="table-title">
+                  <thead>
+                    <tr>
+                      <th scope="col" aria-sort="descending">
+                        <button class="sort-button" data-sort="date" type="button">
+                          Data <svg class="icon" aria-hidden="true"><use href="#i-sort" /></svg></button
+                        ><span class="mobile-column-label">Data</span>
+                      </th>
+                      <th scope="col">
+                        <button class="sort-button" data-sort="kind" type="button">
+                          TIPO <svg class="icon" aria-hidden="true"><use href="#i-sort" /></svg>
+                        </button>
+                      </th>
+                      <th scope="col">
+                        <button class="sort-button" data-sort="account" type="button">
+                          ORIGEM → DESTINO <svg class="icon" aria-hidden="true"><use href="#i-sort" /></svg>
+                        </button>
+                      </th>
+                      <th scope="col" class="number">
+                        <button class="sort-button" data-sort="amount" type="button">
+                          VALOR DE SAÍDA <svg class="icon" aria-hidden="true"><use href="#i-sort" /></svg>
+                        </button>
+                      </th>
+                      <th scope="col">
+                        <button class="sort-button" data-sort="state" type="button">
+                          ESTADO <svg class="icon" aria-hidden="true"><use href="#i-sort" /></svg>
+                        </button>
+                      </th>
+                      <th scope="col" class="actions-heading">
+                        <button class="sort-button" disabled title="Coluna sem ordenação">AÇÕES</button>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody id="transfer-rows"></tbody>
+                </table>
+                <div id="empty-results" class="empty-results" hidden>
+                  <svg class="icon" aria-hidden="true"><use href="#i-file" /></svg
+                  ><strong>Nenhuma transferência encontrada</strong
+                  ><span>Limpe ou altere os filtros para ver outros resultados.</span>
+                </div>
+              </div>
+              <div class="table-footer">
+                <span id="result-range"></span
+                ><label class="page-size"
+                  >Itens por página
+                  <select id="page-size">
+                    <option>10</option>
+                    <option>25</option>
+                    <option>50</option>
+                    <option>100</option>
+                  </select></label
+                >
+                <nav class="pagination" aria-label="Paginação">
+                  <button id="previous-page" type="button" aria-label="Página anterior">&lt;</button
+                  ><span id="page-numbers"></span
+                  ><button id="next-page" type="button" aria-label="Próxima página">&gt;</button>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <dialog id="transfer-dialog" aria-labelledby="dialog-title">
+        <form id="transfer-form">
+          <header class="dialog-header">
+            <div>
+              <h2 id="dialog-title">Nova transferência</h2>
+              <p id="step-caption" aria-live="polite"></p>
+            </div>
+            <button type="button" class="button quiet icon-button" data-close aria-label="Fechar formulário">
+              <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
+            </button>
+          </header>
+          <div class="dialog-body" role="region" aria-label="Campos da transferência" tabindex="0">
+            <ol class="stepper" aria-label="Etapas da transferência">
+              <li><b aria-hidden="true">1</b><span>Operação e origem</span></li>
+              <li><b aria-hidden="true">2</b><span>Destino e detalhes</span></li>
+              <li><b aria-hidden="true">3</b><span>Revisão da operação</span></li>
+            </ol>
+            <fieldset class="form-fields">
+              <legend class="sr-only">Operação e origem</legend>
+              <label class="field"
+                ><span>Operação</span
+                ><select id="transfer-kind" autofocus>
+                  <option value="contas">Entre contas</option>
+                  <option value="cambio">Câmbio</option>
+                </select></label
+              >
+              <label class="field"
+                ><span>Conta bancária de origem</span
+                ><select id="origin-account"></select
+              ></label>
+              <label class="field field-wide"
+                ><span>Controle gerencial de origem</span
+                ><select required aria-describedby="origin-control-help">
+                  <option value="">Selecione um controle</option>
+                  <option selected>Caixa operacional</option></select
+                ><small id="origin-control-help">Selecione um controle vinculado à conta de origem.</small></label
+              >
+            </fieldset>
+            <fieldset class="form-fields" hidden disabled>
+              <legend class="sr-only">Destino e detalhes</legend>
+              <label class="field"
+                ><span>Conta bancária de destino</span
+                ><select id="target-account">
+                  <option>Custódia BRL</option>
+                  <option>Reserva BRL</option>
+                  <option>Operacional BRL</option>
+                </select></label
+              >
+              <label class="field"
+                ><span>Controle gerencial de destino</span
+                ><select required>
+                  <option value="">Selecione um controle</option>
+                  <option selected>Custódia e reservas</option>
+                </select></label
+              >
+              <label class="field"
+                ><span>Data de liquidação</span><input id="transfer-date" type="date" value="2026-11-27" required
+              /></label>
+              <label class="field"
+                ><span id="amount-label">Valor de saída em reais</span
+                ><span class="currency-field"
+                  ><span id="amount-symbol" aria-hidden="true">R$</span
+                  ><input
+                    id="transfer-amount"
+                    inputmode="decimal"
+                    value="48.750,00"
+                    pattern="[0-9]{1,3}([.][0-9]{3})*(,[0-9]{1,2})?|[0-9]+(,[0-9]{1,2})?"
+                    required
+                    aria-describedby="amount-note" /></span
+                ><small id="amount-note">Use vírgula para os centavos.</small></label
+              >
+              <label class="field field-wide"><span>Observações</span><textarea rows="3"></textarea></label>
+            </fieldset>
+            <fieldset class="form-fields" hidden disabled>
+              <legend class="sr-only">Revisão da operação</legend>
+              <div class="notice info field-wide">
+                <strong>Informação</strong><span>Confira os dados antes de salvar.</span>
+              </div>
+              <div class="impact-row field-wide">
+                <span id="impact-movement"></span><strong class="number" id="impact-amount"></strong>
+              </div>
+            </fieldset>
+          </div>
+          <footer class="dialog-footer">
+            <button type="button" class="button quiet" data-close>Cancelar</button>
+            <div class="dialog-actions">
+              <button type="button" class="button secondary" id="previous-step" hidden>Voltar</button
+              ><button type="submit" class="button primary" id="next-step">Continuar</button>
+            </div>
+          </footer>
+        </form>
+      </dialog>
+      <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-summary">
+        <form method="dialog">
+          <header class="dialog-header">
+            <h2 id="delete-title">Excluir transferência?</h2>
+            <button
+              type="button"
+              class="button quiet icon-button"
+              data-close
+              aria-label="Fechar confirmação de exclusão"
+            >
+              <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
+            </button>
+          </header>
+          <div class="dialog-body"><p id="delete-summary"></p></div>
+          <footer class="dialog-footer">
+            <button type="submit" class="button secondary" value="cancel" autofocus>Cancelar</button
+            ><button type="submit" class="button destructive" value="delete">Excluir</button>
+          </footer>
+        </form>
+      </dialog>
+    </template>
+    <template id="transfer-row">
+      <tr>
+        <td class="row-date"></td>
+        <td class="row-type"></td>
+        <td class="row-account"></td>
+        <td class="number row-amount"></td>
+        <td class="row-status"><span class="state-text"></span></td>
+        <td class="row-actions">
+          <div class="row-action-list">
+            <button type="button" class="button quiet icon-button" data-action="edit" title="Editar">
+              <svg class="icon" aria-hidden="true"><use href="#i-edit" /></svg>
+            </button>
+            <button type="button" class="button quiet icon-button delete-icon" data-action="delete" title="Excluir">
+              <svg class="icon" aria-hidden="true"><use href="#i-trash" /></svg>
+            </button>
+          </div>
+        </td>
+      </tr>
+    </template>
+  </body>
+</html>

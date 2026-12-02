@@ -1,0 +1,84 @@
+:root {
+  color-scheme: light;
+
+  --nx-brand: #1d3660;
+  --nx-brand-hover: #294979;
+  --nx-brand-pressed: #142746;
+  --nx-link: #1674b4;
+  --nx-focus: #1674b4;
+  --nx-menu: #06253a;
+  --nx-menu-active: #294979;
+  --nx-on-menu: #ffffff;
+  --nx-on-primary: #ffffff;
+  --nx-selected: #e8f1fc;
+  --nx-canvas: #f3f6fa;
+  --nx-surface: #ffffff;
+  --nx-text: #14233c;
+  --nx-muted: #4d5d73;
+  --nx-divider: #d7e0eb;
+  --nx-control-border: #74859a;
+
+  --nx-success: #13604a;
+  --nx-success-bg: #e6f5ee;
+  --nx-warning: #805000;
+  --nx-warning-bg: #fff2d9;
+  --nx-danger: #a61e35;
+  --nx-danger-bg: #fce9ec;
+  --nx-info: #145487;
+  --nx-info-bg: #e7f2fc;
+  --nx-neutral: #45566e;
+  --nx-neutral-bg: #edf1f6;
+
+  --nx-series-1: var(--nx-brand);
+  --nx-series-2: #08766c;
+  --nx-series-3: #6c46a0;
+  --nx-series-4: #9c570f;
+
+  --nx-font: Roboto, 'Segoe UI', Arial, sans-serif;
+  --nx-presentation-font: Poppins, var(--nx-font);
+  --nx-caption: 0.75rem / 1rem var(--nx-font);
+  --nx-body: 0.875rem / 1.25rem var(--nx-font);
+  --nx-body-lg: 1rem / 1.5rem var(--nx-font);
+  --nx-heading-sm: 600 1.125rem / 1.5rem var(--nx-font);
+  --nx-heading: 600 1.5rem / 2rem var(--nx-font);
+  --nx-heading-lg: 700 2rem / 2.5rem var(--nx-font);
+  --nx-space-1: 4px;
+  --nx-space-2: 8px;
+  --nx-space-3: 12px;
+  --nx-space-4: 16px;
+  --nx-space-6: 24px;
+  --nx-space-8: 32px;
+  --nx-space-12: 48px;
+  --nx-radius-sm: 4px;
+  --nx-radius: 8px;
+  --nx-radius-lg: 12px;
+  --nx-radius-pill: 999px;
+  --nx-control-height: 40px;
+  --nx-touch-height: 44px;
+  --nx-row-height: 48px;
+  --nx-shadow-overlay: 0 24px 72px rgb(20 35 60 / 24%);
+}
+
+[data-environment='dev'] {
+  --nx-brand: #6a2c91;
+  --nx-brand-hover: #59227d;
+  --nx-brand-pressed: #471969;
+  --nx-link: #702d9c;
+  --nx-focus: #702d9c;
+  --nx-menu: #342048;
+  --nx-menu-active: #5a3379;
+  --nx-canvas: #f7f2fa;
+  --nx-selected: #ede1f6;
+}
+
+[data-environment='hml'] {
+  --nx-brand: #12664b;
+  --nx-brand-hover: #0e543d;
+  --nx-brand-pressed: #0a4532;
+  --nx-link: #13694d;
+  --nx-focus: #13694d;
+  --nx-menu: #14392c;
+  --nx-menu-active: #1b5a42;
+  --nx-canvas: #f0f7f3;
+  --nx-selected: #e0f0e7;
+}

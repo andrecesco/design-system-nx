@@ -1,0 +1,58 @@
+{
+  "manifestVersion": 3,
+  "name": "Modelo de Design System",
+  "namespace": "DS",
+  "files": [
+    "acessibilidade.md",
+    "como-adaptar.md",
+    "components/Alert/README.md",
+    "components/Badge/README.md",
+    "components/Button/README.md",
+    "components/Card/README.md",
+    "components/Input/README.md",
+    "components/bundle.css",
+    "components/bundle.js",
+    "components/index.d.ts",
+    "tokens.css"
+  ],
+  "libraries": [
+    {
+      "name": "react",
+      "version": "18",
+      "global": "React"
+    },
+    {
+      "name": "react-dom",
+      "version": "18",
+      "global": "ReactDOM"
+    }
+  ],
+  "components": [
+    {
+      "name": "Button",
+      "group": "Ações",
+      "summary": "Dispara uma ação; a variante diz o quanto essa ação importa na tela."
+    },
+    {
+      "name": "Input",
+      "group": "Formulários",
+      "summary": "Campo de texto de uma linha, com label visível, texto de ajuda e mensagem de erro."
+    },
+    {
+      "name": "Card",
+      "group": "Layout",
+      "summary": "Agrupa conteúdo sobre um mesmo assunto numa superfície própria, com título, corpo e ações opcionais."
+    },
+    {
+      "name": "Badge",
+      "group": "Feedback",
+      "summary": "Rótulo curto, de uma ou duas palavras, que mostra o status ou a categoria de um item."
+    },
+    {
+      "name": "Alert",
+      "group": "Feedback",
+      "summary": "Mensagem de feedback que fica dentro da página, perto do conteúdo a que se refere."
+    }
+  ],
+  "assetGroups": []
+}

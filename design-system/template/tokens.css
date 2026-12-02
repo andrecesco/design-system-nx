@@ -1,0 +1,299 @@
+/* Modelo de Design System — generated from tokens.json */
+:root, [data-theme="light"] {
+  --bg-canvas: var(--gray-50); /* Fundo da página/aplicação. Base de tudo. */
+  --bg-surface: var(--gray-0); /* Cards, modais, painéis, campos de formulário. */
+  --bg-subtle: var(--gray-100); /* Hover de linhas, cabeçalho de tabela, áreas secundárias. */
+  --bg-inverse: var(--gray-900); /* Tooltips e snackbars (fundo invertido). */
+  --text-primary: var(--gray-900); /* Texto principal e títulos. ≥ 4.5:1 sobre bg-canvas, bg-surface e bg-subtle nos dois temas. */
+  --text-secondary: var(--gray-600); /* Texto de apoio, legendas, helper text. ≥ 4.5:1 sobre bg-canvas, bg-surface e bg-subtle. */
+  --text-disabled: var(--gray-400); /* Somente texto desabilitado (isento de contraste pela WCAG). Nunca para conteúdo legível. */
+  --text-inverse: var(--gray-0); /* Texto sobre bg-inverse. */
+  --text-on-primary: var(--gray-0); /* Texto e ícones sobre preenchimentos sólidos: primary, danger, success, info. */
+  --text-link: var(--blue-700); /* Links em texto corrido. ≥ 4.5:1 sobre bg-canvas, bg-surface e bg-subtle. */
+  --border-subtle: var(--gray-200); /* Divisores e contornos decorativos (cards, tabelas). Não usar em controles. */
+  --border-default: var(--gray-500); /* Contorno de controles (input, checkbox, botão secondary). ≥ 3:1 sobre bg-surface. */
+  --border-strong: var(--gray-700); /* Hover de controles e ênfase de borda. */
+  --primary: var(--blue-600); /* Cor da marca e ação principal: botão primary, item selecionado, switch ligado. */
+  --primary-hover: var(--blue-700); /* Hover/pressed de elementos primary. */
+  --primary-subtle: var(--blue-50); /* Fundo de item selecionado, badge primary, destaque leve. */
+  --primary-on-subtle: var(--blue-700); /* Texto/ícone sobre primary-subtle. */
+  --focus-ring: var(--blue-500); /* Anel de foco do teclado (2px, com 2px de respiro). ≥ 3:1 sobre os fundos. */
+  --success: var(--green-700); /* Preenchimento e ícone de sucesso. Texto sobre ele: text-on-primary. */
+  --success-subtle: var(--green-50); /* Fundo de alerta/badge de sucesso. */
+  --success-text: var(--green-700); /* Texto sobre success-subtle e texto de sucesso em superfícies. */
+  --warning: var(--amber-500); /* Ícone, borda e barra de atenção. Texto sobre preenchimento warning: gray-900, nunca branco. */
+  --warning-subtle: var(--amber-50); /* Fundo de alerta/badge de atenção. */
+  --warning-text: var(--amber-700); /* Texto sobre warning-subtle e texto de atenção em superfícies. */
+  --danger: var(--red-600); /* Erro e ação destrutiva: botão danger, borda de input inválido. */
+  --danger-hover: var(--red-700); /* Hover/pressed de elementos danger. */
+  --danger-subtle: var(--red-50); /* Fundo de alerta/badge de erro. */
+  --danger-text: var(--red-700); /* Mensagem de erro e texto sobre danger-subtle. */
+  --info: var(--sky-600); /* Ícone e preenchimento informativo. */
+  --info-subtle: var(--sky-50); /* Fundo de alerta/badge informativo. */
+  --info-text: var(--sky-700); /* Texto sobre info-subtle. */
+  --blue-50: #f3f7fe; /* Primitivo. Cor da marca (placeholder). Troque esta escala pela cor da sua marca. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --blue-100: #e3edff; /* Primitivo. Cor da marca (placeholder). Troque esta escala pela cor da sua marca. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --blue-200: #c8dcfe; /* Primitivo. Cor da marca (placeholder). Troque esta escala pela cor da sua marca. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --blue-300: #a5c5fe; /* Primitivo. Cor da marca (placeholder). Troque esta escala pela cor da sua marca. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --blue-400: #77a6fe; /* Primitivo. Cor da marca (placeholder). Troque esta escala pela cor da sua marca. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --blue-500: #4886fe; /* Primitivo. Cor da marca (placeholder). Troque esta escala pela cor da sua marca. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --blue-600: #2a69e5; /* Primitivo. Cor da marca (placeholder). Troque esta escala pela cor da sua marca. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --blue-700: #1b54c3; /* Primitivo. Cor da marca (placeholder). Troque esta escala pela cor da sua marca. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --blue-800: #14429d; /* Primitivo. Cor da marca (placeholder). Troque esta escala pela cor da sua marca. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --blue-900: #113478; /* Primitivo. Cor da marca (placeholder). Troque esta escala pela cor da sua marca. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --blue-950: #0c2557; /* Primitivo. Cor da marca (placeholder). Troque esta escala pela cor da sua marca. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --green-50: #f1f9f3; /* Primitivo. Sucesso. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --green-100: #e0f2e4; /* Primitivo. Sucesso. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --green-200: #c2e5ca; /* Primitivo. Sucesso. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --green-300: #99d5a8; /* Primitivo. Sucesso. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --green-400: #65be80; /* Primitivo. Sucesso. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --green-500: #2ba55c; /* Primitivo. Sucesso. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --green-600: #008a45; /* Primitivo. Sucesso. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --green-700: #037138; /* Primitivo. Sucesso. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --green-800: #025a2b; /* Primitivo. Sucesso. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --green-900: #004620; /* Primitivo. Sucesso. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --green-950: #003315; /* Primitivo. Sucesso. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --amber-50: #fdf6ed; /* Primitivo. Atenção. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --amber-100: #f9ead8; /* Primitivo. Atenção. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --amber-200: #f2d5b3; /* Primitivo. Atenção. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --amber-300: #eabb7f; /* Primitivo. Atenção. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --amber-400: #db993b; /* Primitivo. Atenção. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --amber-500: #be7c07; /* Primitivo. Atenção. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --amber-600: #9d6603; /* Primitivo. Atenção. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --amber-700: #815201; /* Primitivo. Atenção. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --amber-800: #674100; /* Primitivo. Atenção. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --amber-900: #503201; /* Primitivo. Atenção. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --amber-950: #3b2300; /* Primitivo. Atenção. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --red-50: #fff4f3; /* Primitivo. Erro e ações destrutivas. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --red-100: #fee7e4; /* Primitivo. Erro e ações destrutivas. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --red-200: #fecdc8; /* Primitivo. Erro e ações destrutivas. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --red-300: #ffaba3; /* Primitivo. Erro e ações destrutivas. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --red-400: #fa7c75; /* Primitivo. Erro e ações destrutivas. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --red-500: #e9504d; /* Primitivo. Erro e ações destrutivas. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --red-600: #ce2930; /* Primitivo. Erro e ações destrutivas. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --red-700: #ae1420; /* Primitivo. Erro e ações destrutivas. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --red-800: #8c0f19; /* Primitivo. Erro e ações destrutivas. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --red-900: #6b1114; /* Primitivo. Erro e ações destrutivas. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --red-950: #4e0d0e; /* Primitivo. Erro e ações destrutivas. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --sky-50: #f0f8fd; /* Primitivo. Informação. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --sky-100: #def0fa; /* Primitivo. Informação. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --sky-200: #bde1f4; /* Primitivo. Informação. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --sky-300: #91ceee; /* Primitivo. Informação. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --sky-400: #57b4e0; /* Primitivo. Informação. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --sky-500: #0998cc; /* Primitivo. Informação. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --sky-600: #057da9; /* Primitivo. Informação. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --sky-700: #04668a; /* Primitivo. Informação. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --sky-800: #01516f; /* Primitivo. Informação. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --sky-900: #003f57; /* Primitivo. Informação. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --sky-950: #002d40; /* Primitivo. Informação. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --gray-0: #ffffff; /* Primitivo. Neutros. Base de superfícies, texto e bordas. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --gray-50: #f8fafe; /* Primitivo. Neutros. Base de superfícies, texto e bordas. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --gray-100: #f1f4f8; /* Primitivo. Neutros. Base de superfícies, texto e bordas. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --gray-200: #e1e7ee; /* Primitivo. Neutros. Base de superfícies, texto e bordas. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --gray-300: #cfd5dc; /* Primitivo. Neutros. Base de superfícies, texto e bordas. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --gray-400: #a9aeb6; /* Primitivo. Neutros. Base de superfícies, texto e bordas. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --gray-500: #82868e; /* Primitivo. Neutros. Base de superfícies, texto e bordas. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --gray-600: #686c73; /* Primitivo. Neutros. Base de superfícies, texto e bordas. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --gray-700: #4e5359; /* Primitivo. Neutros. Base de superfícies, texto e bordas. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --gray-800: #34383e; /* Primitivo. Neutros. Base de superfícies, texto e bordas. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --gray-900: #1f2329; /* Primitivo. Neutros. Base de superfícies, texto e bordas. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --gray-950: #13161c; /* Primitivo. Neutros. Base de superfícies, texto e bordas. Não use direto em componentes: consuma pelos tokens semânticos. */
+  --shadow-xs: 0 1px 2px rgba(19,22,28,0.06); /* Campos e botões secondary. */
+  --shadow-sm: 0 1px 3px rgba(19,22,28,0.10), 0 1px 2px rgba(19,22,28,0.06); /* Cards em repouso. */
+  --shadow-md: 0 4px 8px -2px rgba(19,22,28,0.10), 0 2px 4px -2px rgba(19,22,28,0.06); /* Cards elevados, hover de cards clicáveis. */
+  --shadow-lg: 0 12px 16px -4px rgba(19,22,28,0.10), 0 4px 6px -2px rgba(19,22,28,0.05); /* Menus, popovers, dropdowns. */
+  --shadow-xl: 0 24px 48px -12px rgba(19,22,28,0.20); /* Modais e diálogos. */
+}
+[data-theme="dark"] {
+  --bg-canvas: var(--gray-950);
+  --bg-surface: var(--gray-900);
+  --bg-subtle: var(--gray-800);
+  --bg-inverse: var(--gray-50);
+  --text-primary: var(--gray-50);
+  --text-secondary: var(--gray-400);
+  --text-disabled: var(--gray-600);
+  --text-inverse: var(--gray-950);
+  --text-on-primary: var(--gray-950);
+  --text-link: var(--blue-300);
+  --border-subtle: var(--gray-800);
+  --border-default: var(--gray-500);
+  --border-strong: var(--gray-300);
+  --primary: var(--blue-400);
+  --primary-hover: var(--blue-300);
+  --primary-subtle: var(--blue-950);
+  --primary-on-subtle: var(--blue-200);
+  --focus-ring: var(--blue-300);
+  --success: var(--green-400);
+  --success-subtle: var(--green-950);
+  --success-text: var(--green-300);
+  --warning: var(--amber-400);
+  --warning-subtle: var(--amber-950);
+  --warning-text: var(--amber-300);
+  --danger: var(--red-400);
+  --danger-hover: var(--red-300);
+  --danger-subtle: var(--red-950);
+  --danger-text: var(--red-300);
+  --info: var(--sky-400);
+  --info-subtle: var(--sky-950);
+  --info-text: var(--sky-300);
+  --shadow-xs: 0 1px 2px rgba(0,0,0,0.40);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.50), 0 1px 2px rgba(0,0,0,0.40);
+  --shadow-md: 0 4px 8px -2px rgba(0,0,0,0.55), 0 2px 4px -2px rgba(0,0,0,0.40);
+  --shadow-lg: 0 12px 16px -4px rgba(0,0,0,0.60), 0 4px 6px -2px rgba(0,0,0,0.40);
+  --shadow-xl: 0 24px 48px -12px rgba(0,0,0,0.70);
+}
+:root {
+  --space-0: 0px; /* Sem espaçamento. */
+  --space-1: 4px; /* Ícone ↔ texto, label ↔ campo. */
+  --space-2: 8px; /* Entre elementos relacionados (botões lado a lado, chips). */
+  --space-3: 12px; /* Padding horizontal de campos e botões pequenos. */
+  --space-4: 16px; /* Padding de alertas, padding horizontal de botões, gutter mobile. */
+  --space-5: 20px; /* Ajuste entre space-4 e space-6. */
+  --space-6: 24px; /* Padding de cards, gutter do grid, entre grupos de campos. */
+  --space-8: 32px; /* Entre blocos de conteúdo, padding de modais. */
+  --space-10: 40px; /* Entre seções em telas densas. */
+  --space-12: 48px; /* Entre seções da página. */
+  --space-16: 64px; /* Respiro de página e topo de seções grandes. */
+  --space-20: 80px; /* Seções de landing e páginas vazias. */
+  --space-24: 96px; /* Maior respiro, heróis. */
+  --radius-none: 0px; /* Tabelas coladas, barras de navegação de borda a borda. */
+  --radius-sm: 4px; /* Checkbox, tags pequenas, tooltips. */
+  --radius-md: 8px; /* Botões, campos, alertas, menus. */
+  --radius-lg: 12px; /* Cards e painéis. */
+  --radius-xl: 16px; /* Modais e sheets. */
+  --radius-full: 9999px; /* Badges, avatares, switches. */
+  --control-sm: 32px; /* Botões e campos em tabelas e toolbars densas. */
+  --control-md: 40px; /* Altura padrão de botões e campos. */
+  --control-lg: 48px; /* CTA principal, formulários mobile. */
+  --icon-sm: 16px; /* Ícones dentro de badges e botões pequenos. */
+  --icon-md: 20px; /* Ícones em botões, campos e alertas. */
+  --icon-lg: 24px; /* Ícones de navegação e isolados. */
+  --border-width-1: 1px; /* Bordas de cards, campos e divisores. */
+  --border-width-2: 2px; /* Anel de foco e item selecionado. */
+  --bp-sm: 640px; /* Celular grande / paisagem. */
+  --bp-md: 768px; /* Tablet. Grid passa de 4 para 8 colunas. */
+  --bp-lg: 1024px; /* Notebook. Grid de 12 colunas, menu lateral fixo. */
+  --bp-xl: 1280px; /* Desktop. Largura máxima do conteúdo. */
+  --bp-2xl: 1536px; /* Monitores largos. */
+  --z-base: 0; /* Conteúdo normal. */
+  --z-dropdown: 1000; /* Menus e selects abertos. */
+  --z-sticky: 1100; /* Cabeçalhos fixos. */
+  --z-overlay: 1300; /* Fundo escurecido de modais. */
+  --z-modal: 1400; /* Modais e drawers. */
+  --z-toast: 1500; /* Toasts e snackbars. */
+  --z-tooltip: 1600; /* Tooltips (sempre por cima). */
+  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --text-display: 700 48px/56px var(--font-sans); /* Números de destaque e heróis. No máximo um por tela. */
+  --text-heading-1: 700 36px/44px var(--font-sans); /* Título da página. */
+  --text-heading-2: 600 30px/38px var(--font-sans); /* Seções principais da página. */
+  --text-heading-3: 600 24px/32px var(--font-sans); /* Subseções e títulos de modal. */
+  --text-heading-4: 600 20px/28px var(--font-sans); /* Grupos dentro de uma seção. */
+  --text-title-md: 600 16px/24px var(--font-sans); /* Título de card, cabeçalho de tabela, item de lista em destaque. */
+  --text-body-lg: 400 18px/28px var(--font-sans); /* Textos introdutórios e páginas de leitura. */
+  --text-body-md: 400 16px/24px var(--font-sans); /* Texto padrão da interface e de formulários. */
+  --text-body-sm: 400 14px/20px var(--font-sans); /* Tabelas densas, descrições e conteúdo secundário. */
+  --text-caption: 400 12px/16px var(--font-sans); /* Helper text, legendas de gráfico, metadados. */
+  --text-label-md: 500 14px/20px var(--font-sans); /* Botões, rótulos de campo, abas, itens de menu. */
+  --text-label-sm: 500 12px/16px var(--font-sans); /* Badges, chips e rótulos compactos. */
+  --text-overline: 600 12px/16px var(--font-sans); /* Rótulo acima de títulos. Sempre em caixa alta. */
+  --text-code: 400 14px/20px var(--font-mono); /* Código, IDs, valores técnicos e tabelas numéricas alinhadas. */
+}
+.display {
+  font-family: var(--font-sans);
+  font-size: 48px;
+  line-height: 56px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.heading-1 {
+  font-family: var(--font-sans);
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.heading-2 {
+  font-family: var(--font-sans);
+  font-size: 30px;
+  line-height: 38px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.heading-3 {
+  font-family: var(--font-sans);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.heading-4 {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.title-md {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.body-lg {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-md {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-sm {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label-md {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.label-sm {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.overline {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.code {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
