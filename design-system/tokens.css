@@ -1,23 +1,81 @@
+/*
+ * Design system Nexus · tokens
+ *
+ * Camadas (mesmo modelo da pasta template/):
+ * 1. Primitivos   → valores brutos por família de cor (--nx-p-*). Só os semânticos usam.
+ * 2. Semânticos   → intenção (--nx-brand, --nx-text, --nx-danger...). Componentes e telas usam estes.
+ * 3. Componente   → decisões locais (--nx-field-*, --nx-toast-*), sempre apontando para semânticos.
+ *
+ * Tema: data-environment="dev" | "hml" | "prd" no elemento raiz. Sem atributo, vale PRD.
+ */
+
 :root {
   color-scheme: light;
 
-  --nx-brand: #1d3660;
-  --nx-brand-hover: #294979;
-  --nx-brand-pressed: #142746;
-  --nx-link: #1674b4;
-  --nx-focus: #1674b4;
-  --nx-menu: #06253a;
-  --nx-menu-active: #294979;
-  --nx-on-menu: #ffffff;
-  --nx-on-primary: #ffffff;
-  --nx-selected: #e8f1fc;
-  --nx-canvas: #f3f6fa;
-  --nx-surface: #ffffff;
-  --nx-text: #14233c;
-  --nx-muted: #4d5d73;
-  --nx-divider: #d7e0eb;
-  --nx-control-border: #74859a;
+  /* ---------- 1. Primitivos ---------- */
 
+  /* Azul Nexus (PRD) */
+  --nx-p-blue-50: #e8f1fc;
+  --nx-p-blue-75: #f3f6fa;
+  --nx-p-blue-500: #1674b4;
+  --nx-p-blue-600: #294979;
+  --nx-p-blue-700: #1d3660;
+  --nx-p-blue-800: #142746;
+  --nx-p-blue-900: #06253a;
+
+  /* Roxo (DEV) */
+  --nx-p-purple-50: #ede1f6;
+  --nx-p-purple-75: #f7f2fa;
+  --nx-p-purple-500: #702d9c;
+  --nx-p-purple-600: #5a3379;
+  --nx-p-purple-700: #6a2c91;
+  --nx-p-purple-750: #59227d;
+  --nx-p-purple-800: #471969;
+  --nx-p-purple-900: #342048;
+
+  /* Verde (HML) */
+  --nx-p-green-50: #e0f0e7;
+  --nx-p-green-75: #f0f7f3;
+  --nx-p-green-500: #13694d;
+  --nx-p-green-600: #1b5a42;
+  --nx-p-green-700: #12664b;
+  --nx-p-green-750: #0e543d;
+  --nx-p-green-800: #0a4532;
+  --nx-p-green-900: #14392c;
+
+  /* Neutros (azulados) */
+  --nx-p-gray-0: #ffffff;
+  --nx-p-gray-100: #edf1f6;
+  --nx-p-gray-200: #d7e0eb;
+  --nx-p-gray-500: #74859a;
+  --nx-p-gray-600: #4d5d73;
+  --nx-p-gray-700: #45566e;
+  --nx-p-gray-900: #14233c;
+
+  /* ---------- 2. Semânticos ---------- */
+
+  /* Ambiente (padrão: PRD) */
+  --nx-brand: var(--nx-p-blue-700); /* Ação principal: botão primário, página atual da paginação. */
+  --nx-brand-hover: var(--nx-p-blue-600); /* Hover da ação principal. */
+  --nx-brand-pressed: var(--nx-p-blue-800); /* Ação pressionada. */
+  --nx-link: var(--nx-p-blue-500); /* Links em texto corrido. */
+  --nx-focus: var(--nx-p-blue-500); /* Anel de foco (2 px, afastamento de 2 px). */
+  --nx-menu: var(--nx-p-blue-900); /* Menu lateral e cabeçalho. */
+  --nx-menu-active: var(--nx-p-blue-600); /* Item ativo do menu. */
+  --nx-canvas: var(--nx-p-blue-75); /* Fundo da página. */
+  --nx-selected: var(--nx-p-blue-50); /* Seleção em superfície clara, cabeçalho de tabela. */
+  --nx-on-primary: #ffffff; /* Texto sobre a ação principal. */
+  --nx-on-menu: #ffffff; /* Texto sobre o menu. */
+
+  /* Superfícies e texto (compartilhados) */
+  --nx-surface: var(--nx-p-gray-0); /* Cartões, modais, campos. */
+  --nx-subtle: var(--nx-p-gray-100); /* Hover de linha, áreas secundárias. */
+  --nx-text: var(--nx-p-gray-900); /* Texto principal e títulos. */
+  --nx-muted: var(--nx-p-gray-600); /* Texto auxiliar, helper text. */
+  --nx-divider: var(--nx-p-gray-200); /* Divisores decorativos. Não usar em controles. */
+  --nx-control-border: var(--nx-p-gray-500); /* Contorno de campos e botão secundário (≥ 3:1). */
+
+  /* Estados operacionais */
   --nx-success: #13604a;
   --nx-success-bg: #e6f5ee;
   --nx-warning: #805000;
@@ -26,22 +84,28 @@
   --nx-danger-bg: #fce9ec;
   --nx-info: #145487;
   --nx-info-bg: #e7f2fc;
-  --nx-neutral: #45566e;
-  --nx-neutral-bg: #edf1f6;
+  --nx-neutral: var(--nx-p-gray-700);
+  --nx-neutral-bg: var(--nx-p-gray-100);
 
+  /* Séries de gráfico */
   --nx-series-1: var(--nx-brand);
   --nx-series-2: #08766c;
   --nx-series-3: #6c46a0;
   --nx-series-4: #9c570f;
 
+  /* Tipografia */
   --nx-font: Roboto, 'Segoe UI', Arial, sans-serif;
-  --nx-presentation-font: Poppins, var(--nx-font);
-  --nx-caption: 0.75rem / 1rem var(--nx-font);
-  --nx-body: 0.875rem / 1.25rem var(--nx-font);
-  --nx-body-lg: 1rem / 1.5rem var(--nx-font);
-  --nx-heading-sm: 600 1.125rem / 1.5rem var(--nx-font);
-  --nx-heading: 600 1.5rem / 2rem var(--nx-font);
-  --nx-heading-lg: 700 2rem / 2.5rem var(--nx-font);
+  --nx-font-mono: 'Roboto Mono', Consolas, monospace;
+  --nx-presentation-font: Poppins, var(--nx-font); /* Só em apresentações (PDF de paleta). */
+  --nx-heading-lg: 700 2rem / 2.5rem var(--nx-font); /* 32/40 título de página */
+  --nx-heading: 600 1.5rem / 2rem var(--nx-font); /* 24/32 título de seção, modal */
+  --nx-heading-sm: 600 1.125rem / 1.5rem var(--nx-font); /* 18/24 título de cartão */
+  --nx-body-lg: 1rem / 1.5rem var(--nx-font); /* 16/24 corpo ampliado, texto digitado */
+  --nx-body: 0.875rem / 1.25rem var(--nx-font); /* 14/20 corpo padrão, tabelas */
+  --nx-label: 500 0.875rem / 1.25rem var(--nx-font); /* 14/20 rótulos e botões */
+  --nx-caption: 0.75rem / 1rem var(--nx-font); /* 12/16 auxiliar, mensagem de campo */
+
+  /* Espaçamento (base 4 px) */
   --nx-space-1: 4px;
   --nx-space-2: 8px;
   --nx-space-3: 12px;
@@ -49,36 +113,85 @@
   --nx-space-6: 24px;
   --nx-space-8: 32px;
   --nx-space-12: 48px;
-  --nx-radius-sm: 4px;
-  --nx-radius: 8px;
-  --nx-radius-lg: 12px;
-  --nx-radius-pill: 999px;
-  --nx-control-height: 40px;
-  --nx-touch-height: 44px;
-  --nx-row-height: 48px;
-  --nx-shadow-overlay: 0 24px 72px rgb(20 35 60 / 24%);
+
+  /* Forma */
+  --nx-radius-sm: 4px; /* Elementos internos (chips dentro de campos). */
+  --nx-radius: 8px; /* Campos e botões. */
+  --nx-radius-lg: 12px; /* Cartões e diálogos. */
+  --nx-radius-pill: 999px; /* Badges de estado, paginação. */
+
+  /* Tamanhos */
+  --nx-control-sm: 32px;
+  --nx-control-height: 40px; /* Padrão desktop. */
+  --nx-control-lg: 48px;
+  --nx-touch-height: 44px; /* Área de toque mínima. */
+  --nx-row-height: 48px; /* Linha de tabela. */
+  --nx-icon-sm: 16px;
+  --nx-icon: 20px;
+  --nx-icon-lg: 24px;
+
+  /* Elevação */
+  --nx-shadow-xs: 0 1px 2px rgb(20 35 60 / 8%); /* Campo, botão secundário. */
+  --nx-shadow-sm: 0 1px 3px rgb(20 35 60 / 10%), 0 1px 2px rgb(20 35 60 / 6%); /* Cartão em repouso. */
+  --nx-shadow-md: 0 4px 12px rgb(20 35 60 / 12%); /* Dropdown, painel de filtros. */
+  --nx-shadow-lg: 0 12px 32px rgb(20 35 60 / 16%); /* Toast, popover. */
+  --nx-shadow-overlay: 0 24px 72px rgb(20 35 60 / 24%); /* Modal. */
+
+  /* Movimento */
+  --nx-ease: cubic-bezier(0.2, 0, 0, 1);
+  --nx-duration-fast: 120ms; /* Hover, foco, troca de cor. */
+  --nx-duration-enter: 200ms; /* Entrada de toast e menu. */
+  --nx-duration-exit: 150ms; /* Saída. */
+  --nx-duration-modal: 250ms;
+
+  /* Camadas */
+  --nx-z-header: 100;
+  --nx-z-dropdown: 200;
+  --nx-z-modal: 400;
+  --nx-z-toast: 500;
+
+  /* ---------- 3. Componente ---------- */
+
+  /* Campo de texto */
+  --nx-field-border: var(--nx-control-border);
+  --nx-field-border-hover: var(--nx-text);
+  --nx-field-border-focus: var(--nx-focus);
+  --nx-field-border-error: var(--nx-danger); /* Borda vermelha do campo com erro. */
+  --nx-field-message-error: var(--nx-danger); /* Mensagem abaixo do campo com erro. */
+  --nx-field-bg-disabled: var(--nx-subtle);
+
+  /* Toast */
+  --nx-toast-duration: 7000ms; /* Todo toast fecha sozinho após 7 segundos. */
+  --nx-toast-width: 360px;
+  --nx-toast-offset: 16px; /* 12 px no celular. */
 }
 
 [data-environment='dev'] {
-  --nx-brand: #6a2c91;
-  --nx-brand-hover: #59227d;
-  --nx-brand-pressed: #471969;
-  --nx-link: #702d9c;
-  --nx-focus: #702d9c;
-  --nx-menu: #342048;
-  --nx-menu-active: #5a3379;
-  --nx-canvas: #f7f2fa;
-  --nx-selected: #ede1f6;
+  --nx-brand: var(--nx-p-purple-700);
+  --nx-brand-hover: var(--nx-p-purple-750);
+  --nx-brand-pressed: var(--nx-p-purple-800);
+  --nx-link: var(--nx-p-purple-500);
+  --nx-focus: var(--nx-p-purple-500);
+  --nx-menu: var(--nx-p-purple-900);
+  --nx-menu-active: var(--nx-p-purple-600);
+  --nx-canvas: var(--nx-p-purple-75);
+  --nx-selected: var(--nx-p-purple-50);
 }
 
 [data-environment='hml'] {
-  --nx-brand: #12664b;
-  --nx-brand-hover: #0e543d;
-  --nx-brand-pressed: #0a4532;
-  --nx-link: #13694d;
-  --nx-focus: #13694d;
-  --nx-menu: #14392c;
-  --nx-menu-active: #1b5a42;
-  --nx-canvas: #f0f7f3;
-  --nx-selected: #e0f0e7;
+  --nx-brand: var(--nx-p-green-700);
+  --nx-brand-hover: var(--nx-p-green-750);
+  --nx-brand-pressed: var(--nx-p-green-800);
+  --nx-link: var(--nx-p-green-500);
+  --nx-focus: var(--nx-p-green-500);
+  --nx-menu: var(--nx-p-green-900);
+  --nx-menu-active: var(--nx-p-green-600);
+  --nx-canvas: var(--nx-p-green-75);
+  --nx-selected: var(--nx-p-green-50);
+}
+
+@media (max-width: 600px) {
+  :root {
+    --nx-toast-offset: 12px;
+  }
 }

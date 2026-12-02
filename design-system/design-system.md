@@ -1,213 +1,270 @@
-# Design system dos sistemas Nexus
+# Design system Nexus
 
-Este guia define a apresentação compartilhada de produtos Nexus. Use o padrão para interfaces de consulta, cadastro e operação.
+Padrão de interface para todos os sistemas Nexus, em projetos novos e na evolução dos existentes. A estrutura segue o modelo da pasta [`template/`](template/README.md): tokens em camadas, fundamentos, componentes com anatomia, estados e regras, e acessibilidade. Os valores, os temas por ambiente e as regras de negócio são os da Nexus.
 
-## O que é um token?
+[Tokens CSS](tokens.css) · [Guia HTML interativo](index.html) · [Modelo de referência](template/README.md)
 
-Um token é um nome reutilizável para uma decisão de design. Ele indica a função de um valor, como a cor da ação principal, o espaçamento entre campos ou a altura de uma linha.
+## Princípios
 
-O token `--nx-brand` representa a ação principal. Seu valor é `#6A2C91` em DEV, `#12664B` em HML e `#1D3660` em PRD. O token `--nx-space-4` representa um espaçamento de 16 px. Use o nome do token no componente para que o tema aplique o valor correspondente.
+1. **O ambiente sempre visível.** DEV, HML e PRD têm cores próprias e o nome do ambiente no cabeçalho. Ninguém deve confundir homologação com produção.
+2. **Token, nunca valor solto.** Componentes usam só tokens semânticos (`--nx-brand`, `--nx-muted`, `--nx-space-4`). Um HEX escrito direto num componente é um bug.
+3. **Acessível por padrão.** WCAG 2.2 AA: 4,5:1 para texto, 3:1 para bordas de controle, ícones e foco.
+4. **Uma ação principal por região.** O botão primário aparece no máximo uma vez por página, modal ou cartão.
+5. **Feedback no lugar certo.** Resultado geral de uma ação vai no Toast de 7 segundos. Erro de preenchimento vai no próprio campo, com borda vermelha e mensagem abaixo.
+6. **Dados financeiros sem ambiguidade.** Moeda sempre visível, formato pt-BR, números tabulares.
 
-[Tokens CSS](tokens.css) · [Guia HTML interativo](index.html)
+## Como os tokens funcionam: 3 camadas
 
-## Cores por ambiente
+| Camada | Exemplo | Quem usa |
+| --- | --- | --- |
+| **Primitivo**: valor bruto, sem intenção | `--nx-p-green-700` = `#12664B` | Só os tokens semânticos |
+| **Semântico**: a intenção, muda por ambiente | `--nx-brand` = roxo em DEV, verde em HML, azul em PRD | Componentes e telas |
+| **Componente**: decisão local | `--nx-field-border-error` = `var(--nx-danger)` | O próprio componente |
 
-| Ambiente | Contexto        | Família    |
-| -------- | --------------- | ---------- |
-| DEV      | Desenvolvimento | Roxo       |
-| HML      | Homologação     | Verde      |
-| PRD      | Produção        | Azul Nexus |
+O ambiente é escolhido com `data-environment="dev"`, `"hml"` ou `"prd"` no elemento raiz (`<html>`). Sem o atributo, vale PRD. Em MUI, mapeie os semânticos no `ThemeProvider` (`palette.primary.main = --nx-brand`, e assim por diante).
 
-| Papel                       | Token CSS                  | DEV       | HML       | PRD       |
-| --------------------------- | -------------------------- | --------- | --------- | --------- |
-| Ação principal              | `--nx-brand`               | `#6A2C91` | `#12664B` | `#1D3660` |
-| Hover da ação               | `--nx-brand-hover`         | `#59227D` | `#0E543D` | `#294979` |
-| Ação pressionada            | `--nx-brand-pressed`       | `#471969` | `#0A4532` | `#142746` |
-| Link / foco                 | `--nx-link` / `--nx-focus` | `#702D9C` | `#13694D` | `#1674B4` |
-| Menu e cabeçalho            | `--nx-menu`                | `#342048` | `#14392C` | `#06253A` |
-| Item ativo do menu          | `--nx-menu-active`         | `#5A3379` | `#1B5A42` | `#294979` |
-| Fundo da página             | `--nx-canvas`              | `#F7F2FA` | `#F0F7F3` | `#F3F6FA` |
-| Seleção em superfície clara | `--nx-selected`            | `#EDE1F6` | `#E0F0E7` | `#E8F1FC` |
+## Cores
 
-- Use os tokens do ambiente em ações principais, links, foco, navegação e fundo da página. Use texto branco sobre o menu e a ação principal.
-- Identifique o ambiente com o texto DEV, HML ou PRD no cabeçalho. Marque o item ativo do menu com cor, peso do texto e uma faixa lateral em alto contraste.
-- Mantenha superfícies, tipografia e cores de estado compartilhadas. O verde de HML identifica o ambiente. O texto Concluído identifica o resultado de uma operação.
+### Cores por ambiente
 
-Use `--nx-on-primary` e `--nx-on-menu`, ambos `#FFFFFF`, para texto sobre a ação principal e sobre a navegação escura. Para definir o tema no HTML, use `data-environment="dev"`, `data-environment="hml"` ou `data-environment="prd"` no elemento raiz do sistema.
+| Papel | Token | DEV | HML | PRD |
+| --- | --- | --- | --- | --- |
+| Ação principal | `--nx-brand` | `#6A2C91` | `#12664B` | `#1D3660` |
+| Hover da ação | `--nx-brand-hover` | `#59227D` | `#0E543D` | `#294979` |
+| Ação pressionada | `--nx-brand-pressed` | `#471969` | `#0A4532` | `#142746` |
+| Link / foco | `--nx-link` / `--nx-focus` | `#702D9C` | `#13694D` | `#1674B4` |
+| Menu e cabeçalho | `--nx-menu` | `#342048` | `#14392C` | `#06253A` |
+| Item ativo do menu | `--nx-menu-active` | `#5A3379` | `#1B5A42` | `#294979` |
+| Fundo da página | `--nx-canvas` | `#F7F2FA` | `#F0F7F3` | `#F3F6FA` |
+| Seleção em superfície clara | `--nx-selected` | `#EDE1F6` | `#E0F0E7` | `#E8F1FC` |
 
-## Fundamentos compartilhados
+Texto sobre a ação principal e sobre o menu: `--nx-on-primary` e `--nx-on-menu`, ambos `#FFFFFF`. Contraste do branco sobre a ação principal: 8,82:1 em DEV, 6,94:1 em HML e 12,01:1 em PRD.
 
-### Cores
+### Cores compartilhadas
 
-| Papel              | Token CSS             | Hex       |
-| ------------------ | --------------------- | --------- |
-| Superfície         | `--nx-surface`        | `#FFFFFF` |
-| Texto principal    | `--nx-text`           | `#14233C` |
-| Texto auxiliar     | `--nx-muted`          | `#4D5D73` |
-| Divisor decorativo | `--nx-divider`        | `#D7E0EB` |
-| Borda de controle  | `--nx-control-border` | `#74859A` |
-
-### Tipografia de interface
-
-Use Roboto com Segoe UI ou Arial como alternativas locais. Use numerais tabulares em valores e quantidades.
-
-| Papel            | Token CSS         | Tamanho | Altura de linha | Peso |
-| ---------------- | ----------------- | ------- | --------------- | ---- |
-| Título de página | `--nx-heading-lg` | 32 px   | 40 px           | 700  |
-| Título de seção  | `--nx-heading`    | 24 px   | 32 px           | 600  |
-| Título de cartão | `--nx-heading-sm` | 18 px   | 24 px           | 600  |
-| Corpo ampliado   | `--nx-body-lg`    | 16 px   | 24 px           | 400  |
-| Corpo            | `--nx-body`       | 14 px   | 20 px           | 400  |
-| Texto auxiliar   | `--nx-caption`    | 12 px   | 16 px           | 400  |
-
-### Espaçamento, forma e marca
-
-- Use uma escala em múltiplos de 4 px. Os valores são 4, 8, 12, 16, 24, 32 e 48 px.
-- Use 8 px entre ícone e texto, 16 px entre controles e 24 px entre seções.
-- Use raio de 8 px em campos e botões, e de 12 px em cartões e diálogos.
-- Use controles de 40 px no desktop, área de toque de 44 × 44 px e linhas de tabela de 48 px como base.
-- Use a marca colorida em fundo claro e a branca em fundo escuro. Preserve a proporção e mantenha 16 px de respiro interno ao redor da marca em cabeçalhos, menus e telas de acesso. Use a textura institucional na autenticação.
+| Token | Hex | Uso |
+| --- | --- | --- |
+| `--nx-surface` | `#FFFFFF` | Cartões, modais, campos |
+| `--nx-subtle` | `#EDF1F6` | Hover de linha, áreas secundárias |
+| `--nx-text` | `#14233C` | Texto principal e títulos |
+| `--nx-muted` | `#4D5D73` | Texto auxiliar, helper text |
+| `--nx-divider` | `#D7E0EB` | Divisores decorativos (não usar em controles) |
+| `--nx-control-border` | `#74859A` | Contorno de campos e botão secundário |
 
 ### Estados operacionais
 
-Exiba somente o texto genérico da primeira coluna como rótulo do estado. Em tabelas, use texto simples. Use cor como apoio visual e aplique as combinações de texto e fundo em mensagens de feedback.
+| Texto exibido | Texto | Fundo | Uso |
+| --- | --- | --- | --- |
+| Concluído | `--nx-success` `#13604A` | `--nx-success-bg` `#E6F5EE` | Operação finalizada |
+| Ação necessária | `--nx-warning` `#805000` | `--nx-warning-bg` `#FFF2D9` | Exige revisão ou complemento |
+| Erro | `--nx-danger` `#A61E35` | `--nx-danger-bg` `#FCE9EC` | Falha, campo inválido |
+| Informação | `--nx-info` `#145487` | `--nx-info-bg` `#E7F2FC` | Contexto sem ação |
+| Neutro | `--nx-neutral` `#45566E` | `--nx-neutral-bg` `#EDF1F6` | Rascunho, sem estado |
 
-| Texto exibido   | Token de texto | Hex do texto | Token de fundo    | Hex do fundo |
-| --------------- | -------------- | ------------ | ----------------- | ------------ |
-| Concluído       | `--nx-success` | `#13604A`    | `--nx-success-bg` | `#E6F5EE`    |
-| Ação necessária | `--nx-warning` | `#805000`    | `--nx-warning-bg` | `#FFF2D9`    |
-| Erro            | `--nx-danger`  | `#A61E35`    | `--nx-danger-bg`  | `#FCE9EC`    |
-| Informação      | `--nx-info`    | `#145487`    | `--nx-info-bg`    | `#E7F2FC`    |
-| Neutro          | `--nx-neutral` | `#45566E`    | `--nx-neutral-bg` | `#EDF1F6`    |
+### Regras de uso
 
-## Componentes
+- Cor do ambiente só em ação principal, links, foco, navegação e fundo da página. Superfícies, texto e estados são iguais nos três ambientes.
+- O verde de HML identifica o ambiente; o texto "Concluído" identifica o resultado. Não use a cor do ambiente para indicar estado.
+- Cor nunca sozinha: todo estado tem texto. Em tabelas, use o badge com o texto genérico da primeira coluna.
+- Bordas: `--nx-divider` para divisores e cartões; `--nx-control-border` para controles (é o que passa 3:1).
+- Gráficos usam `--nx-series-1` a `--nx-series-4` e, quando precisar de mais séries, a paleta complementar do PDF, com contraste validado.
 
-### Botões e campos
+## Tipografia
 
-- Use uma ação principal por região. Mantenha o verbo no celular.
-- Durante o envio, exiba o progresso e bloqueie o reenvio.
-- Use ícones Material de 20–24 px e dê um nome acessível a botões só com ícone.
-- Exiba o símbolo de moeda junto ao campo monetário. Identifique a moeda também no rótulo acessível.
-- Use uma mensagem curta que explique o resultado e ofereça uma ação possível.
+Roboto, com Segoe UI e Arial como alternativas locais. Poppins é só para apresentações (ver `Paleta e formatações.pdf`). Números em tabelas e valores usam `font-variant-numeric: tabular-nums`.
 
-### Tabelas
+| Token | Tamanho / altura | Peso | Uso |
+| --- | --- | --- | --- |
+| `--nx-heading-lg` | 32 / 40 | 700 | Título da página |
+| `--nx-heading` | 24 / 32 | 600 | Título de seção e de modal |
+| `--nx-heading-sm` | 18 / 24 | 600 | Título de cartão |
+| `--nx-body-lg` | 16 / 24 | 400 | Corpo ampliado, texto digitado em campos |
+| `--nx-body` | 14 / 20 | 400 | **Padrão da interface**, tabelas |
+| `--nx-label` | 14 / 20 | 500 | Rótulos de campo e botões |
+| `--nx-caption` | 12 / 16 | 400 | Texto auxiliar e mensagem de erro do campo |
 
-- Use cabeçalhos com a unidade pertinente e mantenha a ordenação visível na coluna ativa.
-- Exiba o símbolo de moeda em cada valor monetário, inclusive quando o cabeçalho já informa a moeda e quando o valor é zero.
-- Use o formato pt-BR. Exemplos de valores monetários são R$ 1.234,56, US$ 1.234,56 e € 1.234,56. Use $ em um contexto que identifique uma única moeda sem ambiguidade.
-- Quando a tabela reunir moedas que compartilham $, use símbolos distintos ou exiba também o código ISO da moeda.
-- Alinhe valores à direita e use numerais tabulares para comparar montantes.
-- Use duas casas decimais como padrão para valores monetários. Aplique a precisão da moeda ou da operação quando houver regra específica.
-- Exiba quantidades, percentuais e cotações com a unidade e a precisão do domínio.
-- Use dd/MM/aaaa para datas. Use — para valor ausente e exiba zero monetário com o símbolo, como R$ 0,00.
-- Reserve a coluna Ações para os ícones de editar e excluir. Dê a cada botão um nome acessível que identifique a ação e o registro.
-- No celular, use cartões para listas simples. Em dados comparativos, mantenha as colunas e limite a rolagem horizontal ao grid.
+## Espaçamento e grid
 
-Use o formatador de moeda por valor. A moeda deve vir do registro ou do contexto explícito da coluna.
+Base de **4 px**. Valores: 4, 8, 12, 16, 24, 32 e 48 px (`--nx-space-1` a `--nx-space-12`).
+
+| Relação | Token |
+| --- | --- |
+| Rótulo ↔ campo, campo ↔ mensagem | `--nx-space-1` (4) |
+| Ícone ↔ texto, botões lado a lado | `--nx-space-2` (8) |
+| Entre controles, padding de botão e alerta | `--nx-space-4` (16) |
+| Padding de cartão, entre seções | `--nx-space-6` (24) |
+| Entre blocos de página | `--nx-space-8` (32) |
+
+Pontos de quebra iniciais: 600 px para controles em telas estreitas e 900 px para navegação compacta (menu recolhido).
+
+## Forma
+
+`--nx-radius` (8 px) em campos e botões, `--nx-radius-lg` (12 px) em cartões e diálogos, `--nx-radius-pill` em badges e na paginação. Um elemento dentro de outro usa raio menor que o do pai.
+
+## Tamanhos
+
+Controles de 40 px no desktop (`--nx-control-height`), área de toque de 44 × 44 px, linhas de tabela de 48 px. Ícones Material de 20 px em botões e campos, 24 px na navegação.
+
+## Elevação
+
+Cinco níveis: `--nx-shadow-xs` (campo), `-sm` (cartão em repouso), `-md` (dropdown, painel de filtros), `-lg` (toast) e `-overlay` (modal). Quanto mais o elemento flutua, maior a sombra.
+
+## Movimento
+
+- Hover, foco e troca de cor: 120 ms (`--nx-duration-fast`), curva `--nx-ease`.
+- Entrada de toast e menu: 200 ms. Saída: 150 ms. Modais: 250 ms.
+- Com `prefers-reduced-motion: reduce`, troque deslocamentos por fade ou desligue.
+
+## Iconografia e marca
+
+- Material Icons, sempre o mesmo pacote. 20–24 px, cor por `currentColor`.
+- Botão só com ícone tem nome acessível que identifica ação e registro ("Excluir transferência de 27/11/2026").
+- Marca colorida em fundo claro e branca em fundo escuro, com 16 px de respiro em cabeçalhos, menus e telas de acesso. Textura institucional na autenticação.
+
+## Voz e conteúdo
+
+- Português do Brasil. **Botões em caixa alta** (`NOVA TRANSFERÊNCIA`, `FILTRAR`, `SALVAR`), começando com verbo sempre que possível. Demais textos em frase normal.
+- Mensagens dizem o que houve e como resolver: "Informe o valor da transferência." em vez de "Campo obrigatório".
+- Moeda: `R$ 1.234,56`, `US$ 1.234,56`, `€ 1.234,56`. Zero monetário com símbolo: `R$ 0,00`. Valor ausente: `—`.
+- Datas em `dd/MM/aaaa`.
+- Sem exclamações em mensagens do sistema e sem emoji.
 
 ```js
 const formatarMoeda = (valor, moeda) =>
   new Intl.NumberFormat('pt-BR', { style: 'currency', currency: moeda }).format(valor)
-
-formatarMoeda(1234.56, 'BRL')
-formatarMoeda(1234.56, 'USD')
 ```
+
+## Mensagens do sistema
+
+São só dois padrões. Escolha pelo escopo da mensagem:
+
+| Escopo | Padrão | Exemplo |
+| --- | --- | --- |
+| Resultado geral de uma ação (salvar, excluir, importar, falha de servidor) | **Toast**, 7 segundos | "Concluído. Transferência salva com sucesso." |
+| Problema de preenchimento de um campo | **Mensagem no formulário**: borda vermelha + texto abaixo do campo | "Informe o valor da transferência." |
+
+Não use Toast para validação de campo, nem mensagem de campo para resultado de operação.
+
+### Toast
+
+| Variante | Texto de exemplo | Texto | Fundo | Papel ARIA |
+| --- | --- | --- | --- | --- |
+| Sucesso | Concluído. Transferência salva com sucesso. | `#13604A` | `#E6F5EE` | `role="status"` |
+| Erro | Erro. Não foi possível salvar a transferência. | `#A61E35` | `#FCE9EC` | `role="alert"` |
+| Atenção | Ação necessária. Revise os dados antes de continuar. | `#805000` | `#FFF2D9` | `role="status"` |
+| Informação | Informação. A importação continua em segundo plano. | `#145487` | `#E7F2FC` | `role="status"` |
+
+- Canto superior direito, 16 px das bordas no desktop e 12 px no celular. Empilha de cima para baixo, no máximo 3.
+- Fecha sozinho após **7 segundos** (`--nx-toast-duration: 7000ms`) e tem botão de fechar com nome acessível "Fechar mensagem".
+- O tempo pausa enquanto o mouse está sobre o toast ou ele tem foco.
+- Ícone, texto e cor juntos. O texto começa com o estado ("Concluído.", "Erro.").
+- Largura de 360 px no desktop; no celular ocupa a largura menos 12 px de cada lado.
+
+### Mensagem no formulário (campo com erro)
+
+Anatomia:
+
+1. **Rótulo** visível (`--nx-label`, `--nx-text`). `*` quando obrigatório.
+2. **Campo** com borda `--nx-field-border-error` (vermelho `#A61E35`) de 1 px; no foco, a borda continua vermelha e o anel de foco aparece por fora.
+3. **Mensagem** logo abaixo do campo, a 4 px, em `--nx-caption` e cor `--nx-field-message-error`, com ícone de erro de 16 px. A mensagem substitui o texto de ajuda enquanto o erro existir.
+
+Regras:
+
+- Valide ao sair do campo e ao enviar, nunca a cada tecla. O erro some assim que o valor fica válido.
+- Ao enviar com erros, mova o foco para o primeiro campo inválido. Com mais de três erros, mostre também um resumo no topo do formulário.
+- A mensagem diz como resolver: "Informe uma data igual ou posterior a 01/12/2026."
+- Preserve o que foi digitado ao mostrar o erro, ao voltar de etapa e ao tentar novamente.
+- A borda vermelha sozinha não basta: sempre há texto.
+
+```html
+<div class="nx-field nx-field--error">
+  <label for="valor">Valor da transferência *</label>
+  <input id="valor" aria-invalid="true" aria-describedby="valor-msg" required />
+  <p id="valor-msg" class="nx-field__message">Informe o valor da transferência.</p>
+</div>
+```
+
+Em MUI: `<TextField error helperText="Informe o valor da transferência." />`, com `palette.error.main` mapeado para `--nx-danger`.
+
+## Componentes
+
+Cada componente tem uma prévia ao vivo no [guia HTML](index.html).
+
+### Button
+
+- Variantes: **primário** (preenchido com `--nx-brand`), **secundário** (borda `--nx-control-border`), **texto** (cor `--nx-link`) e **perigo** (preenchido com `--nx-danger`, só em confirmação de exclusão).
+- Uma ação principal por região. Texto em caixa alta, ícone opcional à esquerda.
+- Durante o envio, mostre progresso, desabilite e marque `aria-busy`. Bloqueie reenvio.
+- Ações de editar e excluir em tabelas são botões só com ícone.
+
+### Campo de texto (Input)
+
+- Estados: padrão, hover (borda `--nx-text`), foco (anel `--nx-focus`), **erro** (ver acima), desabilitado (`--nx-subtle`).
+- Altura de 40 px, texto digitado em 16 px.
+- Campo monetário mostra o símbolo da moeda junto ao campo e no rótulo acessível.
+- Placeholder é exemplo de formato, não instrução.
+
+### Badge de estado
+
+Rótulo com o texto genérico do estado (Concluído, Ação necessária, Erro, Informação, Neutro), fundo `*-bg`, texto na cor do estado, raio pill.
+
+### Card
+
+Superfície `--nx-surface`, borda `--nx-divider`, raio 12 px, padding 24 px. Título em `--nx-heading-sm`, ações no rodapé alinhadas à direita.
+
+### Tabela (grid)
+
+- Cabeçalho com a unidade pertinente e ordenação visível na coluna ativa. Colunas sem ordenação explicam o motivo no `title`.
+- O título do grid é omitido.
+- Valores alinhados à direita, com símbolo de moeda em cada valor e duas casas decimais.
+- Coluna **Ações** só com os ícones de editar e excluir.
+- No celular, cartões para listas simples; para dados comparativos, mantenha as colunas com rolagem horizontal só no grid.
+
+### Paginação
+
+- **10, 25, 50 ou 100** itens por página.
+- Rodapé: `Exibindo 1 até 10 de 25 registros`.
+- No máximo cinco números, com reticências (`1 2 3 ... 9`) e setas `<` `>`.
+- Página atual com fundo circular em `--nx-brand`.
 
 ### Filtros
 
-- Dê um rótulo visível a cada filtro e mostre o resultado após aplicar os critérios.
-- Em filtros monetários, identifique a moeda e mantenha o símbolo visível junto de cada campo da faixa, como valor mínimo R$ e valor máximo R$.
-- Em uma lista multimoeda, selecione a moeda antes de comparar ou filtrar montantes.
-- Mostre os filtros aplicados, a quantidade de resultados e a ação Limpar.
-- Ao aplicar ou limpar filtros, volte à primeira página. Limpar restaura os valores padrão.
-- No carregamento, use linhas de estrutura e anuncie o estado. Quando a busca vier vazia, mostre como ajustar ou limpar os filtros.
-- Se a consulta falhar, preserve os critérios e ofereça a ação Tentar novamente.
+- Botão `FILTROS` ao lado da ação principal, recolhido no início, com ícone de funil.
+- O painel suporta texto livre, dropdown com busca, multisseleção, seleção única, intervalo de datas, intervalo de valores (sempre com símbolo monetário) e booleano por rádio **Sim / Não / Todos**.
+- Termina com `FILTRAR` e um botão de limpar só com ícone. Aplicar ou limpar volta à primeira página.
+- Depois de filtrar, mostre o resumo dos filtros, a quantidade de resultados e o link `Expandir detalhamento` / `Retrair detalhamento`.
+- Carregando: linhas de estrutura. Vazio: como ajustar ou limpar. Falha: preserve os critérios e ofereça `TENTAR NOVAMENTE`.
 
-### Modais
+### Modal
 
-- Use cabeçalho para título, contexto e ação de fechar. Use rodapé para as ações do fluxo.
-- Permita rolagem vertical somente no corpo do modal. Mantenha o topo e o rodapé fixos dentro do modal, inclusive em telas pequenas e com zoom.
-- Limite a altura do modal à janela, bloqueie a rolagem da página ao fundo e mantenha o corpo flexível. Em MUI, use DialogTitle, DialogContent com a rolagem e DialogActions.
-- Mostre erros junto ao campo e preserve o preenchimento ao voltar de etapa ou ao tentar novamente.
-- Na exclusão, identifique o registro e explique a consequência. Dê foco inicial à ação segura.
+| Região | Comportamento |
+| --- | --- |
+| Topo | Fixo: título, contexto e botão fechar |
+| Corpo | Única região com rolagem |
+| Rodapé | Fixo: ações do fluxo |
 
-| Região | Comportamento            |
-| ------ | ------------------------ |
-| Topo   | Fixo dentro do modal     |
-| Corpo  | Única região com rolagem |
-| Rodapé | Fixo dentro do modal     |
+- Altura limitada à janela, página ao fundo sem rolagem. Em MUI: `DialogTitle`, `DialogContent` e `DialogActions`.
+- Erros aparecem nos campos (mensagem no formulário). O resultado de salvar aparece em Toast depois que o modal fecha.
+- Exclusão identifica o registro, explica a consequência e dá foco inicial à ação segura.
 
 ### Gráficos
 
-- Rotule período, unidade e séries.
-- Combine cor com traço, marcador ou rótulo.
-- Ofereça os valores em tabela ou texto.
-- Use a paleta complementar do PDF quando o gráfico precisar de séries adicionais e valide seu contraste.
+Rotule período, unidade e séries. Combine cor com traço, marcador ou rótulo. Ofereça os valores em tabela ou texto.
 
-## Contraste e teclado
+## Acessibilidade
 
-### O que é contraste?
+- Meta **WCAG 2.2 AA**. Meça o par real de texto e fundo em cada ambiente.
+- Foco visível em todo elemento interativo: contorno de 2 px, afastamento de 2 px, `--nx-focus` em superfícies claras e branco no menu escuro.
+- Tab segue a ordem visual. Modais prendem o foco, fecham com Esc e devolvem o foco à origem.
+- Campo com erro: `aria-invalid="true"` e `aria-describedby` apontando para a mensagem.
+- Toast de erro usa `role="alert"`; os demais, `role="status"`.
+- Teste com teclado, zoom de 200% e largura de 320 px.
 
-- Contraste é a diferença de luminosidade entre dois elementos. A razão 4,5:1 indica que suas luminâncias ajustadas têm uma relação de 4,5 para 1.
-- Adote WCAG 2.2 AA como referência. Exija pelo menos 4,5:1 para texto comum e 3:1 para texto grande. Exija 3:1 para partes visuais necessárias para identificar um controle, um estado ou um elemento gráfico.
-- Meça o par real de frente e fundo em cada ambiente. Inclua texto auxiliar, links, ícones de ação, bordas necessárias e indicadores de foco.
-
-Texto branco sobre a ação principal tem contraste de 8,82:1 em DEV, 6,94:1 em HML e 12,01:1 em PRD.
-
-### Como medir 4,5:1
-
-1. Converta cada canal RGB de 0–255 para 0–1 e aplique a conversão sRGB. Para cada canal, use \`c/12,92\` quando \`c ≤ 0,04045\` e \`((c + 0,055) / 1,055)²,⁴\` nos demais casos.
-2. Calcule a luminância relativa com \`L = 0,2126R + 0,7152G + 0,0722B\`.
-3. Separe a maior luminância \`L1\` da menor \`L2\` e calcule \`(L1 + 0,05) / (L2 + 0,05)\`. O resultado deve ser pelo menos \`4,5\` para texto comum.
-4. Meça sempre a combinação real de texto e fundo. Texto branco \`#FFFFFF\` sobre DEV \`#6A2C91\` resulta em aproximadamente \`8,82:1\`.
-
-Ferramentas de inspeção de contraste fazem essas quatro etapas automaticamente. A fórmula permite auditar o número e comparar ambientes.
-
-[Contraste de texto](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) · [Contraste de controles e gráficos](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
-
-### Como funciona a navegação por teclado?
-
-- Acessibilidade por teclado permite usar a interface sem mouse. Foco é o indicador visível do controle que recebe a próxima ação.
-- Tab avança e Shift+Tab retorna. Enter ativa links e botões. Espaço também ativa botões. Use a ordem visual da tela como referência para a ordem do foco.
-- Mostre um contorno de foco de 2 px com afastamento de 2 px. Use o foco do ambiente sobre superfícies claras e branco no menu escuro.
-- Em modais, mova o foco para o diálogo, mantenha a ordem de Tab dentro dele, permita fechar com Esc e devolva o foco ao controle de origem ou a outro ponto lógico se o registro tiver sido removido.
-- Use nomes acessíveis em ícones e anuncie a atualização da contagem, mensagens de erro e conclusões.
-
-[Operação por teclado](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html) · [Indicador de foco](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html)
-
-## Toasts
-
-## Grids, paginação e filtros
-
-- Toda tela com grid oferece **10, 25, 50 ou 100 itens por página**.
-- O rodapé usa o formato: `Exibindo 1 até 10 de 25 registros`.
-- A paginação exibe no máximo cinco números; quando houver mais páginas, use reticências (`1 2 3 ... 9`) e setas `<` e `>`.
-- A página atual tem fundo circular na cor primária do ambiente; números e setas possuem estado de hover.
-- O título do grid é omitido. Colunas ordenáveis alternam crescente/decrescente; colunas sem ordenação ficam desabilitadas e explicam o motivo no `title`.
-- Botões usam texto em caixa alta. Ações de edição e exclusão são representadas por ícones.
-- O botão `FILTROS` fica ao lado de `NOVA TRANSFERÊNCIA`, inicia recolhido e usa ícone de funil com seta de expansão. O painel suporta texto livre, dropdown com filtro interno, multi-seleção, seleção única, intervalo de datas, intervalo de valores (sempre com símbolo monetário) e booleano por rádio **Sim / Não / Todos**.
-- Após filtrar, exiba o resumo dos filtros e o link `Expandir Detalhamento` / `Retrair detalhamento`; finalize com `FILTRAR` e um botão de limpar somente com ícone.
-
-Toasts são mensagens breves para o resultado geral de uma ação. O componente aparece no canto superior direito e desaparece após 7 segundos.
-
-| Variante | Texto de exemplo                                     | Texto HEX / RGB             | Fundo HEX / RGB               | Papel                                           |
-| -------- | ---------------------------------------------------- | --------------------------- | ----------------------------- | ----------------------------------------------- |
-| Sucesso  | Concluído. Transferência salva com sucesso.          | \`#13604A\` / (19, 96, 74)  | \`#E6F5EE\` / (230, 245, 238) | \`role="status"\`                               |
-| Erro     | Erro. Não foi possível salvar a transferência.       | \`#A61E35\` / (166, 30, 53) | \`#FCE9EC\` / (252, 233, 236) | \`role="alert"\` quando exigir atenção imediata |
-| Warning  | Ação necessária. Revise os dados antes de continuar. | \`#805000\` / (128, 80, 0)  | \`#FFF2D9\` / (255, 242, 217) | \`role="status"\`                               |
-
-- Posicione no canto superior direito, com 16 px das bordas no desktop e 12 px no celular.
-- Use texto e cor juntos. A cor reforça o significado e não substitui a mensagem.
-- Defina duração de 7.000 ms e inclua botão de fechar.
-- Não use Toast para validação de campo. Mostre o erro junto ao campo e use o Toast para o resultado geral da ação.
-
-## Aplicação por ambiente
-
-Os exemplos de páginas foram removidos deste guia. A implementação deve aplicar os mesmos tokens compartilhados com `data-environment="dev"`, `data-environment="hml"` ou `data-environment="prd"`. As cores de ambiente continuam distintas: roxo em DEV, verde em HML e azul Nexus em PRD.
+Como medir contraste: converta cada canal sRGB, calcule `L = 0,2126R + 0,7152G + 0,0722B` e faça `(L1 + 0,05) / (L2 + 0,05)`. Texto comum precisa de 4,5:1; bordas, ícones e foco, de 3:1.
 
 ## Adoção nos sistemas
 
-- Aplique os tokens no tema raiz a partir do ambiente configurado. Em MUI, mapeie paleta, tipografia, espaçamento e componentes no `ThemeProvider`.
-- Use os limites de 600 px para controles em telas estreitas e 900 px para navegação compacta como ponto de partida.
-- Em telas existentes, preserve as regras de negócio e mapeie os estados específicos para a apresentação definida neste guia.
-- Ao revisar a implementação, confira a identificação do ambiente, a cor da ação principal, menu e fundo, os símbolos monetários, os rótulos de estado, o contraste, o teclado e a rolagem interna dos modais.
+1. Importe `tokens.css` (ou mapeie os tokens no tema MUI) e defina `data-environment` a partir da configuração do ambiente.
+2. Use só tokens semânticos nos componentes.
+3. Troque alertas soltos e `alert()` por Toast de 7 s, e validações por mensagem no formulário.
+4. Na revisão, confira: identificação do ambiente, cor da ação principal, menu e fundo, símbolos monetários, rótulos de estado, campos com erro, contraste, teclado e rolagem interna dos modais.
