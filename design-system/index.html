@@ -27,6 +27,8 @@
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></symbol>
   <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4zM10 21h4" /></symbol>
   <symbol id="i-form" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" /><path d="M8 9h8M8 13h5M8 17h3" /></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.2-4.2" /></symbol>
+  <symbol id="i-tick" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7" /></symbol>
   <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6" /></symbol>
   <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></symbol>
 </svg>
@@ -65,10 +67,11 @@
     <p>Componentes</p>
     <a href="#botoes">Botões</a>
     <a href="#campos">Campos</a>
+    <a href="#dropdowns">Dropdowns</a>
     <a href="#badges">Badges e cards</a>
     <a href="#tabela">Tabela e paginação</a>
     <a href="#filtros">Filtros</a>
-    <a href="#modal">Modal</a>
+    <a href="#modal">Modal em steps</a>
     <p>Qualidade</p>
     <a href="#acessibilidade">Acessibilidade</a>
     <a href="#adocao">Adoção</a>
@@ -510,6 +513,61 @@
       </div>
     </section>
 
+    <!-- Dropdowns -->
+    <section id="dropdowns" class="g-section" aria-labelledby="t-dd">
+      <header>
+        <span class="g-eyebrow">Componentes</span>
+        <h2 id="t-dd">Dropdowns com filtro</h2>
+        <p class="g-lead">Seleção única e multisseleção usam o mesmo componente. Os dois têm filtro interno: ao abrir, o foco vai para a busca e a lista filtra enquanto se digita.</p>
+      </header>
+      <div class="g-panel">
+        <h3>Teste ao vivo</h3>
+        <div class="g-grid-2">
+          <div class="nx-field">
+            <span class="nx-field__label" id="dd1-label">Moeda</span>
+            <div class="nx-select" id="dd1" data-labelledby="dd1-label" data-options='[["BRL", "Real brasileiro · R$"], ["USD", "Dólar americano · US$"], ["EUR", "Euro · €"], ["GBP", "Libra esterlina · £"], ["CHF", "Franco suíço · CHF"], ["JPY", "Iene japonês · ¥"], ["CAD", "Dólar canadense · C$"], ["ARS", "Peso argentino · ARS"]]' data-value='["BRL"]'></div>
+            <p class="nx-field__help">Seleção única. Escolher uma opção fecha a lista.</p>
+          </div>
+          <div class="nx-field">
+            <span class="nx-field__label" id="dd2-label">Contas bancárias</span>
+            <div class="nx-select" id="dd2" data-multiple data-labelledby="dd2-label" data-options='[["Operacional BRL", "Itaú · Ag 0001 · CC 12345-6"], ["Custódia BRL", "Bradesco · Ag 0420 · CC 88812-0"], ["Reserva BRL", "Santander · Ag 1010 · CC 40001-3"], ["Garantias BRL", "BTG · Ag 0050 · CC 77300-1"], ["Investimentos BRL", "XP · Ag 0001 · CC 55120-9"], ["Tesouraria USD", "JP Morgan · Nova York"], ["Tesouraria EUR", "Deutsche Bank · Frankfurt"], ["Câmbio USD/BRL", "Itaú BBA · Mesa de câmbio"]]' data-value='["Operacional BRL","Custódia BRL"]'></div>
+            <p class="nx-field__help">Multisseleção. A lista fica aberta para marcar várias.</p>
+          </div>
+          <div class="nx-field nx-field--error">
+            <span class="nx-field__label" id="dd3-label">Conta de destino <span class="req" aria-hidden="true">*</span></span>
+            <div class="nx-select" id="dd3" data-labelledby="dd3-label" data-describedby="dd3-msg" data-invalid data-options='[["Operacional BRL", "Itaú · Ag 0001 · CC 12345-6"], ["Custódia BRL", "Bradesco · Ag 0420 · CC 88812-0"], ["Reserva BRL", "Santander · Ag 1010 · CC 40001-3"], ["Garantias BRL", "BTG · Ag 0050 · CC 77300-1"], ["Investimentos BRL", "XP · Ag 0001 · CC 55120-9"], ["Tesouraria USD", "JP Morgan · Nova York"], ["Tesouraria EUR", "Deutsche Bank · Frankfurt"], ["Câmbio USD/BRL", "Itaú BBA · Mesa de câmbio"]]'></div>
+            <p id="dd3-msg" class="nx-field__message"><svg class="i"><use href="#i-error" /></svg>Selecione a conta de destino.</p>
+          </div>
+          <div class="nx-field">
+            <span class="nx-field__label" id="dd4-label">Contas bancárias (desabilitado)</span>
+            <div class="nx-select" id="dd4" data-multiple data-disabled data-labelledby="dd4-label" data-options='[["Operacional BRL", "Itaú · Ag 0001 · CC 12345-6"], ["Custódia BRL", "Bradesco · Ag 0420 · CC 88812-0"], ["Reserva BRL", "Santander · Ag 1010 · CC 40001-3"], ["Garantias BRL", "BTG · Ag 0050 · CC 77300-1"], ["Investimentos BRL", "XP · Ag 0001 · CC 55120-9"], ["Tesouraria USD", "JP Morgan · Nova York"], ["Tesouraria EUR", "Deutsche Bank · Frankfurt"], ["Câmbio USD/BRL", "Itaú BBA · Mesa de câmbio"]]' data-value='["Reserva BRL"]'></div>
+          </div>
+        </div>
+      </div>
+      <div class="g-grid-2">
+        <div class="g-panel">
+          <h3>Anatomia</h3>
+          <ol class="g-rules">
+            <li><b>Gatilho</b> com a aparência de campo (40 px). Mostra o valor, ou "Selecione" quando vazio.</li>
+            <li><b>Filtro interno</b> no topo da lista, com ícone de busca. Ignora maiúsculas e acentos e destaca o trecho encontrado.</li>
+            <li><b>Lista</b> com até 6 opções visíveis (240 px) e rolagem. Cada opção pode ter uma linha auxiliar.</li>
+            <li><b>Multisseleção</b>: caixas de marcação, contador no gatilho ("Operacional BRL" + "+1") e rodapé com a quantidade e LIMPAR.</li>
+            <li><b>Sem resultado</b>: "Nenhuma opção para “texto”."</li>
+          </ol>
+        </div>
+        <div class="g-panel">
+          <h3>Regras e teclado</h3>
+          <ul class="g-rules">
+            <li>Seleção única fecha ao escolher. Multisseleção fica aberta até Esc, Tab ou clique fora.</li>
+            <li>Setas para cima e para baixo percorrem as opções filtradas; Enter seleciona ou marca; Esc fecha e devolve o foco ao gatilho.</li>
+            <li>Erro segue o padrão do formulário: borda vermelha no gatilho e mensagem abaixo.</li>
+            <li>Use em filtros (seleção única e multisseleção) e em formulários e modais. Para 2 a 4 opções fixas, prefira rádio.</li>
+            <li>Em MUI: <code>Autocomplete</code> com <code>multiple</code> e <code>disableCloseOnSelect</code> para multisseleção.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <!-- Badges e cards -->
     <section id="badges" class="g-section" aria-labelledby="t-badge">
       <header>
@@ -602,7 +660,7 @@
         </div>
         <ul class="g-rules">
           <li>O botão FILTROS fica ao lado da ação principal e começa recolhido.</li>
-          <li>Tipos de filtro: texto livre, dropdown com busca, multisseleção, seleção única, intervalo de datas, intervalo de valores (sempre com símbolo monetário) e booleano por rádio Sim / Não / Todos.</li>
+          <li>Tipos de filtro: texto livre, <a href="#dropdowns">dropdown com filtro</a> de seleção única ou de multisseleção, intervalo de datas, intervalo de valores (sempre com símbolo monetário) e booleano por rádio Sim / Não / Todos.</li>
           <li>O painel termina com FILTRAR e um botão de limpar só com ícone. Aplicar ou limpar volta à primeira página.</li>
           <li>Depois de filtrar, mostre o resumo, a quantidade de resultados e o link Expandir detalhamento / Retrair detalhamento.</li>
           <li>Carregando: linhas de estrutura. Vazio: como ajustar. Falha: preserve os critérios e ofereça TENTAR NOVAMENTE.</li>
@@ -614,27 +672,89 @@
     <section id="modal" class="g-section" aria-labelledby="t-modal">
       <header>
         <span class="g-eyebrow">Componentes</span>
-        <h2 id="t-modal">Modal</h2>
-        <p class="g-lead">Topo e rodapé fixos; só o corpo rola. A altura fica limitada à janela e a página ao fundo não rola.</p>
+        <h2 id="t-modal">Modal em steps</h2>
+        <p class="g-lead">O modal padrão de cadastro é dividido em etapas, e as etapas aparecem no header. Topo e rodapé ficam fixos; só o corpo rola.</p>
       </header>
       <div class="g-modal-stage">
-        <div class="nx-modal" role="dialog" aria-labelledby="m-title">
-          <div class="nx-modal__head"><div><h4 id="m-title">Nova transferência</h4><p>Etapa 1 de 3 · Operação e origem</p></div><button class="nx-btn nx-btn--icon" type="button" aria-label="Fechar"><svg class="i"><use href="#i-close" /></svg></button></div>
-          <div class="nx-modal__body">
-            <div class="nx-field"><label for="m-op">Operação</label><select id="m-op" class="nx-input"><option>Entre contas</option><option>Câmbio</option></select></div>
-            <div class="nx-field nx-field--error"><label for="m-conta">Conta bancária de origem <span class="req" aria-hidden="true">*</span></label><select id="m-conta" class="nx-input" aria-invalid="true" aria-describedby="m-conta-msg"><option>Selecione</option></select><p id="m-conta-msg" class="nx-field__message"><svg class="i"><use href="#i-error" /></svg>Selecione a conta de origem.</p></div>
-            <div class="nx-field"><label for="m-ctrl">Controle gerencial de origem</label><select id="m-ctrl" class="nx-input"><option>Caixa operacional</option></select><p class="nx-field__help">Selecione um controle vinculado à conta de origem.</p></div>
+        <div class="nx-modal" id="stepper" role="dialog" aria-labelledby="m-title" aria-describedby="m-sub">
+          <div class="nx-modal__head">
+            <div class="nx-modal__title">
+              <div><h4 id="m-title">Nova transferência</h4><p id="m-sub">Etapa 1 de 3 · Operação e origem</p></div>
+              <button class="nx-btn nx-btn--icon" type="button" data-step-cancel aria-label="Fechar"><svg class="i"><use href="#i-close" /></svg></button>
+            </div>
+            <ol class="nx-steps" aria-label="Etapas">
+              <li class="nx-step" aria-current="step"><span class="nx-step__n">1</span><span class="nx-step__label">Operação e origem</span></li>
+              <li class="nx-step"><span class="nx-step__n">2</span><span class="nx-step__label">Destino e detalhes</span></li>
+              <li class="nx-step"><span class="nx-step__n">3</span><span class="nx-step__label">Revisão</span></li>
+            </ol>
           </div>
-          <div class="nx-modal__foot"><button type="button" class="nx-btn nx-btn--text">Cancelar</button><button type="button" class="nx-btn nx-btn--primary">Continuar</button></div>
+          <div class="nx-modal__body">
+            <div class="nx-step-panel" data-step="1">
+              <div class="nx-field" data-req="Selecione a operação.">
+                <span class="nx-field__label" id="m-op-label">Operação <span class="req" aria-hidden="true">*</span></span>
+                <div class="nx-select" id="m-op" data-labelledby="m-op-label" data-describedby="m-op-msg" data-options='[["Entre contas", ""], ["Câmbio", ""], ["Aplicação", ""], ["Resgate", ""]]' data-value='["Entre contas"]'></div>
+                <p id="m-op-msg" class="nx-field__message" hidden></p>
+              </div>
+              <div class="nx-field" data-req="Selecione a conta de origem.">
+                <span class="nx-field__label" id="m-orig-label">Conta de origem <span class="req" aria-hidden="true">*</span></span>
+                <div class="nx-select" id="m-orig" data-labelledby="m-orig-label" data-describedby="m-orig-msg" data-options='[["Operacional BRL", "Itaú · Ag 0001 · CC 12345-6"], ["Custódia BRL", "Bradesco · Ag 0420 · CC 88812-0"], ["Reserva BRL", "Santander · Ag 1010 · CC 40001-3"], ["Garantias BRL", "BTG · Ag 0050 · CC 77300-1"], ["Investimentos BRL", "XP · Ag 0001 · CC 55120-9"], ["Tesouraria USD", "JP Morgan · Nova York"], ["Tesouraria EUR", "Deutsche Bank · Frankfurt"], ["Câmbio USD/BRL", "Itaú BBA · Mesa de câmbio"]]'></div>
+                <p id="m-orig-msg" class="nx-field__message" hidden></p>
+              </div>
+              <div class="nx-field full">
+                <span class="nx-field__label" id="m-ctrl-label">Controles gerenciais</span>
+                <div class="nx-select" id="m-ctrl" data-multiple data-labelledby="m-ctrl-label" data-describedby="m-ctrl-help" data-options='[["Caixa operacional", ""], ["Caixa de garantias", ""], ["Fundo de reserva", ""], ["Provisão de impostos", ""], ["Liquidez diária", ""]]'></div>
+                <p id="m-ctrl-help" class="nx-field__help">Opcional. Marque um ou mais controles vinculados à conta de origem.</p>
+              </div>
+            </div>
+            <div class="nx-step-panel" data-step="2" hidden>
+              <div class="nx-field full" data-req="Selecione a conta de destino.">
+                <span class="nx-field__label" id="m-dest-label">Conta de destino <span class="req" aria-hidden="true">*</span></span>
+                <div class="nx-select" id="m-dest" data-labelledby="m-dest-label" data-describedby="m-dest-msg" data-options='[["Operacional BRL", "Itaú · Ag 0001 · CC 12345-6"], ["Custódia BRL", "Bradesco · Ag 0420 · CC 88812-0"], ["Reserva BRL", "Santander · Ag 1010 · CC 40001-3"], ["Garantias BRL", "BTG · Ag 0050 · CC 77300-1"], ["Investimentos BRL", "XP · Ag 0001 · CC 55120-9"], ["Tesouraria USD", "JP Morgan · Nova York"], ["Tesouraria EUR", "Deutsche Bank · Frankfurt"], ["Câmbio USD/BRL", "Itaú BBA · Mesa de câmbio"]]'></div>
+                <p id="m-dest-msg" class="nx-field__message" hidden></p>
+              </div>
+              <div class="nx-field" data-req="Informe o valor da transferência." data-kind="money">
+                <label for="m-valor">Valor <span class="req" aria-hidden="true">*</span></label>
+                <div class="nx-input-group"><span aria-hidden="true">R$</span><input id="m-valor" class="nx-input" inputmode="decimal" placeholder="0,00" aria-label="Valor em reais" aria-describedby="m-valor-msg" /></div>
+                <p id="m-valor-msg" class="nx-field__message" hidden></p>
+              </div>
+              <div class="nx-field" data-req="Informe a data da transferência.">
+                <label for="m-data">Data <span class="req" aria-hidden="true">*</span></label>
+                <input id="m-data" class="nx-input" type="date" aria-describedby="m-data-msg" />
+                <p id="m-data-msg" class="nx-field__message" hidden></p>
+              </div>
+            </div>
+            <div class="nx-step-panel" data-step="3" hidden>
+              <dl class="nx-review full" id="m-review"></dl>
+            </div>
+          </div>
+          <div class="nx-modal__foot">
+            <button type="button" class="nx-btn nx-btn--text" data-step-cancel>Cancelar</button>
+            <span class="spacer"></span>
+            <button type="button" class="nx-btn nx-btn--secondary" data-step-back hidden>Voltar</button>
+            <button type="button" class="nx-btn nx-btn--primary" data-step-next>Continuar</button>
+          </div>
         </div>
       </div>
-      <div class="g-panel">
-        <ul class="g-rules">
-          <li>Em MUI: <code>DialogTitle</code>, <code>DialogContent</code> (com a rolagem) e <code>DialogActions</code>.</li>
-          <li>Erros ficam nos campos, como no exemplo. O Toast de sucesso aparece depois que o modal fecha.</li>
-          <li>Foco vai para o diálogo, Tab fica dentro dele, Esc fecha e o foco volta ao botão de origem.</li>
-          <li>Na exclusão, identifique o registro, explique a consequência e dê foco inicial à ação segura.</li>
-        </ul>
+      <div class="g-grid-2">
+        <div class="g-panel">
+          <h3>Header com as etapas</h3>
+          <ul class="g-rules">
+            <li>Título do fluxo, linha de contexto "Etapa 1 de 3 · Operação e origem" e botão fechar.</li>
+            <li>Abaixo do título, a lista de etapas: número em círculo e nome curto. Etapa atual em destaque na cor do ambiente; concluídas com marca de verificação; futuras em cinza.</li>
+            <li>De 2 a 5 etapas. No celular, só a etapa atual mostra o nome.</li>
+            <li>A lista usa <code>&lt;ol&gt;</code> e a etapa atual tem <code>aria-current="step"</code>.</li>
+          </ul>
+        </div>
+        <div class="g-panel">
+          <h3>Navegação e validação</h3>
+          <ul class="g-rules">
+            <li>Rodapé: CANCELAR à esquerda; VOLTAR e CONTINUAR à direita. Na última etapa, CONTINUAR vira a ação final (CONFIRMAR).</li>
+            <li>CONTINUAR valida só a etapa atual. Erros aparecem nos campos e o foco vai para o primeiro inválido.</li>
+            <li>VOLTAR preserva tudo o que foi preenchido. A última etapa é sempre uma revisão.</li>
+            <li>Ao confirmar, o modal fecha e o resultado aparece em Toast de 7 segundos.</li>
+            <li>Foco preso no diálogo, Esc fecha, e o foco volta ao botão de origem. Em MUI: <code>Dialog</code> com <code>Stepper</code> no <code>DialogTitle</code>.</li>
+          </ul>
+        </div>
       </div>
     </section>
 

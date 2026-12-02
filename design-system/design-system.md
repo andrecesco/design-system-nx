@@ -204,6 +204,27 @@ Cada componente tem uma prévia ao vivo no [guia HTML](index.html).
 - Campo monetário mostra o símbolo da moeda junto ao campo e no rótulo acessível.
 - Placeholder é exemplo de formato, não instrução.
 
+### Dropdown com filtro
+
+Seleção única e multisseleção usam o mesmo componente, e **os dois têm filtro interno**.
+
+Anatomia:
+
+1. **Gatilho** com a aparência de campo (40 px). Mostra o valor ou "Selecione". Na multisseleção, mostra o primeiro item e um contador (`+2`).
+2. **Filtro interno** no topo da lista, com ícone de busca. Recebe o foco ao abrir, ignora maiúsculas e acentos e destaca o trecho encontrado.
+3. **Lista** com até 6 opções visíveis (240 px) e rolagem. Cada opção pode ter uma linha auxiliar (banco, agência).
+4. **Multisseleção**: caixa de marcação em cada opção e rodapé com a quantidade selecionada e LIMPAR.
+5. **Sem resultado**: "Nenhuma opção para “texto”."
+
+Regras:
+
+- Seleção única fecha ao escolher e devolve o foco ao gatilho. Multisseleção fica aberta até Esc, Tab ou clique fora.
+- Teclado: setas percorrem as opções filtradas, Enter seleciona ou marca, Esc fecha.
+- Erro segue o padrão do formulário: borda vermelha no gatilho e mensagem abaixo.
+- Use em filtros, formulários e modais. Para 2 a 4 opções fixas, prefira rádio.
+- Acessibilidade: gatilho com `aria-haspopup="listbox"` e `aria-expanded`; filtro com `role="combobox"` e `aria-activedescendant`; lista com `role="listbox"` (e `aria-multiselectable` na multisseleção).
+- Em MUI: `Autocomplete` (seleção única) e `Autocomplete multiple disableCloseOnSelect` (multisseleção).
+
 ### Badge de estado
 
 Rótulo com o texto genérico do estado (Concluído, Ação necessária, Erro, Informação, Neutro), fundo `*-bg`, texto na cor do estado, raio pill.
@@ -230,22 +251,36 @@ Superfície `--nx-surface`, borda `--nx-divider`, raio 12 px, padding 24 px. Tí
 ### Filtros
 
 - Botão `FILTROS` ao lado da ação principal, recolhido no início, com ícone de funil.
-- O painel suporta texto livre, dropdown com busca, multisseleção, seleção única, intervalo de datas, intervalo de valores (sempre com símbolo monetário) e booleano por rádio **Sim / Não / Todos**.
+- O painel suporta texto livre, dropdown com filtro de seleção única ou de multisseleção, intervalo de datas, intervalo de valores (sempre com símbolo monetário) e booleano por rádio **Sim / Não / Todos**.
 - Termina com `FILTRAR` e um botão de limpar só com ícone. Aplicar ou limpar volta à primeira página.
 - Depois de filtrar, mostre o resumo dos filtros, a quantidade de resultados e o link `Expandir detalhamento` / `Retrair detalhamento`.
 - Carregando: linhas de estrutura. Vazio: como ajustar ou limpar. Falha: preserve os critérios e ofereça `TENTAR NOVAMENTE`.
 
-### Modal
+### Modal em steps
 
-| Região | Comportamento |
-| --- | --- |
-| Topo | Fixo: título, contexto e botão fechar |
-| Corpo | Única região com rolagem |
-| Rodapé | Fixo: ações do fluxo |
+O modal padrão de cadastro é dividido em etapas, e as etapas aparecem no header.
 
-- Altura limitada à janela, página ao fundo sem rolagem. Em MUI: `DialogTitle`, `DialogContent` e `DialogActions`.
-- Erros aparecem nos campos (mensagem no formulário). O resultado de salvar aparece em Toast depois que o modal fecha.
-- Exclusão identifica o registro, explica a consequência e dá foco inicial à ação segura.
+| Região | Conteúdo | Comportamento |
+| --- | --- | --- |
+| Header | Título, "Etapa 1 de 3 · Operação e origem", botão fechar e a lista de etapas | Fixo |
+| Corpo | Campos da etapa atual; a última etapa é sempre a revisão | Única região com rolagem |
+| Rodapé | CANCELAR à esquerda; VOLTAR e CONTINUAR à direita | Fixo |
+
+Etapas no header:
+
+- Lista `<ol>` abaixo do título, com número em círculo e nome curto de cada etapa. De 2 a 5 etapas.
+- Etapa atual: fundo `--nx-selected`, número em círculo `--nx-brand` e `aria-current="step"`.
+- Etapa concluída: marca de verificação em `--nx-success` sobre `--nx-success-bg`. Etapa futura: número em cinza.
+- No celular, só a etapa atual mostra o nome; as outras mostram só o número.
+
+Navegação e validação:
+
+- CONTINUAR valida só a etapa atual. Os erros aparecem nos campos (borda vermelha e mensagem abaixo) e o foco vai para o primeiro inválido.
+- VOLTAR some na primeira etapa e preserva tudo o que foi preenchido.
+- Na última etapa (revisão), CONTINUAR vira a ação final, como CONFIRMAR. Ao confirmar, o modal fecha e o resultado aparece em Toast de 7 segundos.
+- Altura limitada à janela, página ao fundo sem rolagem. Foco preso no diálogo, Esc fecha e o foco volta ao botão de origem.
+- Exclusão não usa steps: identifique o registro, explique a consequência e dê foco inicial à ação segura.
+- Em MUI: `Dialog` com `Stepper` dentro do `DialogTitle`, `DialogContent` com a rolagem e `DialogActions`.
 
 ### Gráficos
 
