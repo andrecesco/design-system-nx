@@ -80,7 +80,7 @@
 
   /* ---------- Formulário: borda vermelha + mensagem abaixo ---------- */
   var form = document.getElementById('demo-form');
-  if (form) {
+  function initForm() {
     var fields = Array.prototype.slice.call(form.querySelectorAll('.nx-field[data-rule]'));
     var ERROR_ICON = '<svg class="i" aria-hidden="true"><use href="#i-error"/></svg>';
 
@@ -147,6 +147,7 @@
       fields.forEach(function (f) { setError(f, f.querySelector('input, select'), ''); delete f.dataset.touched; });
     });
   }
+  if (form) initForm();
 
   /* ---------- Dropdown com filtro (seleção única e multisseleção) ---------- */
   var uid = 0;
@@ -329,7 +330,7 @@
 
   /* ---------- Modal em steps ---------- */
   var stepper = document.getElementById('stepper');
-  if (stepper) {
+  function initStepper() {
     var STEP_NAMES = ['Operação e origem', 'Destino e detalhes', 'Revisão'];
     var step = 1;
     var sub = document.getElementById('m-sub');
@@ -450,6 +451,7 @@
     stepper.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !openSelect) resetAll(); });
     go(1);
   }
+  if (stepper) initStepper();
 
   /* ---------- Layout: menu lateral colapsável ---------- */
   var app = document.getElementById('app');
@@ -478,7 +480,7 @@
   document.querySelectorAll('.app-nav a').forEach(function (a) {
     a.addEventListener('click', function () { if (mqMobile.matches) setOpen(false); });
   });
-  mqMobile.addEventListener && mqMobile.addEventListener('change', function () { setOpen(false); });
+  if (mqMobile.addEventListener) mqMobile.addEventListener('change', function () { setOpen(false); });
 
   /* ---------- Menu do usuário e tema ---------- */
   var userBtn = document.querySelector('.app-user__btn');
@@ -519,7 +521,7 @@
   }
   try { var st = localStorage.getItem('nx-theme'); if (st === 'dark' || st === 'light') root.setAttribute('data-theme', st); } catch (e) { /* sem armazenamento */ }
   themeBtn.addEventListener('click', function () { setTheme(isDark() ? 'light' : 'dark'); });
-  mqDark.addEventListener && mqDark.addEventListener('change', syncTheme);
+  if (mqDark.addEventListener) mqDark.addEventListener('change', syncTheme);
   syncTheme();
 
   /* ---------- Tooltips de ajuda: Esc fecha ---------- */
@@ -536,7 +538,6 @@
   });
 
   /* ---------- Decimais não monetários: milhar + até 10 casas ---------- */
-  var DEC = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 10 });
   function parseBR(v) {
     v = String(v).trim().replace(/\s/g, '');
     if (!/^-?[\d.]*,?\d*$/.test(v) || v === '' || v === ',') return NaN;
@@ -601,7 +602,7 @@
 
   /* ---------- Filtro colapsável com resumo ---------- */
   var fToggle = document.getElementById('filter-toggle');
-  if (fToggle) {
+  function initFilter() {
     var DATA = [
       ['2026-11-27', 'Entre contas', 'Operacional BRL', 'Custódia BRL', 48750, 'BRL', 'success', false],
       ['2026-11-26', 'Câmbio', 'Tesouraria USD', 'Operacional BRL', 12400, 'USD', 'warning', true],
@@ -699,10 +700,11 @@
       var b = e.target.closest('[data-chip]');
       if (!b) return;
       clearField(b.dataset.chip); readForm(); render();
-      var next = fChips.querySelector('button'); (next || fToggle).focus();
+      var firstChip = fChips.querySelector('button'); (firstChip || fToggle).focus();
     });
     render();
   }
+  if (fToggle) initFilter();
 
   /* ---------- Navegação: item ativo ---------- */
   var links = Array.prototype.slice.call(document.querySelectorAll('.app-nav__sub a'));
