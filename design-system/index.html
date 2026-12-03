@@ -139,7 +139,7 @@
       <h1 id="t-inicio">Design system Nexus</h1>
       <p class="g-lead">O padrão de interface para todos os sistemas Nexus, em projetos novos e na evolução dos existentes. Troque o ambiente no topo da página: tudo o que usa tokens muda junto.</p>
       <ul class="g-principles">
-        <li><b>O ambiente sempre visível</b><span>O cabeçalho é roxo em DEV, verde em HML e azul Nexus em PRD, com o nome do ambiente.</span></li>
+        <li><b>O ambiente sempre visível</b><span>Menu e cabeçalho são roxos em DEV, verdes em HML e azul Nexus em PRD.</span></li>
         <li><b>Token, nunca valor solto</b><span>Componentes usam só tokens semânticos. Um HEX direto no componente é um bug.</span></li>
         <li><b>Acessível por padrão</b><span>WCAG 2.2 AA: 4,5:1 para texto e 3:1 para bordas, ícones e foco.</span></li>
         <li><b>Uma ação principal por região</b><span>O botão primário aparece uma vez por página, modal ou cartão.</span></li>
@@ -193,13 +193,13 @@
       </div>
 
       <div class="g-panel">
-        <h3>Menu lateral: uma cor para todos</h3>
-        <p>O menu lateral tem a mesma cor sólida em todos os sistemas, ambientes e temas. Quem identifica o ambiente é o cabeçalho.</p>
+        <h3>Menu lateral e cabeçalho: a cor do ambiente</h3>
+        <p>Menu lateral e cabeçalho usam a mesma cor sólida, que muda por ambiente (roxo em DEV, verde em HML, azul Nexus em PRD). A cor é igual em todos os sistemas e nos dois temas. Troque o ambiente no topo para ver.</p>
         <div class="g-swatches">
-          <div class="g-swatch"><div style="background:#06253A url(imagens/sidebar2.png) center/cover"></div><p><code>--nx-menu</code><small>#06253A · fundo + textura sidebar2.png</small></p></div>
-          <div class="g-swatch"><div style="background:#0B3352"></div><p><code>--nx-menu-hover</code><small>#0B3352 · hover do item</small></p></div>
-          <div class="g-swatch"><div style="background:#0E3A5C"></div><p><code>--nx-menu-active</code><small>#0E3A5C · item ativo</small></p></div>
-          <div class="g-swatch"><div style="background:#B5C4D6"></div><p><code>--nx-menu-muted</code><small>#B5C4D6 · subitens</small></p></div>
+          <div class="g-swatch"><div style="background:var(--nx-menu) url(imagens/sidebar2.png) center/cover"></div><p><code>--nx-menu</code><small>DEV #342048 · HML #14392C · PRD #06253A</small></p></div>
+          <div class="g-swatch"><div style="background:var(--nx-menu-hover)"></div><p><code>--nx-menu-hover</code><small>DEV #3F2757 · HML #1A4536 · PRD #0B3352</small></p></div>
+          <div class="g-swatch"><div style="background:var(--nx-menu-active)"></div><p><code>--nx-menu-active</code><small>DEV #5A3379 · HML #1B5A42 · PRD #0E3A5C</small></p></div>
+          <div class="g-swatch"><div style="background:var(--nx-menu-muted)"></div><p><code>--nx-menu-muted</code><small>subitens · DEV #D3C3E1 · HML #BCD9CB · PRD #B5C4D6</small></p></div>
         </div>
       </div>
 
@@ -247,7 +247,7 @@
             <li>Sem escolha do usuário, o sistema segue o tema do sistema operacional (<code>prefers-color-scheme</code>).</li>
             <li>A escolha fica salva no perfil do usuário (ou no navegador) e vale para todos os sistemas Nexus.</li>
             <li>Aplicação: <code>data-theme="dark"</code> ou <code>"light"</code> no <code>&lt;html&gt;</code>. Em MUI, <code>palette.mode</code>.</li>
-            <li>O menu lateral e o cabeçalho não mudam de cor. Mudam fundo, superfícies, texto, bordas, estados e a cor da ação principal.</li>
+            <li>O menu lateral e o cabeçalho não mudam com o tema, só com o ambiente. Mudam fundo, superfícies, texto, bordas, estados e a cor da ação principal.</li>
             <li>No escuro, a ação principal fica clara com texto escuro (<code>--nx-on-primary</code>) para manter o contraste.</li>
           </ul>
         </div>
@@ -263,7 +263,7 @@
                 <tr><td><code>--nx-muted</code></td><td><span class="sw"><i style="background:#4D5D73"></i>#4D5D73</span></td><td><span class="sw"><i style="background:#A7B3C3"></i>#A7B3C3</span></td></tr>
                 <tr><td><code>--nx-brand</code> (PRD)</td><td><span class="sw"><i style="background:#1D3660"></i>#1D3660</span></td><td><span class="sw"><i style="background:#7DB9F0"></i>#7DB9F0</span></td></tr>
                 <tr><td><code>--nx-danger</code></td><td><span class="sw"><i style="background:#A61E35"></i>#A61E35</span></td><td><span class="sw"><i style="background:#FF8A9B"></i>#FF8A9B</span></td></tr>
-                <tr><td><code>--nx-menu</code></td><td colspan="2"><span class="sw"><i style="background:#06253A"></i>#06253A nos dois</span></td></tr>
+                <tr><td><code>--nx-menu</code> e <code>--nx-header</code></td><td colspan="2">Iguais nos dois temas; mudam só por ambiente</td></tr>
               </tbody>
             </table>
           </div>
@@ -473,8 +473,8 @@ formatarDecimal(1234567.1234567891) // 1.234.567,1234567891</pre>
       </header>
       <div class="g-panel">
         <div class="g-wire" aria-hidden="true">
-          <div class="g-wire__side"><b>1</b><span>Menu lateral</span><small>Cor sólida comum + textura sidebar2.png</small></div>
-          <div class="g-wire__head"><b>2</b><span>Cabeçalho</span><small>Cor do ambiente · usuário à direita</small><i class="g-wire__user">MC ▾</i></div>
+          <div class="g-wire__side"><b>1</b><span>Menu lateral</span><small>Cor do ambiente + textura sidebar2.png</small></div>
+          <div class="g-wire__head"><b>2</b><span>Cabeçalho</span><small>Mesma cor do menu · usuário à direita</small><i class="g-wire__user">MC ▾</i></div>
           <div class="g-wire__body">
             <div class="g-wire__crumb"><b>3</b>Início / Movimentos / Transferências</div>
             <div class="g-wire__title"><b>4</b>Transferências<i>+ NOVA TRANSFERÊNCIA</i></div>
@@ -486,7 +486,7 @@ formatarDecimal(1234567.1234567891) // 1.234.567,1234567891</pre>
         <div class="g-panel">
           <h3>1 · Menu lateral</h3>
           <ul class="g-rules">
-            <li>Cor sólida <code>--nx-menu</code> (#06253A), igual em todos os sistemas, ambientes e temas, com a textura <code>imagens/sidebar2.png</code> por cima.</li>
+            <li>Cor sólida <code>--nx-menu</code> do ambiente (DEV #342048, HML #14392C, PRD #06253A), igual em todos os sistemas e nos dois temas, com a textura <code>imagens/sidebar2.png</code> por cima.</li>
             <li>Logo branco no topo (<code>logo-white.png</code>); recolhido, só o símbolo (<code>logo-white-mobile.png</code>).</li>
             <li>Expandido: 256 px, ícone + texto, subitens abaixo do grupo. Recolhido: 72 px, só ícones, com nome no tooltip.</li>
             <li>Botão "Recolher menu" no rodapé do menu. A escolha fica salva.</li>
@@ -497,7 +497,7 @@ formatarDecimal(1234567.1234567891) // 1.234.567,1234567891</pre>
         <div class="g-panel">
           <h3>2 · Cabeçalho</h3>
           <ul class="g-rules">
-            <li>Altura de 64 px, fixo no topo, na cor do ambiente (<code>--nx-header</code>).</li>
+            <li>Altura de 64 px, fixo no topo, na mesma cor do menu lateral (<code>--nx-header</code> = <code>--nx-menu</code>).</li>
             <li>À esquerda: nome do sistema e o selo do ambiente (DEV, HML ou PRD).</li>
             <li>À direita: usuário logado com iniciais e nome. O menu dele tem nome e e-mail, a chave <b>Tema escuro</b> e <b>Sair</b>.</li>
           </ul>
@@ -542,7 +542,7 @@ formatarDecimal(1234567.1234567891) // 1.234.567,1234567891</pre>
           <li>O box tem o logo colorido, o título "Entrar", a orientação da conta e um único botão ENTRAR COM GOOGLE.</li>
           <li>Durante o redirecionamento, o botão fica desabilitado com "ENTRANDO". Conta fora do domínio mostra o erro no box: "Use uma conta @nexus.com.br."</li>
           <li>No celular, a marca vira uma faixa no topo e o box ocupa o resto da tela.</li>
-          <li>A tela de login não muda de cor por ambiente; o selo do ambiente aparece no canto do box em DEV e HML.</li>
+          <li>O lado da marca segue a cor do menu do ambiente; em DEV e HML, o selo do ambiente aparece no canto do box.</li>
         </ul>
       </div>
     </section>

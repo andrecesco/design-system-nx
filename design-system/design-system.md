@@ -6,7 +6,7 @@ Padrão de interface para todos os sistemas Nexus, em projetos novos e na evolu�
 
 ## Princípios
 
-1. **O ambiente sempre visível.** O cabeçalho tem a cor do ambiente (DEV, HML, PRD) e o nome dele. Ninguém deve confundir homologação com produção.
+1. **O ambiente sempre visível.** Menu lateral e cabeçalho têm a cor do ambiente (DEV, HML, PRD), e o cabeçalho mostra o nome dele. Ninguém deve confundir homologação com produção.
 2. **Token, nunca valor solto.** Componentes usam só tokens semânticos (`--nx-brand`, `--nx-muted`, `--nx-space-4`). Um HEX escrito direto num componente é um bug.
 3. **Acessível por padrão.** WCAG 2.2 AA: 4,5:1 para texto, 3:1 para bordas de controle, ícones e foco.
 4. **Uma ação principal por região.** O botão primário aparece no máximo uma vez por página, modal ou cartão.
@@ -34,23 +34,18 @@ O ambiente é escolhido com `data-environment="dev"`, `"hml"` ou `"prd"` no elem
 | Hover da ação | `--nx-brand-hover` | `#59227D` | `#0E543D` | `#294979` |
 | Ação pressionada | `--nx-brand-pressed` | `#471969` | `#0A4532` | `#142746` |
 | Link / foco | `--nx-link` / `--nx-focus` | `#702D9C` | `#13694D` | `#1674B4` |
-| Cabeçalho | `--nx-header` | `#342048` | `#14392C` | `#06253A` |
+| Menu lateral e cabeçalho | `--nx-menu` / `--nx-header` | `#342048` | `#14392C` | `#06253A` |
+| Hover do item do menu | `--nx-menu-hover` | `#3F2757` | `#1A4536` | `#0B3352` |
+| Item ativo do menu | `--nx-menu-active` | `#5A3379` | `#1B5A42` | `#0E3A5C` |
+| Subitens do menu | `--nx-menu-muted` | `#D3C3E1` | `#BCD9CB` | `#B5C4D6` |
 | Fundo da página | `--nx-canvas` | `#F7F2FA` | `#F0F7F3` | `#F3F6FA` |
 | Seleção em superfície clara | `--nx-selected` | `#EDE1F6` | `#E0F0E7` | `#E8F1FC` |
 
 Texto sobre a ação principal e sobre o menu: `--nx-on-primary` e `--nx-on-menu`, ambos `#FFFFFF`. Contraste do branco sobre a ação principal: 8,82:1 em DEV, 6,94:1 em HML e 12,01:1 em PRD.
 
-### Menu lateral: uma cor para todos
+### Menu lateral e cabeçalho
 
-O menu lateral tem a mesma cor sólida em todos os sistemas, ambientes e temas. Quem identifica o ambiente é o cabeçalho.
-
-| Papel | Token | Valor |
-| --- | --- | --- |
-| Fundo do menu | `--nx-menu` | `#06253A` + textura `imagens/sidebar2.png` |
-| Hover do item | `--nx-menu-hover` | `#0B3352` |
-| Item ativo | `--nx-menu-active` | `#0E3A5C` + faixa lateral branca + negrito |
-| Subitens e rótulos | `--nx-menu-muted` | `#B5C4D6` |
-| Texto | `--nx-on-menu` | `#FFFFFF` |
+Menu lateral e cabeçalho usam a mesma cor sólida (`--nx-header` = `--nx-menu`), que muda por ambiente (tabela acima). A cor é igual em todos os sistemas e nos dois temas. Sobre o menu vai a textura `imagens/sidebar2.png`; o item ativo tem fundo `--nx-menu-active`, faixa lateral branca e negrito. Texto em `--nx-on-menu` (`#FFFFFF`).
 
 ### Cores compartilhadas
 
@@ -87,7 +82,7 @@ Todo sistema vem com os dois temas. A troca fica no **menu do usuário logado** 
 
 - Sem escolha do usuário, segue o sistema operacional (`prefers-color-scheme`). A escolha fica salva no perfil (ou no navegador) e vale para todos os sistemas Nexus.
 - Aplicação: `data-theme="dark"` ou `"light"` no `<html>`. Em MUI, `palette.mode`.
-- O menu lateral e o cabeçalho não mudam. Mudam fundo, superfícies, texto, bordas, estados e a ação principal.
+- O menu lateral e o cabeçalho não mudam com o tema (só com o ambiente). Mudam fundo, superfícies, texto, bordas, estados e a ação principal.
 - No escuro, a ação principal fica clara com texto escuro (`--nx-on-primary`).
 
 | Token | Claro | Escuro |
@@ -207,8 +202,8 @@ Todo sistema segue o mesmo esqueleto:
 
 | Região | Padrão |
 | --- | --- |
-| **Menu lateral** | Cor sólida `--nx-menu` comum a todos + textura `sidebar2.png`. Logo branco no topo. Expandido 256 px (ícone + texto, subitens abaixo do grupo); recolhido 72 px (só ícones, nome em tooltip, logo `logo-white-mobile.png`). Botão "Recolher menu" no rodapé, e a escolha fica salva. Abaixo de 900 px vira gaveta que abre pelo botão do cabeçalho. |
-| **Cabeçalho** | 64 px, fixo, cor do ambiente (`--nx-header`). À esquerda, nome do sistema e selo DEV/HML/PRD. À direita, **usuário logado** (iniciais + nome), com menu: nome e e-mail, chave **Tema escuro** e **Sair**. |
+| **Menu lateral** | Cor sólida `--nx-menu` do ambiente (igual ao cabeçalho) + textura `sidebar2.png`. Logo branco no topo. Expandido 256 px (ícone + texto, subitens abaixo do grupo); recolhido 72 px (só ícones, nome em tooltip, logo `logo-white-mobile.png`). Botão "Recolher menu" no rodapé, e a escolha fica salva. Abaixo de 900 px vira gaveta que abre pelo botão do cabeçalho. |
+| **Cabeçalho** | 64 px, fixo, mesma cor do menu lateral (`--nx-header`). À esquerda, nome do sistema e selo DEV/HML/PRD. À direita, **usuário logado** (iniciais + nome), com menu: nome e e-mail, chave **Tema escuro** e **Sair**. |
 | **Conteúdo** | Fundo `--nx-canvas`, gutter de 24 px (16 px no celular), largura máxima de 1440 px. Toda página tem no mínimo **breadcrumb** e **título** (`--nx-heading-lg`). A ação principal fica à direita do título. |
 
 - Breadcrumb acima do título, do nível mais alto até a página atual (que não é link), separado por `/`.
@@ -222,7 +217,7 @@ Todo sistema segue o mesmo esqueleto:
   - **Direita:** fundo `--nx-canvas` com o box de login centralizado (cartão de até 400 px): logo colorido, título "Entrar", orientação "Use sua conta Google da Nexus (@nexus.com.br)" e um único botão **ENTRAR COM GOOGLE** (ícone `ri-google-fill`).
 - Durante o redirecionamento, o botão fica desabilitado com "ENTRANDO" e o ícone girando. Conta fora do domínio: erro no box, "Use uma conta @nexus.com.br."
 - No celular, a metade da marca vira uma faixa no topo e o box ocupa o resto.
-- Em DEV e HML, o selo do ambiente aparece no canto do box.
+- O lado da marca segue a cor do menu do ambiente; em DEV e HML, o selo do ambiente aparece no canto do box.
 
 ## Mensagens do sistema
 
