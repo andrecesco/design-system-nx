@@ -410,7 +410,7 @@
       });
       panels.forEach(function (p) { p.hidden = Number(p.dataset.step) !== n; });
       back.hidden = n === 1;
-      next.textContent = n === 3 ? 'Confirmar' : 'Continuar';
+      next.textContent = n === 3 ? 'Salvar' : 'Continuar';
       if (n === 3) renderReview();
       body.scrollTop = 0;
     }
@@ -424,8 +424,17 @@
     }
     next.addEventListener('click', function () {
       if (step === 3) {
-        showToast('success', 'Concluído.', 'Transferência salva com sucesso.');
-        resetAll();
+        // SALVAR -> SALVANDO (com ícone girando) por 3 s, depois Toast e o modal "fecha"
+        var lock = stepper.querySelectorAll('.nx-modal__foot button, [data-step-cancel]');
+        lock.forEach(function (b) { b.disabled = true; });
+        next.setAttribute('aria-busy', 'true');
+        next.innerHTML = '<svg class="i nx-spin" aria-hidden="true"><use href="#i-loader"/></svg>Salvando';
+        setTimeout(function () {
+          lock.forEach(function (b) { b.disabled = false; });
+          next.removeAttribute('aria-busy');
+          showToast('success', 'Concluído.', 'Transferência salva com sucesso.');
+          resetAll();
+        }, 3000);
         return;
       }
       var panel = stepper.querySelector('.nx-step-panel[data-step="' + step + '"]');
@@ -442,14 +451,271 @@
     go(1);
   }
 
+  /* ---------- Layout: menu lateral colapsável ---------- */
+  var app = document.getElementById('app');
+  var collapseBtn = document.getElementById('sidebar-collapse');
+  var openBtn = document.getElementById('sidebar-open');
+  var scrim = document.getElementById('scrim');
+  var mqMobile = window.matchMedia('(max-width: 900px)');
+  function setCollapsed(c) {
+    app.classList.toggle('is-collapsed', c);
+    collapseBtn.setAttribute('aria-expanded', String(!c));
+    collapseBtn.querySelector('span').textContent = c ? 'Expandir menu' : 'Recolher menu';
+    collapseBtn.querySelector('use').setAttribute('href', c ? '#i-unfold' : '#i-fold');
+    collapseBtn.setAttribute('aria-label', c ? 'Expandir menu' : 'Recolher menu');
+    try { localStorage.setItem('nx-sidebar', c ? 'collapsed' : 'expanded'); } catch (e) { /* sem armazenamento */ }
+  }
+  collapseBtn.addEventListener('click', function () { setCollapsed(!app.classList.contains('is-collapsed')); });
+  try { if (localStorage.getItem('nx-sidebar') === 'collapsed') setCollapsed(true); } catch (e) { /* sem armazenamento */ }
+  function setOpen(o) {
+    app.classList.toggle('is-open', o);
+    scrim.hidden = !o;
+    openBtn.setAttribute('aria-expanded', String(o));
+    if (o) { var f = document.querySelector('.app-nav a'); if (f) f.focus(); }
+  }
+  openBtn.addEventListener('click', function () { setOpen(true); });
+  scrim.addEventListener('click', function () { setOpen(false); openBtn.focus(); });
+  document.querySelectorAll('.app-nav a').forEach(function (a) {
+    a.addEventListener('click', function () { if (mqMobile.matches) setOpen(false); });
+  });
+  mqMobile.addEventListener && mqMobile.addEventListener('change', function () { setOpen(false); });
+
+  /* ---------- Menu do usuário e tema ---------- */
+  var userBtn = document.querySelector('.app-user__btn');
+  var userMenu = document.getElementById('user-menu');
+  function setUserMenu(o) {
+    userMenu.hidden = !o;
+    userBtn.setAttribute('aria-expanded', String(o));
+    if (o) userMenu.querySelector('[role^="menuitem"]').focus();
+  }
+  userBtn.addEventListener('click', function () { setUserMenu(userMenu.hidden); });
+  document.addEventListener('mousedown', function (e) {
+    if (!userMenu.hidden && !document.getElementById('user').contains(e.target)) setUserMenu(false);
+  });
+  userMenu.addEventListener('keydown', function (e) {
+    var items = Array.prototype.slice.call(userMenu.querySelectorAll('[role^="menuitem"]'));
+    var i = items.indexOf(document.activeElement);
+    if (e.key === 'Escape') { setUserMenu(false); userBtn.focus(); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+  });
+  userMenu.querySelector('a').addEventListener('click', function () { setUserMenu(false); });
+
+  var themeBtn = document.getElementById('theme-toggle');
+  var mqDark = window.matchMedia('(prefers-color-scheme: dark)');
+  function isDark() {
+    var t = root.getAttribute('data-theme');
+    return t ? t === 'dark' : mqDark.matches;
+  }
+  function syncTheme() {
+    var d = isDark();
+    themeBtn.setAttribute('aria-checked', String(d));
+    themeBtn.querySelector('use').setAttribute('href', d ? '#i-sun' : '#i-moon');
+  }
+  function setTheme(t) {
+    root.setAttribute('data-theme', t);
+    try { localStorage.setItem('nx-theme', t); } catch (e) { /* sem armazenamento */ }
+    syncTheme();
+  }
+  try { var st = localStorage.getItem('nx-theme'); if (st === 'dark' || st === 'light') root.setAttribute('data-theme', st); } catch (e) { /* sem armazenamento */ }
+  themeBtn.addEventListener('click', function () { setTheme(isDark() ? 'light' : 'dark'); });
+  mqDark.addEventListener && mqDark.addEventListener('change', syncTheme);
+  syncTheme();
+
+  /* ---------- Tooltips de ajuda: Esc fecha ---------- */
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    document.querySelectorAll('.nx-tip').forEach(function (t) { t.classList.add('is-hidden'); });
+  });
+  document.querySelectorAll('.nx-tip').forEach(function (t) {
+    t.addEventListener('mouseenter', function () { t.classList.remove('is-hidden'); });
+    t.addEventListener('focusin', function () { t.classList.remove('is-hidden'); });
+    // evita tooltip cortado na borda esquerda
+    var r = t.getBoundingClientRect();
+    if (r.left < 140) t.classList.add('nx-tip--start');
+  });
+
+  /* ---------- Decimais não monetários: milhar + até 10 casas ---------- */
+  var DEC = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 10 });
+  function parseBR(v) {
+    v = String(v).trim().replace(/\s/g, '');
+    if (!/^-?[\d.]*,?\d*$/.test(v) || v === '' || v === ',') return NaN;
+    return Number(v.replace(/\./g, '').replace(',', '.'));
+  }
+  function formatDecimal(v) {
+    // formata a partir do texto para não perder casas em números longos
+    var neg = v.trim().charAt(0) === '-';
+    var parts = v.replace(/[^\d,]/g, '').split(',');
+    var int = (parts[0] || '0').replace(/^0+(?=\d)/, '');
+    var frac = (parts[1] || '').slice(0, 10).replace(/0+$/, '');
+    int = int.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    return (neg ? '-' : '') + int + (frac ? ',' + frac : '');
+  }
+  window.nxFormatarDecimal = function (n, casas) { return new Intl.NumberFormat('pt-BR', { maximumFractionDigits: casas || 10 }).format(n); };
+  document.querySelectorAll('[data-decimal]').forEach(function (inp) {
+    var field = inp.closest('.nx-field');
+    var out = field.querySelector('.nx-field__message');
+    function check() {
+      var v = inp.value;
+      var frac = (v.split(',')[1] || '').replace(/\D/g, '');
+      var msg = '';
+      if (v.trim() && isNaN(parseBR(v))) msg = 'Número inválido. Use ponto para milhar e vírgula para decimais.';
+      else if (frac.length > 10) msg = 'Use no máximo 10 casas decimais.';
+      field.classList.toggle('nx-field--error', !!msg);
+      if (msg) {
+        inp.setAttribute('aria-invalid', 'true');
+        out.innerHTML = '<svg class="i" aria-hidden="true"><use href="#i-error"/></svg>';
+        out.appendChild(document.createTextNode(msg));
+        out.hidden = false;
+      } else {
+        inp.removeAttribute('aria-invalid');
+        out.hidden = true;
+        if (v.trim()) inp.value = formatDecimal(v);
+      }
+    }
+    inp.addEventListener('blur', check);
+    inp.addEventListener('input', function () { if (field.classList.contains('nx-field--error')) { field.classList.remove('nx-field--error'); out.hidden = true; inp.removeAttribute('aria-invalid'); } });
+  });
+
+  /* ---------- Login com Google (demonstração) ---------- */
+  var loginBtn = document.getElementById('login-google');
+  if (loginBtn) {
+    loginBtn.addEventListener('click', function () {
+      var label = loginBtn.querySelector('span');
+      var icon = loginBtn.querySelector('use');
+      loginBtn.disabled = true;
+      loginBtn.setAttribute('aria-busy', 'true');
+      label.textContent = 'Entrando';
+      icon.setAttribute('href', '#i-loader');
+      loginBtn.querySelector('svg').classList.add('nx-spin');
+      setTimeout(function () {
+        loginBtn.disabled = false;
+        loginBtn.removeAttribute('aria-busy');
+        label.textContent = 'Entrar com Google';
+        icon.setAttribute('href', '#i-google');
+        loginBtn.querySelector('svg').classList.remove('nx-spin');
+        document.getElementById('login-msg').textContent = 'Exemplo: no sistema real, aqui abre a janela de login do Google.';
+      }, 2000);
+    });
+  }
+
+  /* ---------- Filtro colapsável com resumo ---------- */
+  var fToggle = document.getElementById('filter-toggle');
+  if (fToggle) {
+    var DATA = [
+      ['2026-11-27', 'Entre contas', 'Operacional BRL', 'Custódia BRL', 48750, 'BRL', 'success', false],
+      ['2026-11-26', 'Câmbio', 'Tesouraria USD', 'Operacional BRL', 12400, 'USD', 'warning', true],
+      ['2026-11-25', 'Entre contas', 'Custódia BRL', 'Reserva BRL', 95000, 'BRL', 'info', false],
+      ['2026-11-24', 'Entre contas', 'Operacional BRL', 'Reserva BRL', 8250, 'BRL', 'danger', true],
+      ['2026-11-23', 'Câmbio', 'Tesouraria EUR', 'Operacional BRL', 6840, 'EUR', 'neutral', false],
+      ['2026-11-19', 'Aplicação', 'Operacional BRL', 'Custódia BRL', 250000, 'BRL', 'success', false],
+      ['2026-11-12', 'Resgate', 'Custódia BRL', 'Operacional BRL', 31500.5, 'BRL', 'warning', true],
+      ['2026-11-05', 'Câmbio', 'Operacional BRL', 'Tesouraria USD', 18000, 'USD', 'success', false]
+    ];
+    var STATE = { success: 'Concluído', warning: 'Ação necessária', danger: 'Erro', info: 'Informação', neutral: 'Neutro' };
+    var fPanel = document.getElementById('filter-panel');
+    var fForm = document.getElementById('filter-form');
+    var fSummary = document.getElementById('filter-summary');
+    var fChips = document.getElementById('filter-chips');
+    var fCount = document.getElementById('filter-count');
+    var fBody = document.querySelector('#filter-table tbody');
+    var fPager = document.getElementById('filter-pager');
+    var fResult = document.getElementById('filter-result');
+    var tipo = document.getElementById('fl-tipo').nxSelect;
+    var contasSel = document.getElementById('fl-contas').nxSelect;
+    var applied = {};
+    var brl = function (n, cur) { return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: cur || 'BRL' }).format(n); };
+    var dbr = function (iso) { var p = iso.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; };
+
+    function render() {
+      var rows = DATA.filter(function (r) {
+        if (applied.texto && norm(r[2] + ' ' + r[3]).indexOf(norm(applied.texto)) < 0) return false;
+        if (applied.tipo && r[1] !== applied.tipo) return false;
+        if (applied.contas && applied.contas.indexOf(r[2]) < 0 && applied.contas.indexOf(r[3]) < 0) return false;
+        if (applied.de && r[0] < applied.de) return false;
+        if (applied.ate && r[0] > applied.ate) return false;
+        if (applied.min != null && r[4] < applied.min) return false;
+        if (applied.max != null && r[4] > applied.max) return false;
+        if (applied.pend === 'sim' && !r[7]) return false;
+        if (applied.pend === 'nao' && r[7]) return false;
+        return true;
+      });
+      fBody.innerHTML = rows.length ? rows.map(function (r) {
+        return '<tr><td>' + dbr(r[0]) + '</td><td>' + r[1] + '</td><td>' + esc(r[2]) + ' → ' + esc(r[3]) + '</td><td class="num">' + brl(r[4], r[5]) +
+          '</td><td><span class="nx-badge nx-badge--' + r[6] + '">' + STATE[r[6]] + '</span></td></tr>';
+      }).join('') : '<tr><td colspan="5" style="text-align:center;color:var(--nx-muted)">Nenhuma transferência com esses filtros. Ajuste os critérios ou limpe os filtros.</td></tr>';
+      fPager.textContent = rows.length ? 'Exibindo 1 até ' + rows.length + ' de ' + rows.length + ' registros' : 'Nenhum registro';
+      // resumo (opcional)
+      var chips = [];
+      if (applied.texto) chips.push(['texto', 'Busca: ' + applied.texto]);
+      if (applied.tipo) chips.push(['tipo', 'Tipo: ' + applied.tipo]);
+      if (applied.contas) chips.push(['contas', 'Contas: ' + applied.contas.join(', ')]);
+      if (applied.de || applied.ate) chips.push(['periodo', 'Período: ' + (applied.de ? dbr(applied.de) : '…') + ' até ' + (applied.ate ? dbr(applied.ate) : '…')]);
+      if (applied.min != null || applied.max != null) chips.push(['valor', 'Valor: ' + (applied.min != null ? brl(applied.min) : '…') + ' até ' + (applied.max != null ? brl(applied.max) : '…')]);
+      if (applied.pend && applied.pend !== 'todos') chips.push(['pend', 'Com pendência: ' + (applied.pend === 'sim' ? 'Sim' : 'Não')]);
+      fChips.innerHTML = chips.map(function (c) {
+        return '<li class="nx-chip">' + esc(c[1]) + '<button type="button" data-chip="' + c[0] + '" aria-label="Remover filtro ' + esc(c[1]) + '"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button></li>';
+      }).join('');
+      fSummary.hidden = chips.length === 0;
+      fResult.textContent = rows.length === 1 ? '1 resultado' : rows.length + ' resultados';
+      fCount.hidden = chips.length === 0;
+      fCount.textContent = chips.length;
+    }
+    function readForm() {
+      var num = function (id) { var v = document.getElementById(id).value.trim(); if (!v) return null; var n = parseBR(v.replace(/R\$/g, '')); return isNaN(n) ? null : n; };
+      applied = {
+        texto: document.getElementById('fl-texto').value.trim(),
+        tipo: tipo.value[0] || '',
+        contas: contasSel.value.length ? contasSel.value : null,
+        de: document.getElementById('fl-de').value,
+        ate: document.getElementById('fl-ate').value,
+        min: num('fl-min'), max: num('fl-max'),
+        pend: (fForm.querySelector('input[name="fl-pend"]:checked') || {}).value
+      };
+    }
+    function clearField(k) {
+      if (k === 'texto') document.getElementById('fl-texto').value = '';
+      if (k === 'tipo') tipo.value = [];
+      if (k === 'contas') contasSel.value = [];
+      if (k === 'periodo') { document.getElementById('fl-de').value = ''; document.getElementById('fl-ate').value = ''; }
+      if (k === 'valor') { document.getElementById('fl-min').value = ''; document.getElementById('fl-max').value = ''; }
+      if (k === 'pend') fForm.querySelector('input[value="todos"]').checked = true;
+    }
+    fToggle.addEventListener('click', function () {
+      var o = fPanel.hidden;
+      fPanel.hidden = !o;
+      fToggle.setAttribute('aria-expanded', String(o));
+      if (o) document.getElementById('fl-texto').focus();
+    });
+    fForm.addEventListener('submit', function (e) {
+      e.preventDefault(); readForm(); render();
+      fPanel.hidden = true; fToggle.setAttribute('aria-expanded', 'false'); fToggle.focus();
+    });
+    document.getElementById('filter-clear').addEventListener('click', function () {
+      ['texto', 'tipo', 'contas', 'periodo', 'valor', 'pend'].forEach(clearField);
+      readForm(); render();
+    });
+    fChips.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-chip]');
+      if (!b) return;
+      clearField(b.dataset.chip); readForm(); render();
+      var next = fChips.querySelector('button'); (next || fToggle).focus();
+    });
+    render();
+  }
+
   /* ---------- Navegação: item ativo ---------- */
-  var links = Array.prototype.slice.call(document.querySelectorAll('.g-nav a'));
+  var links = Array.prototype.slice.call(document.querySelectorAll('.app-nav__sub a'));
+  var groupsEl = Array.prototype.slice.call(document.querySelectorAll('.app-nav__group'));
   var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
   if ('IntersectionObserver' in window && targets.length) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
         links.forEach(function (a) { a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + en.target.id)); });
+        groupsEl.forEach(function (g) {
+          g.querySelector('.app-nav__item').classList.toggle('is-active', !!g.querySelector('.app-nav__sub a[aria-current="true"]'));
+        });
       });
     }, { rootMargin: '-20% 0px -70% 0px' });
     targets.forEach(function (t) { io.observe(t); });

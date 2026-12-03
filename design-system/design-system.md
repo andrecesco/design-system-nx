@@ -6,12 +6,13 @@ Padrão de interface para todos os sistemas Nexus, em projetos novos e na evolu�
 
 ## Princípios
 
-1. **O ambiente sempre visível.** DEV, HML e PRD têm cores próprias e o nome do ambiente no cabeçalho. Ninguém deve confundir homologação com produção.
+1. **O ambiente sempre visível.** O cabeçalho tem a cor do ambiente (DEV, HML, PRD) e o nome dele. Ninguém deve confundir homologação com produção.
 2. **Token, nunca valor solto.** Componentes usam só tokens semânticos (`--nx-brand`, `--nx-muted`, `--nx-space-4`). Um HEX escrito direto num componente é um bug.
 3. **Acessível por padrão.** WCAG 2.2 AA: 4,5:1 para texto, 3:1 para bordas de controle, ícones e foco.
 4. **Uma ação principal por região.** O botão primário aparece no máximo uma vez por página, modal ou cartão.
 5. **Feedback no lugar certo.** Resultado geral de uma ação vai no Toast de 7 segundos. Erro de preenchimento vai no próprio campo, com borda vermelha e mensagem abaixo.
 6. **Dados financeiros sem ambiguidade.** Moeda sempre visível, formato pt-BR, números tabulares.
+7. **Um só esqueleto.** Todo sistema usa o mesmo layout, o mesmo login com Google, os dois temas (claro e escuro) e os ícones Remix Icon.
 
 ## Como os tokens funcionam: 3 camadas
 
@@ -21,7 +22,7 @@ Padrão de interface para todos os sistemas Nexus, em projetos novos e na evolu�
 | **Semântico**: a intenção, muda por ambiente | `--nx-brand` = roxo em DEV, verde em HML, azul em PRD | Componentes e telas |
 | **Componente**: decisão local | `--nx-field-border-error` = `var(--nx-danger)` | O próprio componente |
 
-O ambiente é escolhido com `data-environment="dev"`, `"hml"` ou `"prd"` no elemento raiz (`<html>`). Sem o atributo, vale PRD. Em MUI, mapeie os semânticos no `ThemeProvider` (`palette.primary.main = --nx-brand`, e assim por diante).
+O ambiente é escolhido com `data-environment="dev"`, `"hml"` ou `"prd"` no elemento raiz (`<html>`). Sem o atributo, vale PRD. O tema é escolhido com `data-theme="light"` ou `"dark"`; sem o atributo, segue o sistema operacional. Em MUI, mapeie os semânticos no `ThemeProvider` (`palette.primary.main = --nx-brand`, e assim por diante).
 
 ## Cores
 
@@ -33,12 +34,23 @@ O ambiente é escolhido com `data-environment="dev"`, `"hml"` ou `"prd"` no elem
 | Hover da ação | `--nx-brand-hover` | `#59227D` | `#0E543D` | `#294979` |
 | Ação pressionada | `--nx-brand-pressed` | `#471969` | `#0A4532` | `#142746` |
 | Link / foco | `--nx-link` / `--nx-focus` | `#702D9C` | `#13694D` | `#1674B4` |
-| Menu e cabeçalho | `--nx-menu` | `#342048` | `#14392C` | `#06253A` |
-| Item ativo do menu | `--nx-menu-active` | `#5A3379` | `#1B5A42` | `#294979` |
+| Cabeçalho | `--nx-header` | `#342048` | `#14392C` | `#06253A` |
 | Fundo da página | `--nx-canvas` | `#F7F2FA` | `#F0F7F3` | `#F3F6FA` |
 | Seleção em superfície clara | `--nx-selected` | `#EDE1F6` | `#E0F0E7` | `#E8F1FC` |
 
 Texto sobre a ação principal e sobre o menu: `--nx-on-primary` e `--nx-on-menu`, ambos `#FFFFFF`. Contraste do branco sobre a ação principal: 8,82:1 em DEV, 6,94:1 em HML e 12,01:1 em PRD.
+
+### Menu lateral: uma cor para todos
+
+O menu lateral tem a mesma cor sólida em todos os sistemas, ambientes e temas. Quem identifica o ambiente é o cabeçalho.
+
+| Papel | Token | Valor |
+| --- | --- | --- |
+| Fundo do menu | `--nx-menu` | `#06253A` + textura `imagens/sidebar2.png` |
+| Hover do item | `--nx-menu-hover` | `#0B3352` |
+| Item ativo | `--nx-menu-active` | `#0E3A5C` + faixa lateral branca + negrito |
+| Subitens e rótulos | `--nx-menu-muted` | `#B5C4D6` |
+| Texto | `--nx-on-menu` | `#FFFFFF` |
 
 ### Cores compartilhadas
 
@@ -69,6 +81,31 @@ Texto sobre a ação principal e sobre o menu: `--nx-on-primary` e `--nx-on-menu
 - Bordas: `--nx-divider` para divisores e cartões; `--nx-control-border` para controles (é o que passa 3:1).
 - Gráficos usam `--nx-series-1` a `--nx-series-4` e, quando precisar de mais séries, a paleta complementar do PDF, com contraste validado.
 
+## Tema claro e escuro
+
+Todo sistema vem com os dois temas. A troca fica no **menu do usuário logado** (canto superior direito), na chave "Tema escuro".
+
+- Sem escolha do usuário, segue o sistema operacional (`prefers-color-scheme`). A escolha fica salva no perfil (ou no navegador) e vale para todos os sistemas Nexus.
+- Aplicação: `data-theme="dark"` ou `"light"` no `<html>`. Em MUI, `palette.mode`.
+- O menu lateral e o cabeçalho não mudam. Mudam fundo, superfícies, texto, bordas, estados e a ação principal.
+- No escuro, a ação principal fica clara com texto escuro (`--nx-on-primary`).
+
+| Token | Claro | Escuro |
+| --- | --- | --- |
+| `--nx-canvas` (PRD / DEV / HML) | `#F3F6FA` / `#F7F2FA` / `#F0F7F3` | `#0C121B` / `#120E17` / `#0D1411` |
+| `--nx-surface` | `#FFFFFF` | `#18202C` |
+| `--nx-subtle` | `#EDF1F6` | `#222C3A` |
+| `--nx-text` | `#14233C` | `#E6ECF4` |
+| `--nx-muted` | `#4D5D73` | `#A7B3C3` |
+| `--nx-divider` | `#D7E0EB` | `#2E3A4A` |
+| `--nx-control-border` | `#74859A` | `#6E7E93` |
+| `--nx-brand` (PRD / DEV / HML) | `#1D3660` / `#6A2C91` / `#12664B` | `#7DB9F0` / `#C9A2EA` / `#6FD0A6` |
+| `--nx-on-primary` | `#FFFFFF` | escuro do ambiente (`#0A1A2B` em PRD) |
+| `--nx-success` / `-bg` | `#13604A` / `#E6F5EE` | `#6FD3A8` / `#0F2E23` |
+| `--nx-warning` / `-bg` | `#805000` / `#FFF2D9` | `#F5C26B` / `#33270E` |
+| `--nx-danger` / `-bg` | `#A61E35` / `#FCE9EC` | `#FF8A9B` / `#3A161D` |
+| `--nx-info` / `-bg` | `#145487` / `#E7F2FC` | `#8CC4F5` / `#12283D` |
+
 ## Tipografia
 
 Roboto, com Segoe UI e Arial como alternativas locais. Poppins é só para apresentações (ver `Paleta e formatações.pdf`). Números em tabelas e valores usam `font-variant-numeric: tabular-nums`.
@@ -83,19 +120,23 @@ Roboto, com Segoe UI e Arial como alternativas locais. Poppins é só para apres
 | `--nx-label` | 14 / 20 | 500 | Rótulos de campo e botões |
 | `--nx-caption` | 12 / 16 | 400 | Texto auxiliar e mensagem de erro do campo |
 
-## Espaçamento e grid
+## Espaçamento
 
-Base de **4 px**. Valores: 4, 8, 12, 16, 24, 32 e 48 px (`--nx-space-1` a `--nx-space-12`).
+Base de **4 px**. Só estes valores; nada de 10, 15 ou 20 px.
 
-| Relação | Token |
-| --- | --- |
-| Rótulo ↔ campo, campo ↔ mensagem | `--nx-space-1` (4) |
-| Ícone ↔ texto, botões lado a lado | `--nx-space-2` (8) |
-| Entre controles, padding de botão e alerta | `--nx-space-4` (16) |
-| Padding de cartão, entre seções | `--nx-space-6` (24) |
-| Entre blocos de página | `--nx-space-8` (32) |
+| Token | px | Onde | Como |
+| --- | --- | --- | --- |
+| `--nx-space-1` | 4 | Rótulo ↔ campo, campo ↔ mensagem de erro, ícone ↔ texto pequeno, entre chips | `gap` dentro do componente |
+| `--nx-space-2` | 8 | Ícone ↔ texto em botões, botões lado a lado, itens de menu, células compactas | `gap` de grupos de ação |
+| `--nx-space-3` | 12 | Padding vertical de linhas de lista e opções de dropdown, recuo do toast no celular | `padding` interno pequeno |
+| `--nx-space-4` | 16 | Entre campos de um formulário, padding de botão e alerta, gutter no celular, toast no desktop | `gap` da grade de campos |
+| `--nx-space-6` | 24 | Padding de cartões, modais e painéis; entre grupos de campos; gutter no desktop | `padding` de superfície |
+| `--nx-space-8` | 32 | Entre blocos da página (título → filtros → tabela) | `gap` vertical do conteúdo |
+| `--nx-space-12` | 48 | Entre seções grandes de uma página longa, respiro da tela de login | `margin` entre seções |
 
-Pontos de quebra iniciais: 600 px para controles em telas estreitas e 900 px para navegação compacta (menu recolhido).
+- Quanto mais relacionados os elementos, menor o espaço: rótulo e campo (4) < dois campos (16) < dois blocos (32).
+- Espaço entre irmãos é `gap` de flex ou grid; espaço interno é `padding`. Evite `margin` em componentes.
+- Pontos de quebra: 600 px (controles em uma coluna) e 900 px (menu lateral vira gaveta).
 
 ## Forma
 
@@ -103,7 +144,7 @@ Pontos de quebra iniciais: 600 px para controles em telas estreitas e 900 px par
 
 ## Tamanhos
 
-Controles de 40 px no desktop (`--nx-control-height`), área de toque de 44 × 44 px, linhas de tabela de 48 px. Ícones Material de 20 px em botões e campos, 24 px na navegação.
+Controles de 40 px no desktop (`--nx-control-height`), área de toque de 44 × 44 px, linhas de tabela de 48 px. Ícones de 20 px em botões e campos, 24 px na navegação.
 
 ## Elevação
 
@@ -115,24 +156,73 @@ Cinco níveis: `--nx-shadow-xs` (campo), `-sm` (cartão em repouso), `-md` (drop
 - Entrada de toast e menu: 200 ms. Saída: 150 ms. Modais: 250 ms.
 - Com `prefers-reduced-motion: reduce`, troque deslocamentos por fade ou desligue.
 
-## Iconografia e marca
+## Ícones
 
-- Material Icons, sempre o mesmo pacote. 20–24 px, cor por `currentColor`.
-- Botão só com ícone tem nome acessível que identifica ação e registro ("Excluir transferência de 27/11/2026").
-- Marca colorida em fundo claro e branca em fundo escuro, com 16 px de respiro em cabeçalhos, menus e telas de acesso. Textura institucional na autenticação.
+Todos os sistemas usam o **[Remix Icon](https://remixicon.com/)**, e só ele.
 
-## Voz e conteúdo
+- Variante `-line` por padrão. `-fill` só para estado marcado (como favorito ativo) e logos (`ri-google-fill` no login).
+- Tamanhos: 16 px em textos pequenos e chips, 20 px em botões e campos, 24 px na navegação. Cor por `currentColor`.
+- Ícone sozinho é botão com nome acessível que identifica ação e registro ("Excluir transferência de 27/11/2026"). Ícone ao lado de texto é decorativo (`aria-hidden`).
+- Mesmo significado, mesmo ícone: `ri-eye-line` visualizar, `ri-pencil-line` editar, `ri-delete-bin-line` excluir, `ri-filter-3-line` filtros, `ri-filter-off-line` limpar filtros, `ri-information-line` ajuda, `ri-loader-4-line` carregando, `ri-menu-fold-line` / `ri-menu-unfold-line` recolher e expandir menu.
+- React: `@remixicon/react` (`<RiEyeLine size={20} />`). HTML: pacote `remixicon` (`<i class="ri-eye-line"></i>`).
+
+## Marca e imagens
+
+Arquivos em `imagens/`, iguais em todos os sistemas:
+
+| Arquivo | Uso |
+| --- | --- |
+| `logo.png` | Logo colorido em fundo claro (box de login no tema claro) |
+| `logo-white.png` | Logo branco: menu lateral expandido, lado esquerdo do login, tema escuro |
+| `logo-white-mobile.png` | Símbolo X branco: menu lateral recolhido |
+| `sidebar2.png` | Textura sobre a cor sólida do menu lateral e do lado esquerdo do login |
+
+Preserve a proporção e mantenha 16 px de respiro ao redor da marca.
+
+## Voz e números
 
 - Português do Brasil. **Botões em caixa alta** (`NOVA TRANSFERÊNCIA`, `FILTRAR`, `SALVAR`), começando com verbo sempre que possível. Demais textos em frase normal.
 - Mensagens dizem o que houve e como resolver: "Informe o valor da transferência." em vez de "Campo obrigatório".
 - Moeda: `R$ 1.234,56`, `US$ 1.234,56`, `€ 1.234,56`. Zero monetário com símbolo: `R$ 0,00`. Valor ausente: `—`.
-- Datas em `dd/MM/aaaa`.
+- Datas em `dd/MM/aaaa`, horas em 24 h `HH:mm`, data e hora `dd/MM/aaaa HH:mm`.
+- **Decimais não monetários** (quantidade de cotas, cotação, taxa, fator, percentual): separador de milhar com ponto, decimal com vírgula e **até 10 casas decimais**. A quantidade de casas vem do domínio; zeros à direita só quando a precisão é fixa. Exemplos: `1.234.567,1234567891`, `5,4321`, `13,6500%`, `12.400`.
 - Sem exclamações em mensagens do sistema e sem emoji.
 
 ```js
 const formatarMoeda = (valor, moeda) =>
   new Intl.NumberFormat('pt-BR', { style: 'currency', currency: moeda }).format(valor)
+
+const formatarDecimal = (valor, casas = 10) =>
+  new Intl.NumberFormat('pt-BR', { maximumFractionDigits: casas }).format(valor)
+// formatarDecimal(1234567.1234567891) → "1.234.567,1234567891"
 ```
+
+Valores com mais de 15 dígitos significativos perdem precisão em `number` do JavaScript: trafegue como texto (string decimal) e formate a partir dele.
+
+## Telas
+
+### Layout padrão
+
+Todo sistema segue o mesmo esqueleto:
+
+| Região | Padrão |
+| --- | --- |
+| **Menu lateral** | Cor sólida `--nx-menu` comum a todos + textura `sidebar2.png`. Logo branco no topo. Expandido 256 px (ícone + texto, subitens abaixo do grupo); recolhido 72 px (só ícones, nome em tooltip, logo `logo-white-mobile.png`). Botão "Recolher menu" no rodapé, e a escolha fica salva. Abaixo de 900 px vira gaveta que abre pelo botão do cabeçalho. |
+| **Cabeçalho** | 64 px, fixo, cor do ambiente (`--nx-header`). À esquerda, nome do sistema e selo DEV/HML/PRD. À direita, **usuário logado** (iniciais + nome), com menu: nome e e-mail, chave **Tema escuro** e **Sair**. |
+| **Conteúdo** | Fundo `--nx-canvas`, gutter de 24 px (16 px no celular), largura máxima de 1440 px. Toda página tem no mínimo **breadcrumb** e **título** (`--nx-heading-lg`). A ação principal fica à direita do título. |
+
+- Breadcrumb acima do título, do nível mais alto até a página atual (que não é link), separado por `/`.
+- Item ativo do menu: fundo `--nx-menu-active`, faixa lateral branca e negrito.
+
+### Tela de login
+
+- **Todo login é feito com a conta Google** (Google Workspace, domínio @nexus.com.br). Sem usuário e senha próprios, cadastro ou "esqueci a senha".
+- Tela dividida em duas metades:
+  - **Esquerda:** fundo `--nx-menu` com a textura, `logo-white.png` e o nome do sistema em destaque.
+  - **Direita:** fundo `--nx-canvas` com o box de login centralizado (cartão de até 400 px): logo colorido, título "Entrar", orientação "Use sua conta Google da Nexus (@nexus.com.br)" e um único botão **ENTRAR COM GOOGLE** (ícone `ri-google-fill`).
+- Durante o redirecionamento, o botão fica desabilitado com "ENTRANDO" e o ícone girando. Conta fora do domínio: erro no box, "Use uma conta @nexus.com.br."
+- No celular, a metade da marca vira uma faixa no topo e o box ocupa o resto.
+- Em DEV e HML, o selo do ambiente aparece no canto do box.
 
 ## Mensagens do sistema
 
@@ -166,7 +256,7 @@ Anatomia:
 
 1. **Rótulo** visível (`--nx-label`, `--nx-text`). `*` quando obrigatório.
 2. **Campo** com borda `--nx-field-border-error` (vermelho `#A61E35`) de 1 px; no foco, a borda continua vermelha e o anel de foco aparece por fora.
-3. **Mensagem** logo abaixo do campo, a 4 px, em `--nx-caption` e cor `--nx-field-message-error`, com ícone de erro de 16 px. A mensagem substitui o texto de ajuda enquanto o erro existir.
+3. **Mensagem** logo abaixo do campo, a 4 px, em `--nx-caption` e cor `--nx-field-message-error`, com ícone de erro de 16 px. Abaixo do campo só aparece erro; explicações ficam no tooltip do ícone de informação.
 
 Regras:
 
@@ -184,7 +274,7 @@ Regras:
 </div>
 ```
 
-Em MUI: `<TextField error helperText="Informe o valor da transferência." />`, com `palette.error.main` mapeado para `--nx-danger`.
+Em MUI: `<TextField error helperText="Informe o valor da transferência." />`, com `palette.error.main` mapeado para `--nx-danger`. O `helperText` só é usado para erro; explicações vão no tooltip (ver Campos).
 
 ## Componentes
 
@@ -194,15 +284,36 @@ Cada componente tem uma prévia ao vivo no [guia HTML](index.html).
 
 - Variantes: **primário** (preenchido com `--nx-brand`), **secundário** (borda `--nx-control-border`), **texto** (cor `--nx-link`) e **perigo** (preenchido com `--nx-danger`, só em confirmação de exclusão).
 - Uma ação principal por região. Texto em caixa alta, ícone opcional à esquerda.
-- Durante o envio, mostre progresso, desabilite e marque `aria-busy`. Bloqueie reenvio.
-- Ações de editar e excluir em tabelas são botões só com ícone.
+- Durante o envio, troque o texto pelo gerúndio (SALVAR → SALVANDO), mostre `ri-loader-4-line` girando, desabilite e marque `aria-busy`. Bloqueie reenvio.
+- Ações de visualizar, editar e excluir em tabelas são botões só com ícone.
+- **No celular, mantenha o verbo no botão.** Quando o texto não cabe em tela estreita, encurte cortando o complemento e deixe o verbo, porque é ele que diz o que acontece ao tocar. `EXPORTAR RELATÓRIO` vira `EXPORTAR`, não `RELATÓRIO`. Não troque a ação principal por um botão só com ícone.
 
-### Campo de texto (Input)
+### Campos
 
-- Estados: padrão, hover (borda `--nx-text`), foco (anel `--nx-focus`), **erro** (ver acima), desabilitado (`--nx-subtle`).
-- Altura de 40 px, texto digitado em 16 px.
+- Estados: padrão, hover (borda `--nx-text`), foco (anel `--nx-focus`), **erro** (ver Mensagem no formulário), desabilitado (`--nx-subtle`).
+- Altura de 40 px, texto digitado em 16 px. Placeholder é exemplo de formato, não instrução.
 - Campo monetário mostra o símbolo da moeda junto ao campo e no rótulo acessível.
-- Placeholder é exemplo de formato, não instrução.
+- Campo decimal não monetário: alinhado à direita, formata ao sair do campo com separador de milhar e até 10 casas.
+
+**Ajuda em tooltip.** Todo campo que tem uma explicação mostra essa explicação num tooltip, visível ao passar o mouse (ou focar) num ícone de informação (`ri-information-line`, 16 px) ao lado do rótulo.
+
+- Tooltip de até 2 linhas (cerca de 120 caracteres), fundo `--nx-tooltip-bg`, fecha com Esc.
+- O ícone é um botão com nome "Ajuda: rótulo do campo"; o campo aponta para o tooltip com `aria-describedby`.
+- Abaixo do campo fica só a mensagem de erro.
+- Em MUI: `Tooltip` envolvendo `RiInformationLine`.
+
+**Data e hora.**
+
+| Tipo | Exibição | Valor enviado à API | Componente |
+| --- | --- | --- | --- |
+| Data | `27/11/2026` | `2026-11-27` | `type="date"` / MUI `DatePicker` |
+| Hora | `14:30` | `14:30:00` | `type="time"` / `TimePicker` |
+| Data e hora | `27/11/2026 14:30` | `2026-11-27T14:30:00-03:00` | `type="datetime-local"` / `DateTimePicker` |
+| Período | `01/11/2026 até 30/11/2026` | dois valores ISO | dois campos lado a lado com "até" |
+
+- Hora em 24 h; segundos só quando o domínio exigir. Horário de Brasília salvo regra do domínio.
+- Em período, a data final não pode ser anterior à inicial; o erro aparece abaixo do grupo.
+- Em MUI, use `adapterLocale="pt-br"`.
 
 ### Dropdown com filtro
 
@@ -238,7 +349,7 @@ Superfície `--nx-surface`, borda `--nx-divider`, raio 12 px, padding 24 px. Tí
 - Cabeçalho com a unidade pertinente e ordenação visível na coluna ativa. Colunas sem ordenação explicam o motivo no `title`.
 - O título do grid é omitido.
 - Valores alinhados à direita, com símbolo de moeda em cada valor e duas casas decimais.
-- Coluna **Ações** só com os ícones de editar e excluir.
+- Coluna **Ações** com três ícones, nesta ordem: **visualizar** (`ri-eye-line`), **editar** (`ri-pencil-line`) e **excluir** (`ri-delete-bin-line`).
 - No celular, cartões para listas simples; para dados comparativos, mantenha as colunas com rolagem horizontal só no grid.
 
 ### Paginação
@@ -250,10 +361,10 @@ Superfície `--nx-surface`, borda `--nx-divider`, raio 12 px, padding 24 px. Tí
 
 ### Filtros
 
-- Botão `FILTROS` ao lado da ação principal, recolhido no início, com ícone de funil.
+- Botão `FILTROS` (`ri-filter-3-line` + seta) ao lado da ação principal, **recolhido no início**. Ao clicar, o painel **abre para baixo**, empurrando o conteúdo; a seta gira e o botão mostra quantos filtros estão aplicados.
 - O painel suporta texto livre, dropdown com filtro de seleção única ou de multisseleção, intervalo de datas, intervalo de valores (sempre com símbolo monetário) e booleano por rádio **Sim / Não / Todos**.
-- Termina com `FILTRAR` e um botão de limpar só com ícone. Aplicar ou limpar volta à primeira página.
-- Depois de filtrar, mostre o resumo dos filtros, a quantidade de resultados e o link `Expandir detalhamento` / `Retrair detalhamento`.
+- Termina com `FILTRAR` e um botão de limpar só com ícone (`ri-filter-off-line`). Aplicar ou limpar volta à primeira página.
+- **Resumo dos filtros (opcional):** abaixo do painel, separado por uma linha, um chip por critério aplicado ("Tipo: Câmbio", "Valor: R$ 1.000,00 até R$ 50.000,00") e a quantidade de resultados. Cada chip tem um X que remove só aquele critério. Use quando o painel fica recolhido na maior parte do tempo e a pessoa precisa ver o que está filtrando.
 - Carregando: linhas de estrutura. Vazio: como ajustar ou limpar. Falha: preserve os critérios e ofereça `TENTAR NOVAMENTE`.
 
 ### Modal em steps
@@ -277,7 +388,7 @@ Navegação e validação:
 
 - CONTINUAR valida só a etapa atual. Os erros aparecem nos campos (borda vermelha e mensagem abaixo) e o foco vai para o primeiro inválido.
 - VOLTAR some na primeira etapa e preserva tudo o que foi preenchido.
-- Na última etapa (revisão), CONTINUAR vira a ação final, como CONFIRMAR. Ao confirmar, o modal fecha e o resultado aparece em Toast de 7 segundos.
+- Na última etapa (revisão), CONTINUAR vira **SALVAR**. Ao clicar, o botão mostra **SALVANDO** com `ri-loader-4-line` girando e fica desabilitado (assim como VOLTAR, CANCELAR e fechar) até a resposta; no guia, a espera simulada é de 3 segundos. Depois o modal fecha e o resultado aparece em Toast de 7 segundos.
 - Altura limitada à janela, página ao fundo sem rolagem. Foco preso no diálogo, Esc fecha e o foco volta ao botão de origem.
 - Exclusão não usa steps: identifique o registro, explique a consequência e dê foco inicial à ação segura.
 - Em MUI: `Dialog` com `Stepper` dentro do `DialogTitle`, `DialogContent` com a rolagem e `DialogActions`.
@@ -299,7 +410,8 @@ Como medir contraste: converta cada canal sRGB, calcule `L = 0,2126R + 0,7152G +
 
 ## Adoção nos sistemas
 
-1. Importe `tokens.css` (ou mapeie os tokens no tema MUI) e defina `data-environment` a partir da configuração do ambiente.
-2. Use só tokens semânticos nos componentes.
-3. Troque alertas soltos e `alert()` por Toast de 7 s, e validações por mensagem no formulário.
-4. Na revisão, confira: identificação do ambiente, cor da ação principal, menu e fundo, símbolos monetários, rótulos de estado, campos com erro, contraste, teclado e rolagem interna dos modais.
+1. Importe `tokens.css` (ou mapeie os tokens no tema MUI), defina `data-environment` a partir da configuração do ambiente e `data-theme` a partir da preferência do usuário.
+2. Monte o layout padrão (menu lateral, cabeçalho com usuário, breadcrumb e título) e o login com Google, usando os arquivos de `imagens/`.
+3. Use só tokens semânticos nos componentes e ícones Remix Icon.
+4. Troque alertas soltos e `alert()` por Toast de 7 s, e validações por mensagem no formulário.
+5. Na revisão, confira: identificação do ambiente, cor da ação principal, menu e fundo, símbolos monetários, rótulos de estado, campos com erro, contraste, teclado e rolagem interna dos modais.

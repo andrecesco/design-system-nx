@@ -6,7 +6,8 @@
  * 2. Semânticos   → intenção (--nx-brand, --nx-text, --nx-danger...). Componentes e telas usam estes.
  * 3. Componente   → decisões locais (--nx-field-*, --nx-toast-*), sempre apontando para semânticos.
  *
- * Tema: data-environment="dev" | "hml" | "prd" no elemento raiz. Sem atributo, vale PRD.
+ * Ambiente: data-environment="dev" | "hml" | "prd" no elemento raiz. Sem atributo, vale PRD.
+ * Tema: data-theme="light" | "dark" no elemento raiz. Sem atributo, segue o sistema operacional.
  */
 
 :root {
@@ -60,12 +61,19 @@
   --nx-brand-pressed: var(--nx-p-blue-800); /* Ação pressionada. */
   --nx-link: var(--nx-p-blue-500); /* Links em texto corrido. */
   --nx-focus: var(--nx-p-blue-500); /* Anel de foco (2 px, afastamento de 2 px). */
-  --nx-menu: var(--nx-p-blue-900); /* Menu lateral e cabeçalho. */
-  --nx-menu-active: var(--nx-p-blue-600); /* Item ativo do menu. */
+  --nx-header: var(--nx-p-blue-900); /* Cabeçalho. Muda por ambiente: é o que identifica DEV, HML e PRD. */
+  --nx-on-header: #ffffff;
   --nx-canvas: var(--nx-p-blue-75); /* Fundo da página. */
   --nx-selected: var(--nx-p-blue-50); /* Seleção em superfície clara, cabeçalho de tabela. */
   --nx-on-primary: #ffffff; /* Texto sobre a ação principal. */
   --nx-on-menu: #ffffff; /* Texto sobre o menu. */
+
+  /* Menu lateral: cor sólida comum a todos os sistemas e ambientes */
+  --nx-menu: #06253a; /* Fundo do menu lateral. Não muda por ambiente nem por tema. */
+  --nx-menu-hover: #0b3352;
+  --nx-menu-active: #0e3a5c; /* Item ativo: fundo + faixa lateral branca + texto em negrito. */
+  --nx-menu-muted: #b5c4d6; /* Rótulos de grupo e subitens. */
+  --nx-menu-texture: url('imagens/sidebar2.png'); /* Textura institucional sobre a cor sólida. */
 
   /* Superfícies e texto (compartilhados) */
   --nx-surface: var(--nx-p-gray-0); /* Cartões, modais, campos. */
@@ -74,6 +82,13 @@
   --nx-muted: var(--nx-p-gray-600); /* Texto auxiliar, helper text. */
   --nx-divider: var(--nx-p-gray-200); /* Divisores decorativos. Não usar em controles. */
   --nx-control-border: var(--nx-p-gray-500); /* Contorno de campos e botão secundário (≥ 3:1). */
+
+  /* Apoio */
+  --nx-tooltip-bg: #14233c;
+  --nx-tooltip-fg: #ffffff;
+  --nx-code-bg: #14233c;
+  --nx-code-fg: #e8eef6;
+  --nx-overlay: rgb(6 20 34 / 55%); /* Fundo atrás de modal e menu no celular. */
 
   /* Estados operacionais */
   --nx-success: #13604a;
@@ -144,9 +159,20 @@
   --nx-duration-exit: 150ms; /* Saída. */
   --nx-duration-modal: 250ms;
 
+  /* Layout */
+  --nx-sidebar-width: 256px; /* Menu lateral expandido. */
+  --nx-sidebar-collapsed: 72px; /* Menu lateral recolhido: só ícones. */
+  --nx-header-height: 64px;
+  --nx-content-max: 1440px;
+
+  /* Números */
+  --nx-decimal-max: 10; /* Decimais não monetários: até 10 casas, com separador de milhar. */
+
   /* Camadas */
   --nx-z-header: 100;
+  --nx-z-sidebar: 150;
   --nx-z-dropdown: 200;
+  --nx-z-tooltip: 300;
   --nx-z-modal: 400;
   --nx-z-toast: 500;
 
@@ -172,8 +198,7 @@
   --nx-brand-pressed: var(--nx-p-purple-800);
   --nx-link: var(--nx-p-purple-500);
   --nx-focus: var(--nx-p-purple-500);
-  --nx-menu: var(--nx-p-purple-900);
-  --nx-menu-active: var(--nx-p-purple-600);
+  --nx-header: var(--nx-p-purple-900);
   --nx-canvas: var(--nx-p-purple-75);
   --nx-selected: var(--nx-p-purple-50);
 }
@@ -184,10 +209,128 @@
   --nx-brand-pressed: var(--nx-p-green-800);
   --nx-link: var(--nx-p-green-500);
   --nx-focus: var(--nx-p-green-500);
-  --nx-menu: var(--nx-p-green-900);
-  --nx-menu-active: var(--nx-p-green-600);
+  --nx-header: var(--nx-p-green-900);
   --nx-canvas: var(--nx-p-green-75);
   --nx-selected: var(--nx-p-green-50);
+}
+
+/* ---------- Tema escuro ----------
+ * Escolhido pelo usuário no menu do usuário logado (data-theme="dark").
+ * Sem escolha, segue o sistema operacional. O menu lateral e o cabeçalho não mudam.
+ */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --nx-surface: #18202c;
+  --nx-subtle: #222c3a;
+  --nx-text: #e6ecf4;
+  --nx-muted: #a7b3c3;
+  --nx-divider: #2e3a4a;
+  --nx-control-border: #6e7e93;
+  --nx-success: #6fd3a8;
+  --nx-success-bg: #0f2e23;
+  --nx-warning: #f5c26b;
+  --nx-warning-bg: #33270e;
+  --nx-danger: #ff8a9b;
+  --nx-danger-bg: #3a161d;
+  --nx-info: #8cc4f5;
+  --nx-info-bg: #12283d;
+  --nx-neutral: #afbccd;
+  --nx-neutral-bg: #2a3443;
+  --nx-tooltip-bg: #e6ecf4;
+  --nx-tooltip-fg: #14233c;
+  --nx-code-bg: #0b111a;
+  --nx-shadow-xs: 0 1px 2px rgb(0 0 0 / 30%);
+  --nx-shadow-sm: 0 1px 3px rgb(0 0 0 / 35%);
+  --nx-shadow-md: 0 6px 16px rgb(0 0 0 / 40%);
+  --nx-shadow-lg: 0 12px 32px rgb(0 0 0 / 45%);
+  --nx-shadow-overlay: 0 24px 72px rgb(0 0 0 / 55%);
+  /* PRD */
+  --nx-brand: #7db9f0;
+  --nx-brand-hover: #9ccbf5;
+  --nx-brand-pressed: #b9dbf8;
+  --nx-on-primary: #0a1a2b;
+  --nx-link: #7db9f0;
+  --nx-focus: #7db9f0;
+  --nx-canvas: #0c121b;
+  --nx-selected: #1a2a40;
+}
+:root[data-theme='dark'][data-environment='dev'] {
+  --nx-brand: #c9a2ea;
+  --nx-brand-hover: #d7b9f0;
+  --nx-brand-pressed: #e4cff5;
+  --nx-on-primary: #1a1024;
+  --nx-link: #c9a2ea;
+  --nx-focus: #c9a2ea;
+  --nx-canvas: #120e17;
+  --nx-selected: #2e2140;
+}
+:root[data-theme='dark'][data-environment='hml'] {
+  --nx-brand: #6fd0a6;
+  --nx-brand-hover: #8fdcba;
+  --nx-brand-pressed: #addfc8;
+  --nx-on-primary: #0b1f17;
+  --nx-link: #6fd0a6;
+  --nx-focus: #6fd0a6;
+  --nx-canvas: #0d1411;
+  --nx-selected: #173326;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --nx-surface: #18202c;
+    --nx-subtle: #222c3a;
+    --nx-text: #e6ecf4;
+    --nx-muted: #a7b3c3;
+    --nx-divider: #2e3a4a;
+    --nx-control-border: #6e7e93;
+    --nx-success: #6fd3a8;
+    --nx-success-bg: #0f2e23;
+    --nx-warning: #f5c26b;
+    --nx-warning-bg: #33270e;
+    --nx-danger: #ff8a9b;
+    --nx-danger-bg: #3a161d;
+    --nx-info: #8cc4f5;
+    --nx-info-bg: #12283d;
+    --nx-neutral: #afbccd;
+    --nx-neutral-bg: #2a3443;
+    --nx-tooltip-bg: #e6ecf4;
+    --nx-tooltip-fg: #14233c;
+    --nx-code-bg: #0b111a;
+    --nx-shadow-xs: 0 1px 2px rgb(0 0 0 / 30%);
+    --nx-shadow-sm: 0 1px 3px rgb(0 0 0 / 35%);
+    --nx-shadow-md: 0 6px 16px rgb(0 0 0 / 40%);
+    --nx-shadow-lg: 0 12px 32px rgb(0 0 0 / 45%);
+    --nx-shadow-overlay: 0 24px 72px rgb(0 0 0 / 55%);
+    /* PRD */
+    --nx-brand: #7db9f0;
+    --nx-brand-hover: #9ccbf5;
+    --nx-brand-pressed: #b9dbf8;
+    --nx-on-primary: #0a1a2b;
+    --nx-link: #7db9f0;
+    --nx-focus: #7db9f0;
+    --nx-canvas: #0c121b;
+    --nx-selected: #1a2a40;
+  }
+  :root:not([data-theme='light'])[data-environment='dev'] {
+    --nx-brand: #c9a2ea;
+    --nx-brand-hover: #d7b9f0;
+    --nx-brand-pressed: #e4cff5;
+    --nx-on-primary: #1a1024;
+    --nx-link: #c9a2ea;
+    --nx-focus: #c9a2ea;
+    --nx-canvas: #120e17;
+    --nx-selected: #2e2140;
+  }
+  :root:not([data-theme='light'])[data-environment='hml'] {
+    --nx-brand: #6fd0a6;
+    --nx-brand-hover: #8fdcba;
+    --nx-brand-pressed: #addfc8;
+    --nx-on-primary: #0b1f17;
+    --nx-link: #6fd0a6;
+    --nx-focus: #6fd0a6;
+    --nx-canvas: #0d1411;
+    --nx-selected: #173326;
+  }
 }
 
 @media (max-width: 600px) {
