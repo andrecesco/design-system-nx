@@ -78,15 +78,15 @@ Componentes MUI: `Autocomplete` (dropdown), `DatePicker` / `TimePicker` / `DateT
 
 | Papel | Token | DEV | HML | PRD |
 | --- | --- | --- | --- | --- |
-| Menu lateral **e** cabeçalho | `--nx-menu` = `--nx-header` | `#342048` | `#14392C` | `#06253A` |
-| Hover de item do menu | `--nx-menu-hover` | `#3F2757` | `#1A4536` | `#0B3352` |
-| Item ativo do menu | `--nx-menu-active` | `#5A3379` | `#1B5A42` | `#0E3A5C` |
-| Subitens do menu | `--nx-menu-muted` | `#D3C3E1` | `#BCD9CB` | `#B5C4D6` |
-| Ação principal | `--nx-brand` | `#6A2C91` | `#12664B` | `#1D3660` |
-| Hover / pressionado | `--nx-brand-hover` / `-pressed` | `#59227D` / `#471969` | `#0E543D` / `#0A4532` | `#294979` / `#142746` |
-| Link e foco | `--nx-link` / `--nx-focus` | `#702D9C` | `#13694D` | `#1674B4` |
-| Fundo da página | `--nx-canvas` | `#F7F2FA` | `#F0F7F3` | `#F3F6FA` |
-| Seleção, cabeçalho de tabela | `--nx-selected` | `#EDE1F6` | `#E0F0E7` | `#E8F1FC` |
+| Menu lateral **e** cabeçalho | `--nx-menu` = `--nx-header` | `#14392C` | `#342048` | `#06253A` |
+| Hover de item do menu | `--nx-menu-hover` | `#1A4536` | `#3F2757` | `#0B3352` |
+| Item ativo do menu | `--nx-menu-active` | `#1B5A42` | `#5A3379` | `#0E3A5C` |
+| Subitens do menu | `--nx-menu-muted` | `#BCD9CB` | `#D3C3E1` | `#B5C4D6` |
+| Ação principal | `--nx-brand` | `#12664B` | `#6A2C91` | `#1D3660` |
+| Hover / pressionado | `--nx-brand-hover` / `-pressed` | `#0E543D` / `#0A4532` | `#59227D` / `#471969` | `#294979` / `#142746` |
+| Link e foco | `--nx-link` / `--nx-focus` | `#13694D` | `#702D9C` | `#1674B4` |
+| Fundo da página | `--nx-canvas` | `#F0F7F3` | `#F7F2FA` | `#F3F6FA` |
+| Seleção, cabeçalho de tabela | `--nx-selected` | `#E0F0E7` | `#EDE1F6` | `#E8F1FC` |
 
 Texto sobre menu, cabeçalho e ação principal (claro): `#FFFFFF` (`--nx-on-menu`, `--nx-on-header`, `--nx-on-primary`).
 
@@ -111,8 +111,8 @@ Regras:
 
 - Troca: chave **"Tema escuro"** no menu do usuário logado. Salve a escolha no perfil do usuário (ou `localStorage`) e aplique `data-theme` no `<html>`.
 - Menu lateral e cabeçalho **não mudam** com o tema; só com o ambiente.
-- Tudo mais já está no `tokens.css`. Valores escuros principais: `--nx-surface #18202C`, `--nx-subtle #222C3A`, `--nx-text #E6ECF4`, `--nx-muted #A7B3C3`, `--nx-divider #2E3A4A`, `--nx-control-border #6E7E93`, `--nx-canvas` PRD `#0C121B` / DEV `#120E17` / HML `#0D1411`.
-- No escuro, a ação principal fica **clara com texto escuro**: `--nx-brand` PRD `#7DB9F0` / DEV `#C9A2EA` / HML `#6FD0A6`; `--nx-on-primary` escuro. Por isso **SEMPRE** use `--nx-on-primary` para texto sobre `--nx-brand`, nunca `#FFF` fixo.
+- Tudo mais já está no `tokens.css`. Valores escuros principais: `--nx-surface #18202C`, `--nx-subtle #222C3A`, `--nx-text #E6ECF4`, `--nx-muted #A7B3C3`, `--nx-divider #2E3A4A`, `--nx-control-border #6E7E93`, `--nx-canvas` PRD `#0C121B` / DEV `#0D1411` / HML `#120E17`.
+- No escuro, a ação principal fica **clara com texto escuro**: `--nx-brand` PRD `#7DB9F0` / DEV `#6FD0A6` / HML `#C9A2EA`; `--nx-on-primary` escuro. Por isso **SEMPRE** use `--nx-on-primary` para texto sobre `--nx-brand`, nunca `#FFF` fixo.
 - Logo colorido (`logo.png`) vira `logo-white.png` no tema escuro.
 
 ### 3.3 Tipografia

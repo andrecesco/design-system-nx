@@ -69,7 +69,7 @@
   --nx-on-menu: #ffffff; /* Texto sobre o menu. */
 
   /* Menu lateral e cabeçalho: cor sólida que muda por ambiente (igual em todos os sistemas e nos dois temas) */
-  --nx-menu: var(--nx-p-blue-900); /* PRD #06253A · DEV #342048 · HML #14392C */
+  --nx-menu: var(--nx-p-blue-900); /* PRD #06253A · DEV #14392C · HML #342048 */
   --nx-menu-hover: #0b3352;
   --nx-menu-active: #0e3a5c; /* Item ativo: fundo + faixa lateral branca + texto em negrito. */
   --nx-menu-muted: #b5c4d6; /* Subitens. */
@@ -192,7 +192,7 @@
   --nx-toast-offset: 16px; /* 12 px no celular. */
 }
 
-[data-environment='dev'] {
+[data-environment='hml'] {
   --nx-brand: var(--nx-p-purple-700);
   --nx-brand-hover: var(--nx-p-purple-750);
   --nx-brand-pressed: var(--nx-p-purple-800);
@@ -207,7 +207,7 @@
   --nx-selected: var(--nx-p-purple-50);
 }
 
-[data-environment='hml'] {
+[data-environment='dev'] {
   --nx-brand: var(--nx-p-green-700);
   --nx-brand-hover: var(--nx-p-green-750);
   --nx-brand-pressed: var(--nx-p-green-800);
@@ -262,7 +262,7 @@
   --nx-canvas: #0c121b;
   --nx-selected: #1a2a40;
 }
-:root[data-theme='dark'][data-environment='dev'] {
+:root[data-theme='dark'][data-environment='hml'] {
   --nx-brand: #c9a2ea;
   --nx-brand-hover: #d7b9f0;
   --nx-brand-pressed: #e4cff5;
@@ -272,7 +272,7 @@
   --nx-canvas: #120e17;
   --nx-selected: #2e2140;
 }
-:root[data-theme='dark'][data-environment='hml'] {
+:root[data-theme='dark'][data-environment='dev'] {
   --nx-brand: #6fd0a6;
   --nx-brand-hover: #8fdcba;
   --nx-brand-pressed: #addfc8;
@@ -319,7 +319,7 @@
     --nx-canvas: #0c121b;
     --nx-selected: #1a2a40;
   }
-  :root:not([data-theme='light'])[data-environment='dev'] {
+  :root:not([data-theme='light'])[data-environment='hml'] {
     --nx-brand: #c9a2ea;
     --nx-brand-hover: #d7b9f0;
     --nx-brand-pressed: #e4cff5;
@@ -329,7 +329,7 @@
     --nx-canvas: #120e17;
     --nx-selected: #2e2140;
   }
-  :root:not([data-theme='light'])[data-environment='hml'] {
+  :root:not([data-theme='light'])[data-environment='dev'] {
     --nx-brand: #6fd0a6;
     --nx-brand-hover: #8fdcba;
     --nx-brand-pressed: #addfc8;

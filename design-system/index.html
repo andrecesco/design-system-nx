@@ -139,7 +139,7 @@
       <h1 id="t-inicio">Design system Nexus</h1>
       <p class="g-lead">O padrão de interface para todos os sistemas Nexus, em projetos novos e na evolução dos existentes. Troque o ambiente no topo da página: tudo o que usa tokens muda junto.</p>
       <ul class="g-principles">
-        <li><b>O ambiente sempre visível</b><span>Menu e cabeçalho são roxos em DEV, verdes em HML e azul Nexus em PRD.</span></li>
+        <li><b>O ambiente sempre visível</b><span>Menu e cabeçalho são verdes em DEV, roxos em HML e azul Nexus em PRD.</span></li>
         <li><b>Token, nunca valor solto</b><span>Componentes usam só tokens semânticos. Um HEX direto no componente é um bug.</span></li>
         <li><b>Acessível por padrão</b><span>WCAG 2.2 AA: 4,5:1 para texto e 3:1 para bordas, ícones e foco.</span></li>
         <li><b>Uma ação principal por região</b><span>O botão primário aparece uma vez por página, modal ou cartão.</span></li>
@@ -157,7 +157,7 @@
       </header>
       <div class="g-layers">
         <div class="g-layer"><span class="g-label">1 · Primitivo</span><b><code>--nx-p-green-700</code></b><p>Valor bruto, sem intenção: <code>#12664B</code>. Só os semânticos usam.</p></div>
-        <div class="g-layer"><span class="g-label">2 · Semântico</span><b><code>--nx-brand</code></b><p>A intenção. Aponta para roxo, verde ou azul conforme o ambiente. Telas e componentes usam este.</p></div>
+        <div class="g-layer"><span class="g-label">2 · Semântico</span><b><code>--nx-brand</code></b><p>A intenção. Aponta para verde, roxo ou azul conforme o ambiente. Telas e componentes usam este.</p></div>
         <div class="g-layer"><span class="g-label">3 · Componente</span><b><code>--nx-field-border-error</code></b><p>Decisão local de um componente, sempre apontando para um semântico (<code>--nx-danger</code>).</p></div>
       </div>
       <pre class="g-code">&lt;html data-environment="hml"&gt;
@@ -179,27 +179,27 @@
           <table class="g-table" id="env-table">
             <thead><tr><th>Papel</th><th>Token</th><th data-col="dev">DEV</th><th data-col="hml">HML</th><th data-col="prd">PRD</th></tr></thead>
             <tbody>
-              <tr><td>Ação principal</td><td><code>--nx-brand</code></td><td><span class="sw"><i style="background:#6A2C91"></i>#6A2C91</span></td><td><span class="sw"><i style="background:#12664B"></i>#12664B</span></td><td><span class="sw"><i style="background:#1D3660"></i>#1D3660</span></td></tr>
-              <tr><td>Hover da ação</td><td><code>--nx-brand-hover</code></td><td><span class="sw"><i style="background:#59227D"></i>#59227D</span></td><td><span class="sw"><i style="background:#0E543D"></i>#0E543D</span></td><td><span class="sw"><i style="background:#294979"></i>#294979</span></td></tr>
-              <tr><td>Ação pressionada</td><td><code>--nx-brand-pressed</code></td><td><span class="sw"><i style="background:#471969"></i>#471969</span></td><td><span class="sw"><i style="background:#0A4532"></i>#0A4532</span></td><td><span class="sw"><i style="background:#142746"></i>#142746</span></td></tr>
-              <tr><td>Link e foco</td><td><code>--nx-link</code> <code>--nx-focus</code></td><td><span class="sw"><i style="background:#702D9C"></i>#702D9C</span></td><td><span class="sw"><i style="background:#13694D"></i>#13694D</span></td><td><span class="sw"><i style="background:#1674B4"></i>#1674B4</span></td></tr>
-              <tr><td>Cabeçalho</td><td><code>--nx-header</code></td><td><span class="sw"><i style="background:#342048"></i>#342048</span></td><td><span class="sw"><i style="background:#14392C"></i>#14392C</span></td><td><span class="sw"><i style="background:#06253A"></i>#06253A</span></td></tr>
-              <tr><td>Fundo da página</td><td><code>--nx-canvas</code></td><td><span class="sw"><i style="background:#F7F2FA"></i>#F7F2FA</span></td><td><span class="sw"><i style="background:#F0F7F3"></i>#F0F7F3</span></td><td><span class="sw"><i style="background:#F3F6FA"></i>#F3F6FA</span></td></tr>
-              <tr><td>Seleção em superfície clara</td><td><code>--nx-selected</code></td><td><span class="sw"><i style="background:#EDE1F6"></i>#EDE1F6</span></td><td><span class="sw"><i style="background:#E0F0E7"></i>#E0F0E7</span></td><td><span class="sw"><i style="background:#E8F1FC"></i>#E8F1FC</span></td></tr>
+              <tr><td>Ação principal</td><td><code>--nx-brand</code></td><td><span class="sw"><i style="background:#12664B"></i>#12664B</span></td><td><span class="sw"><i style="background:#6A2C91"></i>#6A2C91</span></td><td><span class="sw"><i style="background:#1D3660"></i>#1D3660</span></td></tr>
+              <tr><td>Hover da ação</td><td><code>--nx-brand-hover</code></td><td><span class="sw"><i style="background:#0E543D"></i>#0E543D</span></td><td><span class="sw"><i style="background:#59227D"></i>#59227D</span></td><td><span class="sw"><i style="background:#294979"></i>#294979</span></td></tr>
+              <tr><td>Ação pressionada</td><td><code>--nx-brand-pressed</code></td><td><span class="sw"><i style="background:#0A4532"></i>#0A4532</span></td><td><span class="sw"><i style="background:#471969"></i>#471969</span></td><td><span class="sw"><i style="background:#142746"></i>#142746</span></td></tr>
+              <tr><td>Link e foco</td><td><code>--nx-link</code> <code>--nx-focus</code></td><td><span class="sw"><i style="background:#13694D"></i>#13694D</span></td><td><span class="sw"><i style="background:#702D9C"></i>#702D9C</span></td><td><span class="sw"><i style="background:#1674B4"></i>#1674B4</span></td></tr>
+              <tr><td>Cabeçalho</td><td><code>--nx-header</code></td><td><span class="sw"><i style="background:#14392C"></i>#14392C</span></td><td><span class="sw"><i style="background:#342048"></i>#342048</span></td><td><span class="sw"><i style="background:#06253A"></i>#06253A</span></td></tr>
+              <tr><td>Fundo da página</td><td><code>--nx-canvas</code></td><td><span class="sw"><i style="background:#F0F7F3"></i>#F0F7F3</span></td><td><span class="sw"><i style="background:#F7F2FA"></i>#F7F2FA</span></td><td><span class="sw"><i style="background:#F3F6FA"></i>#F3F6FA</span></td></tr>
+              <tr><td>Seleção em superfície clara</td><td><code>--nx-selected</code></td><td><span class="sw"><i style="background:#E0F0E7"></i>#E0F0E7</span></td><td><span class="sw"><i style="background:#EDE1F6"></i>#EDE1F6</span></td><td><span class="sw"><i style="background:#E8F1FC"></i>#E8F1FC</span></td></tr>
             </tbody>
           </table>
         </div>
-        <p class="g-note">Texto branco sobre a ação principal: 8,82:1 em DEV, 6,94:1 em HML e 12,01:1 em PRD.</p>
+        <p class="g-note">Texto branco sobre a ação principal: 6,94:1 em DEV, 8,82:1 em HML e 12,01:1 em PRD.</p>
       </div>
 
       <div class="g-panel">
         <h3>Menu lateral e cabeçalho: a cor do ambiente</h3>
-        <p>Menu lateral e cabeçalho usam a mesma cor sólida, que muda por ambiente (roxo em DEV, verde em HML, azul Nexus em PRD). A cor é igual em todos os sistemas e nos dois temas. Troque o ambiente no topo para ver.</p>
+        <p>Menu lateral e cabeçalho usam a mesma cor sólida, que muda por ambiente (verde em DEV, roxo em HML, azul Nexus em PRD). A cor é igual em todos os sistemas e nos dois temas. Troque o ambiente no topo para ver.</p>
         <div class="g-swatches">
-          <div class="g-swatch"><div style="background:var(--nx-menu) url(imagens/sidebar2.png) center/cover"></div><p><code>--nx-menu</code><small>DEV #342048 · HML #14392C · PRD #06253A</small></p></div>
-          <div class="g-swatch"><div style="background:var(--nx-menu-hover)"></div><p><code>--nx-menu-hover</code><small>DEV #3F2757 · HML #1A4536 · PRD #0B3352</small></p></div>
-          <div class="g-swatch"><div style="background:var(--nx-menu-active)"></div><p><code>--nx-menu-active</code><small>DEV #5A3379 · HML #1B5A42 · PRD #0E3A5C</small></p></div>
-          <div class="g-swatch"><div style="background:var(--nx-menu-muted)"></div><p><code>--nx-menu-muted</code><small>subitens · DEV #D3C3E1 · HML #BCD9CB · PRD #B5C4D6</small></p></div>
+          <div class="g-swatch"><div style="background:var(--nx-menu) url(imagens/sidebar2.png) center/cover"></div><p><code>--nx-menu</code><small>DEV #14392C · HML #342048 · PRD #06253A</small></p></div>
+          <div class="g-swatch"><div style="background:var(--nx-menu-hover)"></div><p><code>--nx-menu-hover</code><small>DEV #1A4536 · HML #3F2757 · PRD #0B3352</small></p></div>
+          <div class="g-swatch"><div style="background:var(--nx-menu-active)"></div><p><code>--nx-menu-active</code><small>DEV #1B5A42 · HML #5A3379 · PRD #0E3A5C</small></p></div>
+          <div class="g-swatch"><div style="background:var(--nx-menu-muted)"></div><p><code>--nx-menu-muted</code><small>subitens · DEV #BCD9CB · HML #D3C3E1 · PRD #B5C4D6</small></p></div>
         </div>
       </div>
 
@@ -487,7 +487,7 @@ formatarDecimal(1234567.1234567891) // 1.234.567,1234567891</pre>
         <div class="g-panel">
           <h3>1 · Menu lateral</h3>
           <ul class="g-rules">
-            <li>Cor sólida <code>--nx-menu</code> do ambiente (DEV #342048, HML #14392C, PRD #06253A), igual em todos os sistemas e nos dois temas, com a textura <code>imagens/sidebar2.png</code> por cima.</li>
+            <li>Cor sólida <code>--nx-menu</code> do ambiente (DEV #14392C, HML #342048, PRD #06253A), igual em todos os sistemas e nos dois temas, com a textura <code>imagens/sidebar2.png</code> por cima.</li>
             <li>Logo branco no topo (<code>logo-white.png</code>); recolhido, só o símbolo (<code>logo-white-mobile.png</code>).</li>
             <li>Expandido: 256 px, ícone + texto, subitens abaixo do grupo. Recolhido: 72 px, só ícones, com nome no tooltip.</li>
             <li>Botão "Recolher menu" no rodapé do menu. A escolha fica salva.</li>
