@@ -1,1162 +1,1180 @@
 <!doctype html>
-<html lang="pt-BR">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="Guia de design system para os sistemas Nexus com tokens, acessibilidade e modelos DEV e HML."
-    />
-    <title>Design system · Sistemas Nexus</title>
-    <link rel="stylesheet" href="tokens.css" />
-    <link rel="stylesheet" href="guide.css" />
-    <script src="guide.js" defer></script>
-  </head>
-  <body>
-    <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <symbol id="i-grid" viewBox="0 0 24 24">
-        <rect x="4" y="4" width="6" height="6" rx="1" />
-        <rect x="14" y="4" width="6" height="6" rx="1" />
-        <rect x="4" y="14" width="6" height="6" rx="1" />
-        <rect x="14" y="14" width="6" height="6" rx="1" />
-      </symbol>
-      <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h16m-4-4 4 4-4 4M20 16H4m4-4-4 4 4 4" /></symbol>
-      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></symbol>
-      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16M8 15l4-5 3 2 5-6" /></symbol>
-      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
-      <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10m-7 6h4" /></symbol>
-      <symbol id="i-sort" viewBox="0 0 24 24"><path d="M12 5v14m-5-5 5 5 5-5" /></symbol>
-      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></symbol>
-      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></symbol>
-      <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6" /></symbol>
-      <symbol id="i-edit" viewBox="0 0 24 24"><path d="m14 6 4 4M4 20l4.5-1 11-11a2.8 2.8 0 0 0-4-4l-11 11z" /></symbol>
-      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v7m4-7v7" /></symbol>
-    </svg>
+<html lang="pt-BR" data-environment="prd" data-menu-image="on" data-brand-logo="nexus">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Design System Nexus</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Padrão de interface dos sistemas Nexus: tokens por ambiente, fundamentos, mensagens do sistema e componentes." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="tokens.css" />
+<link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!-- Remix Icon (remixicon.com), licença Apache 2.0 -->
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M11 11V5H13V11H19V13H13V19H11V13H5V11H11Z"/></symbol><!-- add-line -->
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M10 18H14V16H10V18ZM3 6V8H21V6H3ZM6 13H18V11H6V13Z"/></symbol><!-- filter-3-line -->
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z"/></symbol><!-- arrow-down-s-line -->
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M11.9999 10.8284L7.0502 15.7782L5.63599 14.364L11.9999 8L18.3639 14.364L16.9497 15.7782L11.9999 10.8284Z"/></symbol><!-- arrow-up-s-line -->
+  <symbol id="i-sort" viewBox="0 0 24 24"><path d="M13.0001 16.1716L18.3641 10.8076L19.7783 12.2218L12.0001 20L4.22192 12.2218L5.63614 10.8076L11.0001 16.1716V4H13.0001V16.1716Z"/></symbol><!-- arrow-down-line -->
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"/></symbol><!-- close-line -->
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M15.7279 9.57627L14.3137 8.16206L5 17.4758V18.89H6.41421L15.7279 9.57627ZM17.1421 8.16206L18.5563 6.74785L17.1421 5.33363L15.7279 6.74785L17.1421 8.16206ZM7.24264 20.89H3V16.6473L16.435 3.21231C16.8256 2.82179 17.4587 2.82179 17.8492 3.21231L20.6777 6.04074C21.0682 6.43126 21.0682 7.06443 20.6777 7.45495L7.24264 20.89Z"/></symbol><!-- pencil-line -->
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M17 6H22V8H20V21C20 21.5523 19.5523 22 19 22H5C4.44772 22 4 21.5523 4 21V8H2V6H7V3C7 2.44772 7.44772 2 8 2H16C16.5523 2 17 2.44772 17 3V6ZM18 8H6V20H18V8ZM9 11H11V17H9V11ZM13 11H15V17H13V11ZM9 4V6H15V4H9Z"/></symbol><!-- delete-bin-line -->
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M12.0003 3C17.3924 3 21.8784 6.87976 22.8189 12C21.8784 17.1202 17.3924 21 12.0003 21C6.60812 21 2.12215 17.1202 1.18164 12C2.12215 6.87976 6.60812 3 12.0003 3ZM12.0003 19C16.2359 19 19.8603 16.052 20.7777 12C19.8603 7.94803 16.2359 5 12.0003 5C7.7646 5 4.14022 7.94803 3.22278 12C4.14022 16.052 7.7646 19 12.0003 19ZM12.0003 16.5C9.51498 16.5 7.50026 14.4853 7.50026 12C7.50026 9.51472 9.51498 7.5 12.0003 7.5C14.4855 7.5 16.5003 9.51472 16.5003 12C16.5003 14.4853 14.4855 16.5 12.0003 16.5ZM12.0003 14.5C13.381 14.5 14.5003 13.3807 14.5003 12C14.5003 10.6193 13.381 9.5 12.0003 9.5C10.6196 9.5 9.50026 10.6193 9.50026 12C9.50026 13.3807 10.6196 14.5 12.0003 14.5Z"/></symbol><!-- eye-line -->
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20ZM11.0026 16L6.75999 11.7574L8.17421 10.3431L11.0026 13.1716L16.6595 7.51472L18.0737 8.92893L11.0026 16Z"/></symbol><!-- checkbox-circle-line -->
+  <symbol id="i-error" viewBox="0 0 24 24"><path d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20ZM11 15H13V17H11V15ZM11 7H13V13H11V7Z"/></symbol><!-- error-warning-line -->
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12.8659 3.00017L22.3922 19.5002C22.6684 19.9785 22.5045 20.5901 22.0262 20.8662C21.8742 20.954 21.7017 21.0002 21.5262 21.0002H2.47363C1.92135 21.0002 1.47363 20.5525 1.47363 20.0002C1.47363 19.8246 1.51984 19.6522 1.60761 19.5002L11.1339 3.00017C11.41 2.52187 12.0216 2.358 12.4999 2.63414C12.6519 2.72191 12.7782 2.84815 12.8659 3.00017ZM4.20568 19.0002H19.7941L11.9999 5.50017L4.20568 19.0002ZM10.9999 16.0002H12.9999V18.0002H10.9999V16.0002ZM10.9999 9.00017H12.9999V14.0002H10.9999V9.00017Z"/></symbol><!-- alert-line -->
+  <symbol id="i-info" viewBox="0 0 24 24"><path d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20ZM11 7H13V9H11V7ZM11 11H13V17H11V11Z"/></symbol><!-- information-line -->
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M20 17H22V19H2V17H4V10C4 5.58172 7.58172 2 12 2C16.4183 2 20 5.58172 20 10V17ZM18 17V10C18 6.68629 15.3137 4 12 4C8.68629 4 6 6.68629 6 10V17H18ZM9 21H15V23H9V21Z"/></symbol><!-- notification-3-line -->
+  <symbol id="i-form" viewBox="0 0 24 24"><path d="M19 22H5C3.34315 22 2 20.6569 2 19V3C2 2.44772 2.44772 2 3 2H17C17.5523 2 18 2.44772 18 3V15H22V19C22 20.6569 20.6569 22 19 22ZM18 17V19C18 19.5523 18.4477 20 19 20C19.5523 20 20 19.5523 20 19V17H18ZM16 20V4H4V19C4 19.5523 4.44772 20 5 20H16ZM6 7H14V9H6V7ZM6 11H14V13H6V11ZM6 15H11V17H6V15Z"/></symbol><!-- file-list-3-line -->
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M10.8284 12.0007L15.7782 16.9504L14.364 18.3646L8 12.0007L14.364 5.63672L15.7782 7.05093L10.8284 12.0007Z"/></symbol><!-- arrow-left-s-line -->
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"/></symbol><!-- arrow-right-s-line -->
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="M18.031 16.6168L22.3137 20.8995L20.8995 22.3137L16.6168 18.031C15.0769 19.263 13.124 20 11 20C6.032 20 2 15.968 2 11C2 6.032 6.032 2 11 2C15.968 2 20 6.032 20 11C20 13.124 19.263 15.0769 18.031 16.6168ZM16.0247 15.8748C17.2475 14.6146 18 12.8956 18 11C18 7.1325 14.8675 4 11 4C7.1325 4 4 7.1325 4 11C4 14.8675 7.1325 18 11 18C12.8956 18 14.6146 17.2475 15.8748 16.0247L16.0247 15.8748Z"/></symbol><!-- search-line -->
+  <symbol id="i-tick" viewBox="0 0 24 24"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"/></symbol><!-- check-line -->
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 4H21V6H3V4ZM3 11H21V13H3V11ZM3 18H21V20H3V18Z"/></symbol><!-- menu-line -->
+  <symbol id="i-fold" viewBox="0 0 24 24"><path d="M21 17.9995V19.9995H3V17.9995H21ZM6.59619 3.90332L8.01041 5.31753L4.82843 8.49951L8.01041 11.6815L6.59619 13.0957L2 8.49951L6.59619 3.90332ZM21 10.9995V12.9995H12V10.9995H21ZM21 3.99951V5.99951H12V3.99951H21Z"/></symbol><!-- menu-fold-line -->
+  <symbol id="i-unfold" viewBox="0 0 24 24"><path d="M21 17.9995V19.9995H3V17.9995H21ZM17.4038 3.90332L22 8.49951L17.4038 13.0957L15.9896 11.6815L19.1716 8.49951L15.9896 5.31753L17.4038 3.90332ZM12 10.9995V12.9995H3V10.9995H12ZM12 3.99951V5.99951H3V3.99951H12Z"/></symbol><!-- menu-unfold-line -->
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M13 19H19V9.97815L12 4.53371L5 9.97815V19H11V13H13V19ZM21 20C21 20.5523 20.5523 21 20 21H4C3.44772 21 3 20.5523 3 20V9.48907C3 9.18048 3.14247 8.88917 3.38606 8.69972L11.3861 2.47749C11.7472 2.19663 12.2528 2.19663 12.6139 2.47749L20.6139 8.69972C20.8575 8.88917 21 9.18048 21 9.48907V20Z"/></symbol><!-- home-5-line -->
+  <symbol id="i-exchange" viewBox="0 0 24 24"><path d="M12.0049 22.0027C6.48204 22.0027 2.00488 17.5256 2.00488 12.0027C2.00488 6.4799 6.48204 2.00275 12.0049 2.00275C17.5277 2.00275 22.0049 6.4799 22.0049 12.0027C22.0049 17.5256 17.5277 22.0027 12.0049 22.0027ZM12.0049 20.0027C16.4232 20.0027 20.0049 16.421 20.0049 12.0027C20.0049 7.58447 16.4232 4.00275 12.0049 4.00275C7.5866 4.00275 4.00488 7.58447 4.00488 12.0027C4.00488 16.421 7.5866 20.0027 12.0049 20.0027ZM7.00488 13.0027H16.0049V15.0027H12.0049V18.0027L7.00488 13.0027ZM12.0049 9.00275V6.00275L17.0049 11.0027H8.00488V9.00275H12.0049Z"/></symbol><!-- exchange-line -->
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM4 5V19H20V5H4ZM7 13H9V17H7V13ZM11 7H13V17H11V7ZM15 10H17V17H15V10Z"/></symbol><!-- bar-chart-box-line -->
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 22H18V20C18 18.3431 16.6569 17 15 17H9C7.34315 17 6 18.3431 6 20V22H4V20C4 17.2386 6.23858 15 9 15H15C17.7614 15 20 17.2386 20 20V22ZM12 13C8.68629 13 6 10.3137 6 7C6 3.68629 8.68629 1 12 1C15.3137 1 18 3.68629 18 7C18 10.3137 15.3137 13 12 13ZM12 11C14.2091 11 16 9.20914 16 7C16 4.79086 14.2091 3 12 3C9.79086 3 8 4.79086 8 7C8 9.20914 9.79086 11 12 11Z"/></symbol><!-- user-3-line -->
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M5 22C4.44772 22 4 21.5523 4 21V3C4 2.44772 4.44772 2 5 2H19C19.5523 2 20 2.44772 20 3V6H18V4H6V20H18V18H20V21C20 21.5523 19.5523 22 19 22H5ZM18 16V13H11V11H18V8L23 12L18 16Z"/></symbol><!-- logout-box-r-line -->
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M10 7C10 10.866 13.134 14 17 14C18.9584 14 20.729 13.1957 21.9995 11.8995C22 11.933 22 11.9665 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C12.0335 2 12.067 2 12.1005 2.00049C10.8043 3.27098 10 5.04157 10 7ZM4 12C4 16.4183 7.58172 20 12 20C15.0583 20 17.7158 18.2839 19.062 15.7621C18.3945 15.9187 17.7035 16 17 16C12.0294 16 8 11.9706 8 7C8 6.29648 8.08133 5.60547 8.2379 4.938C5.71611 6.28423 4 8.9417 4 12Z"/></symbol><!-- moon-line -->
+  <symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 18C8.68629 18 6 15.3137 6 12C6 8.68629 8.68629 6 12 6C15.3137 6 18 8.68629 18 12C18 15.3137 15.3137 18 12 18ZM12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16ZM11 1H13V4H11V1ZM11 20H13V23H11V20ZM3.51472 4.92893L4.92893 3.51472L7.05025 5.63604L5.63604 7.05025L3.51472 4.92893ZM16.9497 18.364L18.364 16.9497L20.4853 19.0711L19.0711 20.4853L16.9497 18.364ZM19.0711 3.51472L20.4853 4.92893L18.364 7.05025L16.9497 5.63604L19.0711 3.51472ZM5.63604 16.9497L7.05025 18.364L4.92893 20.4853L3.51472 19.0711L5.63604 16.9497ZM23 11V13H20V11H23ZM4 11V13H1V11H4Z"/></symbol><!-- sun-line -->
+  <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M9 1V3H15V1H17V3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3H7V1H9ZM20 11H4V19H20V11ZM7 5H4V9H20V5H17V7H15V5H9V7H7V5Z"/></symbol><!-- calendar-line -->
+  <symbol id="i-time" viewBox="0 0 24 24"><path d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20ZM13 12H17V14H11V7H13V12Z"/></symbol><!-- time-line -->
+  <symbol id="i-google" viewBox="0 0 24 24"><path d="M3.06364 7.50914C4.70909 4.24092 8.09084 2 12 2C14.6954 2 16.959 2.99095 18.6909 4.60455L15.8227 7.47274C14.7864 6.48185 13.4681 5.97727 12 5.97727C9.39542 5.97727 7.19084 7.73637 6.40455 10.1C6.2045 10.7 6.09086 11.3409 6.09086 12C6.09086 12.6591 6.2045 13.3 6.40455 13.9C7.19084 16.2636 9.39542 18.0227 12 18.0227C13.3454 18.0227 14.4909 17.6682 15.3864 17.0682C16.4454 16.3591 17.15 15.3 17.3818 14.05H12V10.1818H21.4181C21.5364 10.8363 21.6 11.5182 21.6 12.2273C21.6 15.2727 20.5091 17.8363 18.6181 19.5773C16.9636 21.1046 14.7 22 12 22C8.09084 22 4.70909 19.7591 3.06364 16.4909C2.38638 15.1409 2 13.6136 2 12C2 10.3864 2.38638 8.85911 3.06364 7.50914Z"/></symbol><!-- google-fill -->
+  <symbol id="i-loader" viewBox="0 0 24 24"><path d="M18.364 5.63604L16.9497 7.05025C15.683 5.7835 13.933 5 12 5C8.13401 5 5 8.13401 5 12C5 15.866 8.13401 19 12 19C15.866 19 19 15.866 19 12H21C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C14.4853 3 16.7353 4.00736 18.364 5.63604Z"/></symbol><!-- loader-4-line -->
+  <symbol id="i-filter-off" viewBox="0 0 24 24"><path d="M6.92893 0.514648L21.0711 14.6568L19.6569 16.071L15.834 12.2486L15 13.4999V21.9999H9V13.4999L4 5.99993H3V3.99993L7.585 3.99965L5.51472 1.92886L6.92893 0.514648ZM9.585 5.99965L6.4037 5.99993L11 12.8944V19.9999H13V12.8944L14.392 10.8066L9.585 5.99965ZM21 3.99993V5.99993H20L18.085 8.87193L16.643 7.42893L17.5963 5.99993H15.213L13.213 3.99993H21Z"/></symbol><!-- filter-off-line -->
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M13 21V23H11V21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3H9C10.1947 3 11.2671 3.52375 12 4.35418C12.7329 3.52375 13.8053 3 15 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H13ZM20 19V5H15C13.8954 5 13 5.89543 13 7V19H20ZM11 19V7C11 5.89543 10.1046 5 9 5H4V19H11Z"/></symbol><!-- book-open-line -->
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 2C17.5222 2 22 5.97778 22 10.8889C22 13.9556 19.5111 16.4444 16.4444 16.4444H14.4778C13.5556 16.4444 12.8111 17.1889 12.8111 18.1111C12.8111 18.5333 12.9778 18.9222 13.2333 19.2111C13.5 19.5111 13.6667 19.9 13.6667 20.3333C13.6667 21.2556 12.9 22 12 22C6.47778 22 2 17.5222 2 12C2 6.47778 6.47778 2 12 2ZM10.8111 18.1111C10.8111 16.0843 12.451 14.4444 14.4778 14.4444H16.4444C18.4065 14.4444 20 12.851 20 10.8889C20 7.1392 16.4677 4 12 4C7.58235 4 4 7.58235 4 12C4 16.19 7.2226 19.6285 11.324 19.9718C10.9948 19.4168 10.8111 18.7761 10.8111 18.1111ZM7.5 12C6.67157 12 6 11.3284 6 10.5C6 9.67157 6.67157 9 7.5 9C8.32843 9 9 9.67157 9 10.5C9 11.3284 8.32843 12 7.5 12ZM16.5 12C15.6716 12 15 11.3284 15 10.5C15 9.67157 15.6716 9 16.5 9C17.3284 9 18 9.67157 18 10.5C18 11.3284 17.3284 12 16.5 12ZM12 9C11.1716 9 10.5 8.32843 10.5 7.5C10.5 6.67157 11.1716 6 12 6C12.8284 6 13.5 6.67157 13.5 7.5C13.5 8.32843 12.8284 9 12 9Z"/></symbol><!-- palette-line -->
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M10 3H14C18.4183 3 22 6.58172 22 11C22 15.4183 18.4183 19 14 19V22.5C9 20.5 2 17.5 2 11C2 6.58172 5.58172 3 10 3ZM12 17H14C17.3137 17 20 14.3137 20 11C20 7.68629 17.3137 5 14 5H10C6.68629 5 4 7.68629 4 11C4 14.61 6.46208 16.9656 12 19.4798V17Z"/></symbol><!-- chat-1-line -->
+  <symbol id="i-apps" viewBox="0 0 24 24"><path d="M7 11.5C4.51472 11.5 2.5 9.48528 2.5 7C2.5 4.51472 4.51472 2.5 7 2.5C9.48528 2.5 11.5 4.51472 11.5 7C11.5 9.48528 9.48528 11.5 7 11.5ZM7 21.5C4.51472 21.5 2.5 19.4853 2.5 17C2.5 14.5147 4.51472 12.5 7 12.5C9.48528 12.5 11.5 14.5147 11.5 17C11.5 19.4853 9.48528 21.5 7 21.5ZM17 11.5C14.5147 11.5 12.5 9.48528 12.5 7C12.5 4.51472 14.5147 2.5 17 2.5C19.4853 2.5 21.5 4.51472 21.5 7C21.5 9.48528 19.4853 11.5 17 11.5ZM17 21.5C14.5147 21.5 12.5 19.4853 12.5 17C12.5 14.5147 14.5147 12.5 17 12.5C19.4853 12.5 21.5 14.5147 21.5 17C21.5 19.4853 19.4853 21.5 17 21.5ZM7 9.5C8.38071 9.5 9.5 8.38071 9.5 7C9.5 5.61929 8.38071 4.5 7 4.5C5.61929 4.5 4.5 5.61929 4.5 7C4.5 8.38071 5.61929 9.5 7 9.5ZM7 19.5C8.38071 19.5 9.5 18.3807 9.5 17C9.5 15.6193 8.38071 14.5 7 14.5C5.61929 14.5 4.5 15.6193 4.5 17C4.5 18.3807 5.61929 19.5 7 19.5ZM17 9.5C18.3807 9.5 19.5 8.38071 19.5 7C19.5 5.61929 18.3807 4.5 17 4.5C15.6193 4.5 14.5 5.61929 14.5 7C14.5 8.38071 15.6193 9.5 17 9.5ZM17 19.5C18.3807 19.5 19.5 18.3807 19.5 17C19.5 15.6193 18.3807 14.5 17 14.5C15.6193 14.5 14.5 15.6193 14.5 17C14.5 18.3807 15.6193 19.5 17 19.5Z"/></symbol><!-- apps-2-line -->
+  <symbol id="i-window" viewBox="0 0 24 24"><path d="M21 3C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3H21ZM20 11H4V19H20V11ZM20 5H4V9H20V5ZM11 6V8H9V6H11ZM7 6V8H5V6H7Z"/></symbol><!-- window-line -->
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 1L20.2169 2.82598C20.6745 2.92766 21 3.33347 21 3.80217V13.7889C21 15.795 19.9974 17.6684 18.3282 18.7812L12 23L5.6718 18.7812C4.00261 17.6684 3 15.795 3 13.7889V3.80217C3 3.33347 3.32553 2.92766 3.78307 2.82598L12 1ZM12 3.04879L5 4.60434V13.7889C5 15.1263 5.6684 16.3752 6.7812 17.1171L12 20.5963L17.2188 17.1171C18.3316 16.3752 19 15.1263 19 13.7889V4.60434L12 3.04879ZM16.4524 8.22183L17.8666 9.63604L11.5026 16L7.25999 11.7574L8.67421 10.3431L11.5019 13.1709L16.4524 8.22183Z"/></symbol><!-- shield-check-line -->
+  <symbol id="i-layout" viewBox="0 0 24 24"><path d="M21 3C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3H21ZM7 5H4V19H7V5ZM20 5H9V19H20V5Z"/></symbol><!-- layout-left-line -->
+  <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M6.34323 14.728L3.5148 17.5565L7.05033 21.092L20.4854 7.65696L16.9498 4.12143L14.8285 6.24275L16.2427 7.65696L14.8285 9.07118L13.4143 7.65696L11.293 9.77828L13.4143 11.8996L12.0001 13.3138L9.87876 11.1925L7.75744 13.3138L9.17165 14.728L7.75744 16.1422L6.34323 14.728ZM17.6569 2.00011L22.6067 6.94986C22.9972 7.34038 22.9972 7.97354 22.6067 8.36407L7.75744 23.2133C7.36692 23.6038 6.73375 23.6038 6.34323 23.2133L1.39348 18.2636C1.00295 17.873 1.00295 17.2399 1.39348 16.8494L16.2427 2.00011C16.6332 1.60958 17.2664 1.60958 17.6569 2.00011Z"/></symbol><!-- ruler-line -->
+</svg>
 
-    <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
-    <header class="guide-header">
-      <div class="guide-width topbar">
-        <a href="#inicio" class="guide-brand"
-          ><img src="../../src/assets/images/logo.png" alt="Nexus Investimentos" width="104" height="37" /><span
-            >Sistemas</span
-          ></a
-        >
-        <nav aria-label="Seções do guia">
-          <a href="#tokens">Tokens</a><a href="#ambientes">Ambientes</a><a href="#fundamentos">Fundamentos</a
-          ><a href="#componentes">Componentes</a><a href="#acessibilidade">Acessibilidade</a
-          ><a href="#acessibilidade">Acessibilidade</a>
-        </nav>
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+<div class="app" id="app">
+  <aside class="app-sidebar" id="sidebar" aria-label="Menu principal">
+    <a class="app-sidebar__brand" href="#inicio" aria-label="Design system, página inicial">
+      <span class="app-brand-logo">
+        <img class="app-logo-full" src="imagens/logo-white.png" alt="" width="128" height="45" />
+        <img class="app-logo-mini" src="imagens/logo-white-mobile.png" alt="" width="34" height="28" />
+      </span>
+      <span class="app-brand-text"><span class="app-brand-mono" aria-hidden="true">DS</span><span class="app-brand-name">Design system</span></span>
+    </a>
+    <nav class="app-nav" aria-label="Seções do guia">
+      <ul>
+        <li class="app-nav__group">
+          <a class="app-nav__item" href="#inicio" title="Visão geral"><svg class="i"><use href="#i-book" /></svg><span>Visão geral</span></a>
+          <ul class="app-nav__sub"><li><a href="#inicio">Princípios</a></li><li><a href="#tokens">Tokens</a></li></ul>
+        </li>
+        <li class="app-nav__group">
+          <a class="app-nav__item" href="#cores" title="Fundamentos"><svg class="i"><use href="#i-palette" /></svg><span>Fundamentos</span></a>
+          <ul class="app-nav__sub"><li><a href="#cores">Cores</a></li><li><a href="#tema">Tema claro e escuro</a></li><li><a href="#tipografia">Tipografia</a></li><li><a href="#espacamento">Espaçamento e forma</a></li><li><a href="#icones">Ícones</a></li><li><a href="#movimento">Elevação e movimento</a></li><li><a href="#voz">Voz e números</a></li></ul>
+        </li>
+        <li class="app-nav__group">
+          <a class="app-nav__item" href="#layout" title="Telas"><svg class="i"><use href="#i-window" /></svg><span>Telas</span></a>
+          <ul class="app-nav__sub"><li><a href="#layout">Layout padrão</a></li><li><a href="#login">Login</a></li></ul>
+        </li>
+        <li class="app-nav__group">
+          <a class="app-nav__item" href="#mensagens" title="Mensagens"><svg class="i"><use href="#i-chat" /></svg><span>Mensagens</span></a>
+          <ul class="app-nav__sub"><li><a href="#mensagens">Toast ou formulário</a></li><li><a href="#toast">Toast</a></li><li><a href="#campo-erro">Campo com erro</a></li></ul>
+        </li>
+        <li class="app-nav__group">
+          <a class="app-nav__item" href="#botoes" title="Componentes"><svg class="i"><use href="#i-apps" /></svg><span>Componentes</span></a>
+          <ul class="app-nav__sub"><li><a href="#botoes">Botões</a></li><li><a href="#campos">Campos</a></li><li><a href="#dropdowns">Dropdowns</a></li><li><a href="#badges">Badges e cards</a></li><li><a href="#tabela">Tabela e paginação</a></li><li><a href="#filtros">Filtros</a></li><li><a href="#modal">Modal em steps</a></li></ul>
+        </li>
+        <li class="app-nav__group">
+          <a class="app-nav__item" href="#acessibilidade" title="Qualidade"><svg class="i"><use href="#i-shield" /></svg><span>Qualidade</span></a>
+          <ul class="app-nav__sub"><li><a href="#acessibilidade">Acessibilidade</a></li><li><a href="#adocao">Adoção</a></li></ul>
+        </li>
+      </ul>
+    </nav>
+  </aside>
+  <div class="app-scrim" id="scrim" hidden></div>
+
+  <div class="app-main">
+    <header class="app-header">
+      <button type="button" class="app-header__menu" id="sidebar-toggle" aria-controls="sidebar" aria-expanded="true" aria-label="Recolher menu" title="Recolher menu"><svg class="i"><use href="#i-menu" /></svg></button>
+      <span class="app-header__system">Design system</span>
+      <div class="g-env" role="group" aria-label="Ambiente (troca disponível só neste guia)">
+        <div class="g-env__group">
+          <button type="button" data-env="dev" aria-pressed="false">DEV</button>
+          <button type="button" data-env="hml" aria-pressed="false">HML</button>
+          <button type="button" data-env="prd" aria-pressed="true">PRD</button>
+        </div>
+      </div>
+      <div class="app-user" id="user">
+        <button type="button" class="app-user__btn" aria-haspopup="menu" aria-expanded="false" aria-controls="user-menu">
+          <span class="app-user__avatar" aria-hidden="true">MC</span>
+          <span class="app-user__name">Mariana Costa</span>
+          <svg class="i"><use href="#i-down" /></svg>
+        </button>
+        <div class="app-user__menu" id="user-menu" role="menu" aria-label="Conta" hidden>
+          <div class="app-user__id"><b>Mariana Costa</b><small>mariana.costa@nexus.com.br</small></div>
+          <button type="button" role="menuitemcheckbox" aria-checked="false" class="app-user__item" id="theme-toggle">
+            <svg class="i"><use href="#i-moon" /></svg><span>Tema escuro</span><span class="nx-switch" aria-hidden="true"></span>
+          </button>
+          <a role="menuitem" class="app-user__item" href="#login"><svg class="i"><use href="#i-logout" /></svg><span>Sair</span></a>
+        </div>
       </div>
     </header>
 
-    <main id="conteudo" class="guide-width">
-      <section id="inicio" class="hero" aria-labelledby="guide-title">
-        <div class="hero-copy">
-          <p class="hero-label">Sistemas Nexus · Guia visual</p>
-          <h1 id="guide-title">Design system</h1>
-          <p>Padrões de ambiente, componentes e acessibilidade para as interfaces Nexus.</p>
-          <div class="hero-links">
-            <a class="hero-link" href="#telas">Ver modelos DEV, HML e PRD <span aria-hidden="true">↗</span></a
-            ><a class="hero-link" href="design-system.md">Ler em Markdown</a>
-          </div>
-        </div>
-        <svg class="hero-art" viewBox="0 0 610 345" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs>
-            <pattern id="grid" width="41" height="41" patternUnits="userSpaceOnUse">
-              <path d="M41 0H0v41" fill="none" stroke="#b9d5fd" stroke-opacity=".17" />
-            </pattern>
-            <linearGradient id="area" x2="0" y2="1" gradientUnits="objectBoundingBox">
-              <stop stop-color="#77baf3" stop-opacity=".45" />
-              <stop offset="1" stop-color="#77baf3" stop-opacity=".02" />
-            </linearGradient>
-            <linearGradient id="line">
-              <stop stop-color="#7db8f3" stop-opacity=".2" />
-              <stop offset="1" stop-color="#acdfff" />
-            </linearGradient>
-          </defs>
-          <path fill="url(#grid)" d="M70 0h540v345H70z" />
-          <path fill="url(#area)" d="M10 300 92 266l63 11 65-65 55 19 64-52 61 16 61-83 54 23 75-86 20 6v290H10z" />
-          <path
-            fill="none"
-            stroke="#64d1bf"
-            stroke-opacity=".7"
-            stroke-width="2"
-            stroke-dasharray="6 8"
-            d="m60 310 96-67 70 11 59-42 59 17 72-44 54 12 57-44 83-16"
-          />
-          <path
-            fill="none"
-            stroke="url(#line)"
-            stroke-width="3"
-            d="M10 300 92 266l63 11 65-65 55 19 64-52 61 16 61-83 54 23 75-86 20 6"
-          />
-          <circle cx="461" cy="112" r="5" fill="#b9e5ff" />
-          <circle cx="590" cy="49" r="6" fill="#ccecff" />
-        </svg>
-      </section>
+  <main id="conteudo" class="app-content">
+    <div class="app-page-head">
+      <nav class="nx-breadcrumb" aria-label="Você está em">
+        <ol><li><a href="#inicio">Início</a></li><li><a href="#inicio">Padrões</a></li><li aria-current="page">Design system</li></ol>
+      </nav>
+    </div>
+    <!-- Princípios -->
+    <section id="inicio" class="g-section g-hero" aria-labelledby="t-inicio">
+      <span class="g-eyebrow">Sistemas Nexus · v3</span>
+      <h1 id="t-inicio">Design system Nexus</h1>
+      <p class="g-lead">O padrão de interface para todos os sistemas Nexus, em projetos novos e na evolução dos existentes. Troque o ambiente no topo da página: tudo o que usa tokens muda junto.</p>
+      <ul class="g-principles">
+        <li><b>O ambiente sempre visível</b><span>Menu e cabeçalho são verdes em DEV, roxos em HML e azul Nexus em PRD.</span></li>
+        <li><b>Token, nunca valor solto</b><span>Componentes usam só tokens semânticos. Um HEX direto no componente é um bug.</span></li>
+        <li><b>Acessível por padrão</b><span>WCAG 2.2 AA: 4,5:1 para texto e 3:1 para bordas, ícones e foco.</span></li>
+        <li><b>Uma ação principal por região</b><span>O botão primário aparece uma vez por página, modal ou cartão.</span></li>
+        <li><b>Feedback no lugar certo</b><span>Resultado de ação em Toast de 7 s. Erro de preenchimento no próprio campo.</span></li>
+        <li><b>Dinheiro sem ambiguidade</b><span>Moeda sempre visível, formato pt-BR e números tabulares.</span></li>
+      </ul>
+    </section>
 
-      <section id="tokens" class="guide-section" aria-labelledby="token-title">
-        <div class="spec-panel token-intro">
-          <div>
-            <h2 id="token-title">O que é um token?</h2>
-            <p>
-              Um token é um nome reutilizável para uma decisão de design. Ele indica a função de um valor, como a cor da
-              ação principal, o espaçamento entre campos ou a altura de uma linha.
-            </p>
-          </div>
-          <div class="token-example">
-            <code>--nx-brand</code><span>Ação principal</span
-            ><strong>DEV <code>#6A2C91</code> · HML <code>#12664B</code> · PRD <code>#1D3660</code></strong>
-          </div>
-          <p>
-            Use o token pelo nome no componente. O tema aplica o valor do ambiente. Espaçamentos e tamanhos também têm
-            nomes, como <code>--nx-space-4</code> para 16 px. <a href="tokens.css">Arquivo de tokens CSS</a>.
-          </p>
-        </div>
-      </section>
+    <!-- Tokens -->
+    <section id="tokens" class="g-section" aria-labelledby="t-tokens">
+      <header>
+        <span class="g-eyebrow">Visão geral</span>
+        <h2 id="t-tokens">Como os tokens funcionam</h2>
+        <p class="g-lead">Um token é um nome para uma decisão de design. São três camadas, como no modelo de referência. Para trocar o ambiente, mude <code>data-environment</code> no <code>&lt;html&gt;</code>; sem o atributo, vale PRD.</p>
+      </header>
+      <div class="g-layers">
+        <div class="g-layer"><span class="g-label">1 · Primitivo</span><b><code>--nx-p-green-700</code></b><p>Valor bruto, sem intenção: <code>#12664B</code>. Só os semânticos usam.</p></div>
+        <div class="g-layer"><span class="g-label">2 · Semântico</span><b><code>--nx-brand</code></b><p>A intenção. Aponta para verde, roxo ou azul conforme o ambiente. Telas e componentes usam este.</p></div>
+        <div class="g-layer"><span class="g-label">3 · Componente</span><b><code>--nx-field-border-error</code></b><p>Decisão local de um componente, sempre apontando para um semântico (<code>--nx-danger</code>).</p></div>
+      </div>
+      <pre class="g-code">&lt;html data-environment="hml"&gt;
+.botao-principal { background: var(--nx-brand); color: var(--nx-on-primary); }</pre>
+    </section>
 
-      <section id="ambientes" class="guide-section" aria-labelledby="environment-title">
-        <div class="section-heading">
-          <h2 id="environment-title">Cores por ambiente</h2>
-          <p>Roxo em desenvolvimento, verde em homologação e azul Nexus em produção.</p>
+    <!-- Cores -->
+    <section id="cores" class="g-section" aria-labelledby="t-cores">
+      <header>
+        <span class="g-eyebrow">Fundamentos</span>
+        <h2 id="t-cores">Cores</h2>
+        <p class="g-lead">A cor do ambiente aparece só em ação principal, links, foco, navegação e fundo da página. Superfícies, texto e estados são iguais nos três ambientes.</p>
+      </header>
+
+      <div class="g-panel">
+        <h3>Cores por ambiente</h3>
+        <p>A linha destacada é o ambiente selecionado no topo.</p>
+        <div class="g-table-wrap">
+          <table class="g-table" id="env-table">
+            <thead><tr><th>Papel</th><th>Token</th><th data-col="dev">DEV</th><th data-col="hml">HML</th><th data-col="prd">PRD</th></tr></thead>
+            <tbody>
+              <tr><td>Ação principal</td><td><code>--nx-brand</code></td><td><span class="sw"><i style="background:#12664B"></i>#12664B</span></td><td><span class="sw"><i style="background:#6A2C91"></i>#6A2C91</span></td><td><span class="sw"><i style="background:#1D3660"></i>#1D3660</span></td></tr>
+              <tr><td>Hover da ação</td><td><code>--nx-brand-hover</code></td><td><span class="sw"><i style="background:#0E543D"></i>#0E543D</span></td><td><span class="sw"><i style="background:#59227D"></i>#59227D</span></td><td><span class="sw"><i style="background:#294979"></i>#294979</span></td></tr>
+              <tr><td>Ação pressionada</td><td><code>--nx-brand-pressed</code></td><td><span class="sw"><i style="background:#0A4532"></i>#0A4532</span></td><td><span class="sw"><i style="background:#471969"></i>#471969</span></td><td><span class="sw"><i style="background:#142746"></i>#142746</span></td></tr>
+              <tr><td>Link e foco</td><td><code>--nx-link</code> <code>--nx-focus</code></td><td><span class="sw"><i style="background:#13694D"></i>#13694D</span></td><td><span class="sw"><i style="background:#702D9C"></i>#702D9C</span></td><td><span class="sw"><i style="background:#1674B4"></i>#1674B4</span></td></tr>
+              <tr><td>Cabeçalho</td><td><code>--nx-header</code></td><td><span class="sw"><i style="background:#14392C"></i>#14392C</span></td><td><span class="sw"><i style="background:#342048"></i>#342048</span></td><td><span class="sw"><i style="background:#06253A"></i>#06253A</span></td></tr>
+              <tr><td>Fundo da página</td><td><code>--nx-canvas</code></td><td><span class="sw"><i style="background:#F0F7F3"></i>#F0F7F3</span></td><td><span class="sw"><i style="background:#F7F2FA"></i>#F7F2FA</span></td><td><span class="sw"><i style="background:#F3F6FA"></i>#F3F6FA</span></td></tr>
+              <tr><td>Seleção em superfície clara</td><td><code>--nx-selected</code></td><td><span class="sw"><i style="background:#E0F0E7"></i>#E0F0E7</span></td><td><span class="sw"><i style="background:#EDE1F6"></i>#EDE1F6</span></td><td><span class="sw"><i style="background:#E8F1FC"></i>#E8F1FC</span></td></tr>
+            </tbody>
+          </table>
         </div>
-        <div class="environment-grid">
-          <article class="environment-card" data-environment="dev">
-            <div class="environment-head"><strong>DEV</strong><span>Desenvolvimento</span></div>
-            <dl>
-              <div>
-                <dt>
-                  Ação principal<small><code>--nx-brand</code></small>
-                </dt>
-                <dd><span style="--swatch: #6a2c91" aria-hidden="true"></span><code>#6A2C91</code></dd>
-              </div>
-              <div>
-                <dt>
-                  Hover da ação<small><code>--nx-brand-hover</code></small>
-                </dt>
-                <dd><span style="--swatch: #59227d" aria-hidden="true"></span><code>#59227D</code></dd>
-              </div>
-              <div>
-                <dt>
-                  Ação pressionada<small><code>--nx-brand-pressed</code></small>
-                </dt>
-                <dd><span style="--swatch: #471969" aria-hidden="true"></span><code>#471969</code></dd>
-              </div>
-              <div>
-                <dt>
-                  Link / foco<small><code>--nx-link / --nx-focus</code></small>
-                </dt>
-                <dd><span style="--swatch: #702d9c" aria-hidden="true"></span><code>#702D9C</code></dd>
-              </div>
-              <div>
-                <dt>
-                  Menu e cabeçalho<small><code>--nx-menu</code></small>
-                </dt>
-                <dd><span style="--swatch: #342048" aria-hidden="true"></span><code>#342048</code></dd>
-              </div>
-              <div>
-                <dt>
-                  Item ativo do menu<small><code>--nx-menu-active</code></small>
-                </dt>
-                <dd><span style="--swatch: #5a3379" aria-hidden="true"></span><code>#5A3379</code></dd>
-              </div>
-              <div>
-                <dt>
-                  Fundo da página<small><code>--nx-canvas</code></small>
-                </dt>
-                <dd><span style="--swatch: #f7f2fa" aria-hidden="true"></span><code>#F7F2FA</code></dd>
-              </div>
-              <div>
-                <dt>
-                  Seleção em superfície clara<small><code>--nx-selected</code></small>
-                </dt>
-                <dd><span style="--swatch: #ede1f6" aria-hidden="true"></span><code>#EDE1F6</code></dd>
-              </div>
-            </dl>
-            <a href="#modelo-dev">Ver modelo DEV</a>
-          </article>
-          <article class="environment-card" data-environment="hml">
-            <div class="environment-head"><strong>HML</strong><span>Homologação</span></div>
-            <dl>
-              <div>
-                <dt>
-                  Ação principal<small><code>--nx-brand</code></small>
-                </dt>
-                <dd><span style="--swatch: #12664b" aria-hidden="true"></span><code>#12664B</code></dd>
-              </div>
-              <div>
-                <dt>
-                  Hover da ação<small><code>--nx-brand-hover</code></small>
-                </dt>
-                <dd><span style="--swatch: #0e543d" aria-hidden="true"></span><code>#0E543D</code></dd>
-              </div>
-              <div>
-                <dt>
-                  Ação pressionada<small><code>--nx-brand-pressed</code></small>
-                </dt>
-                <dd><span style="--swatch: #0a4532" aria-hidden="true"></span><code>#0A4532</code></dd>
-              </div>
-              <div>
-                <dt>
-                  Link / foco<small><code>--nx-link / --nx-focus</code></small>
-                </dt>
-                <dd><span style="--swatch: #13694d" aria-hidden="true"></span><code>#13694D</code></dd>
-              </div>
-              <div>
-                <dt>
-                  Menu e cabeçalho<small><code>--nx-menu</code></small>
-                </dt>
-                <dd><span style="--swatch: #14392c" aria-hidden="true"></span><code>#14392C</code></dd>
-              </div>
-              <div>
-                <dt>
-                  Item ativo do menu<small><code>--nx-menu-active</code></small>
-                </dt>
-                <dd><span style="--swatch: #1b5a42" aria-hidden="true"></span><code>#1B5A42</code></dd>
-              </div>
-              <div>
-                <dt>
-                  Fundo da página<small><code>--nx-canvas</code></small>
-                </dt>
-                <dd><span style="--swatch: #f0f7f3" aria-hidden="true"></span><code>#F0F7F3</code></dd>
-              </div>
-              <div>
-                <dt>
-                  Seleção em superfície clara<small><code>--nx-selected</code></small>
-                </dt>
-                <dd><span style="--swatch: #e0f0e7" aria-hidden="true"></span><code>#E0F0E7</code></dd>
-              </div>
-            </dl>
-            <a href="#modelo-hml">Ver modelo HML</a>
-          </article>
-          <article class="environment-card" data-environment="prd">
-            <div class="environment-head"><strong>PRD</strong><span>Produção</span></div>
-            <dl>
-              <div>
-                <dt>
-                  Ação principal<small><code>--nx-brand</code></small>
-                </dt>
-                <dd><span style="--swatch: #1d3660" aria-hidden="true"></span><code>#1D3660</code></dd>
-              </div>
-              <div>
-                <dt>
-                  Hover da ação<small><code>--nx-brand-hover</code></small>
-                </dt>
-                <dd><span style="--swatch: #294979" aria-hidden="true"></span><code>#294979</code></dd>
-              </div>
-              <div>
-                <dt>
-                  Ação pressionada<small><code>--nx-brand-pressed</code></small>
-                </dt>
-                <dd><span style="--swatch: #142746" aria-hidden="true"></span><code>#142746</code></dd>
-              </div>
-              <div>
-                <dt>
-                  Link / foco<small><code>--nx-link / --nx-focus</code></small>
-                </dt>
-                <dd><span style="--swatch: #1674b4" aria-hidden="true"></span><code>#1674B4</code></dd>
-              </div>
-              <div>
-                <dt>
-                  Menu e cabeçalho<small><code>--nx-menu</code></small>
-                </dt>
-                <dd><span style="--swatch: #06253a" aria-hidden="true"></span><code>#06253A</code></dd>
-              </div>
-              <div>
-                <dt>
-                  Item ativo do menu<small><code>--nx-menu-active</code></small>
-                </dt>
-                <dd><span style="--swatch: #294979" aria-hidden="true"></span><code>#294979</code></dd>
-              </div>
-              <div>
-                <dt>
-                  Fundo da página<small><code>--nx-canvas</code></small>
-                </dt>
-                <dd><span style="--swatch: #f3f6fa" aria-hidden="true"></span><code>#F3F6FA</code></dd>
-              </div>
-              <div>
-                <dt>
-                  Seleção em superfície clara<small><code>--nx-selected</code></small>
-                </dt>
-                <dd><span style="--swatch: #e8f1fc" aria-hidden="true"></span><code>#E8F1FC</code></dd>
-              </div>
-            </dl>
-          </article>
+        <p class="g-note">Texto branco sobre a ação principal: 6,94:1 em DEV, 8,82:1 em HML e 12,01:1 em PRD.</p>
+      </div>
+
+      <div class="g-panel">
+        <h3>Menu lateral e cabeçalho: a cor do ambiente</h3>
+        <p>Menu lateral e cabeçalho usam a mesma cor sólida, que muda por ambiente (verde em DEV, roxo em HML, azul Nexus em PRD). A cor é igual em todos os sistemas e nos dois temas. Troque o ambiente no topo para ver.</p>
+        <div class="g-swatches">
+          <div class="g-swatch"><div style="background:var(--nx-menu) url(imagens/sidebar2.png) center/cover"></div><p><code>--nx-menu</code><small>DEV #14392C · HML #342048 · PRD #06253A</small></p></div>
+          <div class="g-swatch"><div style="background:var(--nx-menu-hover)"></div><p><code>--nx-menu-hover</code><small>DEV #1A4536 · HML #3F2757 · PRD #0B3352</small></p></div>
+          <div class="g-swatch"><div style="background:var(--nx-menu-active)"></div><p><code>--nx-menu-active</code><small>DEV #1B5A42 · HML #5A3379 · PRD #0E3A5C</small></p></div>
+          <div class="g-swatch"><div style="background:var(--nx-menu-muted)"></div><p><code>--nx-menu-muted</code><small>subitens · DEV #BCD9CB · HML #D3C3E1 · PRD #B5C4D6</small></p></div>
         </div>
-        <div class="spec-panel guide-followup">
-          <ul class="spec-list">
-            <li>
-              Use os tokens do ambiente em ações principais, links, foco, navegação e fundo da página. Use texto branco
-              sobre o menu e a ação principal.
-            </li>
-            <li>
-              Identifique o ambiente com o texto DEV, HML ou PRD no cabeçalho. Marque o item ativo do menu com cor, peso
-              do texto e uma faixa lateral em alto contraste.
-            </li>
-            <li>
-              Mantenha superfícies, tipografia e cores de estado compartilhadas. O verde de HML identifica o ambiente. O
-              texto Concluído identifica o resultado de uma operação.
-            </li>
+      </div>
+
+      <div class="g-panel">
+        <h3>Cores compartilhadas</h3>
+        <div class="g-swatches">
+          <div class="g-swatch"><div style="background:var(--nx-surface)"></div><p><code>--nx-surface</code><small>#FFFFFF · cartões, campos</small></p></div>
+          <div class="g-swatch"><div style="background:var(--nx-subtle)"></div><p><code>--nx-subtle</code><small>#EDF1F6 · hover, áreas secundárias</small></p></div>
+          <div class="g-swatch"><div style="background:var(--nx-text)"></div><p><code>--nx-text</code><small>#14233C · texto principal</small></p></div>
+          <div class="g-swatch"><div style="background:var(--nx-muted)"></div><p><code>--nx-muted</code><small>#4D5D73 · texto auxiliar</small></p></div>
+          <div class="g-swatch"><div style="background:var(--nx-divider)"></div><p><code>--nx-divider</code><small>#D7E0EB · divisores</small></p></div>
+          <div class="g-swatch"><div style="background:var(--nx-control-border)"></div><p><code>--nx-control-border</code><small>#74859A · borda de controle</small></p></div>
+        </div>
+      </div>
+
+      <div class="g-panel">
+        <h3>Estados operacionais</h3>
+        <p>Exiba só o texto da primeira coluna como rótulo. A cor apoia o texto, nunca o substitui.</p>
+        <div class="g-table-wrap">
+          <table class="g-table">
+            <thead><tr><th>Exibição</th><th>Texto</th><th>Fundo</th><th>Quando usar</th></tr></thead>
+            <tbody>
+              <tr><td><span class="nx-badge nx-badge--success">Concluído</span></td><td><span class="sw"><i style="background:#13604A"></i>--nx-success</span></td><td><span class="sw"><i style="background:#E6F5EE"></i>--nx-success-bg</span></td><td>Operação finalizada</td></tr>
+              <tr><td><span class="nx-badge nx-badge--warning">Ação necessária</span></td><td><span class="sw"><i style="background:#805000"></i>--nx-warning</span></td><td><span class="sw"><i style="background:#FFF2D9"></i>--nx-warning-bg</span></td><td>Exige revisão ou complemento</td></tr>
+              <tr><td><span class="nx-badge nx-badge--danger">Erro</span></td><td><span class="sw"><i style="background:#A61E35"></i>--nx-danger</span></td><td><span class="sw"><i style="background:#FCE9EC"></i>--nx-danger-bg</span></td><td>Falha, campo inválido</td></tr>
+              <tr><td><span class="nx-badge nx-badge--info">Informação</span></td><td><span class="sw"><i style="background:#145487"></i>--nx-info</span></td><td><span class="sw"><i style="background:#E7F2FC"></i>--nx-info-bg</span></td><td>Contexto sem ação</td></tr>
+              <tr><td><span class="nx-badge nx-badge--neutral">Neutro</span></td><td><span class="sw"><i style="background:#45566E"></i>--nx-neutral</span></td><td><span class="sw"><i style="background:#EDF1F6"></i>--nx-neutral-bg</span></td><td>Rascunho, sem estado</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tema -->
+    <section id="tema" class="g-section" aria-labelledby="t-tema">
+      <header>
+        <span class="g-eyebrow">Fundamentos</span>
+        <h2 id="t-tema">Tema claro e escuro</h2>
+        <p class="g-lead">Todo sistema vem com os dois temas. A troca fica no menu do usuário logado, no canto superior direito. Teste agora: clique em "Mariana Costa" no topo e ligue "Tema escuro".</p>
+      </header>
+      <div class="g-grid-2">
+        <div class="g-panel">
+          <h3>Regras</h3>
+          <ul class="g-rules">
+            <li>Sem escolha do usuário, o sistema segue o tema do sistema operacional (<code>prefers-color-scheme</code>).</li>
+            <li>A escolha fica salva no perfil do usuário (ou no navegador) e vale para todos os sistemas Nexus.</li>
+            <li>Aplicação: <code>data-theme="dark"</code> ou <code>"light"</code> no <code>&lt;html&gt;</code>. Em MUI, <code>palette.mode</code>.</li>
+            <li>O menu lateral e o cabeçalho não mudam com o tema, só com o ambiente. Mudam fundo, superfícies, texto, bordas, estados e a cor da ação principal.</li>
+            <li>No escuro, a ação principal fica clara com texto escuro (<code>--nx-on-primary</code>) para manter o contraste.</li>
           </ul>
         </div>
-      </section>
-
-      <section id="fundamentos" class="guide-section" aria-labelledby="foundation-title">
-        <div class="section-heading">
-          <h2 id="foundation-title">Fundamentos compartilhados</h2>
-          <p>Aplique as mesmas regras de leitura, hierarquia e formatação em todos os sistemas.</p>
-        </div>
-        <div class="swatches" aria-label="Cores compartilhadas">
-          <div class="swatch" style="--swatch: var(--nx-surface)">
-            <span aria-hidden="true"></span>
-            <div><strong>Superfície</strong><code>#FFFFFF</code><code>--nx-surface</code></div>
-          </div>
-          <div class="swatch" style="--swatch: var(--nx-text)">
-            <span aria-hidden="true"></span>
-            <div><strong>Texto principal</strong><code>#14233C</code><code>--nx-text</code></div>
-          </div>
-          <div class="swatch" style="--swatch: var(--nx-muted)">
-            <span aria-hidden="true"></span>
-            <div><strong>Texto auxiliar</strong><code>#4D5D73</code><code>--nx-muted</code></div>
-          </div>
-          <div class="swatch" style="--swatch: var(--nx-divider)">
-            <span aria-hidden="true"></span>
-            <div><strong>Divisor decorativo</strong><code>#D7E0EB</code><code>--nx-divider</code></div>
-          </div>
-          <div class="swatch" style="--swatch: var(--nx-control-border)">
-            <span aria-hidden="true"></span>
-            <div><strong>Borda de controle</strong><code>#74859A</code><code>--nx-control-border</code></div>
-          </div>
-        </div>
-        <div class="guide-grid">
-          <article class="spec-panel">
-            <h3>Tipografia de interface</h3>
-            <p>
-              Use Roboto com Segoe UI ou Arial como alternativas locais. Use numerais tabulares em valores e
-              quantidades.
-            </p>
-            <div class="type-sample"><span class="type-title">Transferências</span><code>32 / 40 · 700</code></div>
-            <div class="type-sample">
-              <span class="type-section">Revisão da operação</span><code>24 / 32 · 600</code>
-            </div>
-            <div class="type-sample">
-              <span class="type-card">Movimentos vinculados</span><code>18 / 24 · 600</code>
-            </div>
-            <div class="type-sample"><span class="type-body-lg">Dados da operação</span><code>16 / 24 · 400</code></div>
-            <div class="type-sample">
-              <span class="number">Valor total · R$ 48.750,00</span><code>14 / 20 · 400</code>
-            </div>
-            <div class="type-sample"><small>Data de atualização</small><code>12 / 16 · 400</code></div>
-            <p>Os pares representam tamanho e altura de linha em pixels. O último número indica o peso.</p>
-          </article>
-          <article class="spec-panel">
-            <h3>Espaçamento, forma e marca</h3>
-            <p>Use uma escala em múltiplos de 4 px.</p>
-            <div class="spacing-scale" aria-label="Escala de 4, 8, 12, 16, 24, 32 e 48 pixels">
-              <div style="--step: var(--nx-space-1)">4</div>
-              <div style="--step: var(--nx-space-2)">8</div>
-              <div style="--step: var(--nx-space-3)">12</div>
-              <div style="--step: var(--nx-space-4)">16</div>
-              <div style="--step: var(--nx-space-6)">24</div>
-              <div style="--step: var(--nx-space-8)">32</div>
-              <div style="--step: var(--nx-space-12)">48</div>
-            </div>
-            <ul class="spec-list">
-              <li>Use 8 px entre ícone e texto, 16 px entre controles e 24 px entre seções.</li>
-              <li>Use raio de 8 px em campos e botões, e de 12 px em cartões e diálogos.</li>
-              <li>
-                Use controles de 40 px no desktop, área de toque de 44 × 44 px e linhas de tabela de 48 px como base.
-              </li>
-              <li>
-                Use a marca colorida em fundo claro e a branca em fundo escuro. Preserve a proporção e mantenha 16 px de
-                respiro interno ao redor da marca em cabeçalhos, menus e telas de acesso. Use a textura institucional na
-                autenticação.
-              </li>
-            </ul>
-          </article>
-          <article class="spec-panel">
-            <h3>Estados operacionais</h3>
-            <p>
-              Exiba o texto genérico na interface. Use texto simples em tabelas e mantenha a cor como apoio visual.
-              Aplique estas combinações de texto e fundo em mensagens de feedback.
-            </p>
-            <ul class="status-spec">
-              <li>
-                <span class="state-text success">Concluído</span><code>#13604A / #E6F5EE</code><code>--nx-success</code>
-              </li>
-              <li>
-                <span class="state-text warning">Ação necessária</span><code>#805000 / #FFF2D9</code
-                ><code>--nx-warning</code>
-              </li>
-              <li><span class="state-text danger">Erro</span><code>#A61E35 / #FCE9EC</code><code>--nx-danger</code></li>
-              <li>
-                <span class="state-text info">Informação</span><code>#145487 / #E7F2FC</code><code>--nx-info</code>
-              </li>
-              <li>
-                <span class="state-text neutral">Neutro</span><code>#45566E / #EDF1F6</code><code>--nx-neutral</code>
-              </li>
-            </ul>
-          </article>
-          <article class="spec-panel">
-            <h3>Marca em fundo claro e escuro</h3>
-            <div class="brand-specimens">
-              <div>
-                <img
-                  src="../../src/assets/images/logo.png"
-                  alt="Logo Nexus na versão colorida"
-                  width="138"
-                  height="50"
-                />
-              </div>
-              <div class="brand-dark">
-                <img
-                  src="../../src/assets/images/logo-white.png"
-                  alt="Logo Nexus na versão branca"
-                  width="138"
-                  height="49"
-                />
-              </div>
-            </div>
-            <p>Use a versão apropriada ao fundo. Preserve a área de respiro em cabeçalhos, menus e telas de acesso.</p>
-          </article>
-        </div>
-        <article class="spec-panel guide-followup presentation">
-          <h3>Paleta e tipografia para apresentações</h3>
-          <p>
-            Use Poppins nas apresentações e materiais institucionais. O PDF exemplifica os tamanhos 10, 12, 13, 14, 16,
-            18 e 20. Aplique as cores principais em composições institucionais. Reserve as complementares a gráficos e
-            situações específicas com contraste validado.
-            <a href="Paleta%20e%20formata%C3%A7%C3%B5es.pdf">Paleta e Formatações.pdf</a>.
-          </p>
-          <h4>Principais</h4>
-          <ul class="palette-list">
-            <li class="palette-color">
-              <span style="--swatch: #eaded0" aria-hidden="true"></span><code>#EADED0</code>
-            </li>
-            <li class="palette-color">
-              <span style="--swatch: #c5b2a1" aria-hidden="true"></span><code>#C5B2A1</code>
-            </li>
-            <li class="palette-color">
-              <span style="--swatch: #626262" aria-hidden="true"></span><code>#626262</code>
-            </li>
-            <li class="palette-color">
-              <span style="--swatch: #06253a" aria-hidden="true"></span><code>#06253A</code>
-            </li>
-          </ul>
-          <h4>Complementares</h4>
-          <ul class="palette-list">
-            <li class="palette-color">
-              <span style="--swatch: #ffffff" aria-hidden="true"></span><code>#FFFFFF</code>
-            </li>
-            <li class="palette-color">
-              <span style="--swatch: #d6c8bc" aria-hidden="true"></span><code>#D6C8BC</code>
-            </li>
-            <li class="palette-color">
-              <span style="--swatch: #e2d9d0" aria-hidden="true"></span><code>#E2D9D0</code>
-            </li>
-            <li class="palette-color">
-              <span style="--swatch: #7f7f7f" aria-hidden="true"></span><code>#7F7F7F</code>
-            </li>
-            <li class="palette-color">
-              <span style="--swatch: #8a8a8a" aria-hidden="true"></span><code>#8A8A8A</code>
-            </li>
-            <li class="palette-color">
-              <span style="--swatch: #dbdbdb" aria-hidden="true"></span><code>#DBDBDB</code>
-            </li>
-            <li class="palette-color">
-              <span style="--swatch: #f2f2f2" aria-hidden="true"></span><code>#F2F2F2</code>
-            </li>
-            <li class="palette-color">
-              <span style="--swatch: #093757" aria-hidden="true"></span><code>#093757</code>
-            </li>
-            <li class="palette-color">
-              <span style="--swatch: #0f5f95" aria-hidden="true"></span><code>#0F5F95</code>
-            </li>
-            <li class="palette-color">
-              <span style="--swatch: #b7ddf7" aria-hidden="true"></span><code>#B7DDF7</code>
-            </li>
-            <li class="palette-color">
-              <span style="--swatch: #1f4e79" aria-hidden="true"></span><code>#1F4E79</code>
-            </li>
-            <li class="palette-color">
-              <span style="--swatch: #8faadc" aria-hidden="true"></span><code>#8FAADC</code>
-            </li>
-            <li class="palette-color">
-              <span style="--swatch: #b4c7e7" aria-hidden="true"></span><code>#B4C7E7</code>
-            </li>
-          </ul>
-        </article>
-      </section>
-
-      <section id="componentes" class="guide-section" aria-labelledby="component-title">
-        <div class="section-heading">
-          <h2 id="component-title">Componentes</h2>
-          <p>Use estes padrões em interfaces de consulta, cadastro e operação.</p>
-        </div>
-        <div class="guide-grid">
-          <article class="spec-panel">
-            <h3>Botões e campos</h3>
-            <div class="button-samples">
-              <span class="button primary">Salvar</span><span class="button secondary">Cancelar</span
-              ><span class="button destructive">Excluir</span><span class="button disabled">Salvando…</span>
-            </div>
-            <label class="field example-field"
-              ><span>Valor de saída em reais</span
-              ><span class="currency-field"
-                ><span aria-hidden="true">R$</span
-                ><input inputmode="decimal" value="48.750,00" aria-describedby="value-help" /></span
-              ><small id="value-help">Informe o valor na moeda da origem.</small></label
-            >
-            <p>
-              Use uma ação principal por região e mantenha o verbo no celular. Durante o envio, exiba o progresso e
-              bloqueie o reenvio. Use ícones Material de 20–24 px e dê um nome acessível a botões só com ícone.
-            </p>
-          </article>
-          <article class="spec-panel">
-            <h3>Tabelas</h3>
-            <ul class="spec-list">
-              <li>Use cabeçalhos com a unidade pertinente e mantenha a ordenação visível na coluna ativa.</li>
-              <li>
-                Exiba o símbolo de moeda em cada valor monetário, inclusive quando o cabeçalho já informa a moeda e
-                quando o valor é zero.
-              </li>
-              <li>
-                Use o formato pt-BR. Exemplos de valores monetários são R$ 1.234,56, US$ 1.234,56 e € 1.234,56. Use $ em
-                um contexto que identifique uma única moeda sem ambiguidade.
-              </li>
-              <li>
-                Quando a tabela reunir moedas que compartilham $, use símbolos distintos ou exiba também o código ISO da
-                moeda.
-              </li>
-              <li>Alinhe valores à direita e use numerais tabulares para comparar montantes.</li>
-              <li>
-                Use duas casas decimais como padrão para valores monetários. Aplique a precisão da moeda ou da operação
-                quando houver regra específica.
-              </li>
-              <li>Exiba quantidades, percentuais e cotações com a unidade e a precisão do domínio.</li>
-              <li>
-                Use dd/MM/aaaa para datas. Use — para valor ausente e exiba zero monetário com o símbolo, como R$ 0,00.
-              </li>
-              <li>
-                Reserve a coluna Ações para os ícones de editar e excluir. Dê a cada botão um nome acessível que
-                identifique a ação e o registro.
-              </li>
-              <li>
-                No celular, use cartões para listas simples. Em dados comparativos, mantenha as colunas e limite a
-                rolagem horizontal ao grid.
-              </li>
-            </ul>
-          </article>
-          <article class="spec-panel">
-            <h3>Filtros</h3>
-            <ul class="spec-list">
-              <li>Dê um rótulo visível a cada filtro e mostre o resultado após aplicar os critérios.</li>
-              <li>
-                Em filtros monetários, identifique a moeda e mantenha o símbolo visível junto de cada campo da faixa,
-                como valor mínimo R$ e valor máximo R$.
-              </li>
-              <li>Em uma lista multimoeda, selecione a moeda antes de comparar ou filtrar montantes.</li>
-              <li>Mostre os filtros aplicados, a quantidade de resultados e a ação Limpar.</li>
-              <li>Ao aplicar ou limpar filtros, volte à primeira página. Limpar restaura os valores padrão.</li>
-              <li>
-                No carregamento, use linhas de estrutura e anuncie o estado. Quando a busca vier vazia, mostre como
-                ajustar ou limpar os filtros.
-              </li>
-              <li>Se a consulta falhar, preserve os critérios e ofereça a ação Tentar novamente.</li>
-            </ul>
-          </article>
-          <article class="spec-panel">
-            <h3>Modais</h3>
-            <div class="modal-diagram" aria-label="Diagrama de modal">
-              <strong>Topo fixo</strong><span>Corpo rolável</span><strong>Rodapé fixo</strong>
-            </div>
-            <ul class="spec-list">
-              <li>Use cabeçalho para título, contexto e ação de fechar. Use rodapé para as ações do fluxo.</li>
-              <li>
-                Permita rolagem vertical somente no corpo do modal. Mantenha o topo e o rodapé fixos dentro do modal,
-                inclusive em telas pequenas e com zoom.
-              </li>
-              <li>
-                Limite a altura do modal à janela, bloqueie a rolagem da página ao fundo e mantenha o corpo flexível. Em
-                MUI, use DialogTitle, DialogContent com a rolagem e DialogActions.
-              </li>
-              <li>Mostre erros junto ao campo e preserve o preenchimento ao voltar de etapa ou ao tentar novamente.</li>
-              <li>Na exclusão, identifique o registro e explique a consequência. Dê foco inicial à ação segura.</li>
-            </ul>
-          </article>
-          <article class="spec-panel">
-            <h3>Gráficos</h3>
-            <figure class="chart-spec">
-              <svg
-                viewBox="0 0 440 116"
-                role="img"
-                aria-label="Variação acumulada de setembro a novembro. A posição vai de 0 a 10 por cento e a referência vai de 0 a 7 por cento."
-              >
-                <path class="chart-grid" d="M40 20h384M40 53h384M40 86h384" />
-                <path class="chart-line position-line" d="m44 86 86-25 90 5 93-27 99-19" />
-                <path class="chart-line reference-line" d="m44 86 86-13 90-7 93-14 99-12" />
-                <text x="6" y="24">10%</text>
-                <text x="11" y="57">5%</text>
-                <text x="11" y="90">0%</text>
-                <text x="40" y="107">Set</text>
-                <text x="209" y="107">Out</text>
-                <text x="399" y="107">Nov</text>
-              </svg>
-              <figcaption>
-                <span class="series">Posição</span><span class="series reference-series">Referência</span>
-              </figcaption>
-            </figure>
-            <p>
-              Rotule período, unidade e séries. Combine cor com traço, marcador ou rótulo. Ofereça os valores em tabela
-              ou texto. Use a paleta complementar do PDF quando o gráfico precisar de séries adicionais e valide seu
-              contraste.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <section id="telas" class="guide-section example-pages" aria-labelledby="screen-title" hidden>
-        <div class="section-heading">
-          <h2 id="screen-title">Modelos de Transferências</h2>
-          <p>
-            O Back Office ilustra o padrão com os mesmos dados fictícios nos três ambientes. Experimente os filtros, a
-            edição, a exclusão, os Toasts e o formulário.
-          </p>
-        </div>
-        <section
-          id="modelo-dev"
-          class="environment-model"
-          data-model="dev"
-          data-environment="dev"
-          aria-labelledby="titulo-dev"
-        >
-          <div class="model-heading">
-            <span class="environment-label">DEV</span>
-            <h3 id="titulo-dev">Transferências · Desenvolvimento</h3>
-          </div>
-          <figure class="screen-figure">
-            <div class="product-demo"></div>
-            <figcaption class="exports">
-              <span>Imagens do modelo DEV</span><a href="transferencias-dev-desktop.png">Listagem desktop · PNG</a
-              ><a href="transferencias-dev-modal.png">Formulário · PNG</a
-              ><a href="transferencias-dev-mobile.png">Listagem mobile · PNG</a>
-            </figcaption>
-          </figure>
-        </section>
-        <section
-          id="modelo-hml"
-          class="environment-model"
-          data-model="hml"
-          data-environment="hml"
-          aria-labelledby="titulo-hml"
-        >
-          <div class="model-heading">
-            <span class="environment-label">HML</span>
-            <h3 id="titulo-hml">Transferências · Homologação</h3>
-          </div>
-          <figure class="screen-figure">
-            <div class="product-demo"></div>
-            <figcaption class="exports">
-              <span>Imagens do modelo HML</span><a href="transferencias-hml-desktop.png">Listagem desktop · PNG</a
-              ><a href="transferencias-hml-modal.png">Formulário · PNG</a
-              ><a href="transferencias-hml-mobile.png">Listagem mobile · PNG</a>
-            </figcaption>
-          </figure>
-        </section>
-        <section id="toasts" class="guide-section toast-guide" aria-labelledby="toast-title">
-          <div class="section-heading">
-            <h2 id="toast-title">Toasts</h2>
-            <p>
-              Feedback breve de ações concluídas, falhas e avisos. O componente aparece no canto superior direito e
-              desaparece após 7 segundos.
-            </p>
-          </div>
-          <div class="toast-gallery">
-            <article class="toast-card success">
-              <strong>Sucesso</strong><span>Concluído. Transferência salva com sucesso.</span
-              ><code>Texto #13604A · RGB (19, 96, 74) · Fundo #E6F5EE · RGB (230, 245, 238)</code>
-            </article>
-            <article class="toast-card error">
-              <strong>Erro</strong><span>Erro. Não foi possível salvar a transferência.</span
-              ><code>Texto #A61E35 · RGB (166, 30, 53) · Fundo #FCE9EC · RGB (252, 233, 236)</code>
-            </article>
-            <article class="toast-card warning">
-              <strong>Warning</strong><span>Ação necessária. Revise os dados antes de continuar.</span
-              ><code>Texto #805000 · RGB (128, 80, 0) · Fundo #FFF2D9 · RGB (255, 242, 217)</code>
-            </article>
-          </div>
-          <div class="spec-panel">
-            <ul class="spec-list">
-              <li>
-                Posicione o Toast no canto superior direito, com 16 px de distância das bordas no desktop e 12 px no
-                celular.
-              </li>
-              <li>Use texto e cor juntos. A cor reforça o significado e não substitui a mensagem.</li>
-              <li>Defina duração de 7.000 ms. Inclua botão de fechar para quem quiser dispensar antes.</li>
-              <li>
-                Use <code>role="status"</code> para Sucesso e Warning. Use <code>role="alert"</code> para Erro quando a
-                ação exigir atenção imediata.
-              </li>
-              <li>
-                Não use Toast para validação de campo. Mostre o erro junto ao campo e use o Toast para o resultado geral
-                da ação.
-              </li>
-            </ul>
-          </div>
-        </section>
-        <noscript
-          ><p>
-            Os links para as imagens dos modelos estão disponíveis acima. Ative JavaScript para interagir com as telas.
-          </p></noscript
-        >
-      </section>
-
-      <section id="acessibilidade" class="guide-section" aria-labelledby="accessibility-title">
-        <div class="section-heading">
-          <h2 id="accessibility-title">Contraste e teclado</h2>
-          <p>
-            Contraste ajuda a ler e identificar controles. Navegação por teclado permite operar os mesmos controles sem
-            mouse.
-          </p>
-        </div>
-        <div class="guide-grid">
-          <article class="spec-panel">
-            <h3>O que é contraste?</h3>
-            <ul class="spec-list">
-              <li>
-                Contraste é a diferença de luminosidade entre dois elementos. A razão 4,5:1 indica que suas luminâncias
-                ajustadas têm uma relação de 4,5 para 1.
-              </li>
-              <li>
-                Adote WCAG 2.2 AA como referência. Exija pelo menos 4,5:1 para texto comum e 3:1 para texto grande.
-                Exija 3:1 para partes visuais necessárias para identificar um controle, um estado ou um elemento
-                gráfico.
-              </li>
-              <li>
-                Meça o par real de frente e fundo em cada ambiente. Inclua texto auxiliar, links, ícones de ação, bordas
-                necessárias e indicadores de foco.
-              </li>
-            </ul>
-            <p>Texto branco sobre a ação principal tem contraste de 8,82:1 em DEV, 6,94:1 em HML e 12,01:1 em PRD.</p>
-            <h4>Como medir 4,5:1</h4>
-            <ol class="spec-list">
-              <li>
-                Converta cada canal RGB de 0–255 para 0–1 e aplique a conversão sRGB. Para cada canal, use
-                <code>c/12,92</code> quando <code>c ≤ 0,04045</code> e <code>((c + 0,055) / 1,055)²,⁴</code> nos demais
-                casos.
-              </li>
-              <li>Calcule a luminância relativa <code>L = 0,2126R + 0,7152G + 0,0722B</code>.</li>
-              <li>
-                Separe a maior luminância <code>L1</code> da menor <code>L2</code> e calcule
-                <code>(L1 + 0,05) / (L2 + 0,05)</code>. O resultado deve ser pelo menos <code>4,5</code> para texto
-                comum.
-              </li>
-              <li>
-                Meça sempre a combinação real de texto e fundo. Por exemplo, texto branco <code>#FFFFFF</code> sobre DEV
-                <code>#6A2C91</code> resulta em aproximadamente <code>8,82:1</code>.
-              </li>
-            </ol>
-            <p>
-              Ferramentas de inspeção de contraste fazem essas quatro etapas automaticamente. A fórmula no guia permite
-              auditar o número e comparar ambientes.
-            </p>
-            <p class="references">
-              <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">Contraste de texto</a> ·
-              <a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html"
-                >Contraste de controles e gráficos</a
-              >
-            </p>
-          </article>
-          <article class="spec-panel">
-            <h3>Como funciona a navegação por teclado?</h3>
-            <ul class="spec-list">
-              <li>
-                Acessibilidade por teclado permite usar a interface sem mouse. Foco é o indicador visível do controle
-                que recebe a próxima ação.
-              </li>
-              <li>
-                Tab avança e Shift+Tab retorna. Enter ativa links e botões. Espaço também ativa botões. Use a ordem
-                visual da tela como referência para a ordem do foco.
-              </li>
-              <li>
-                Mostre um contorno de foco de 2 px com afastamento de 2 px. Use o foco do ambiente sobre superfícies
-                claras e branco no menu escuro.
-              </li>
-              <li>
-                Em modais, mova o foco para o diálogo, mantenha a ordem de Tab dentro dele, permita fechar com Esc e
-                devolva o foco ao controle de origem ou a outro ponto lógico se o registro tiver sido removido.
-              </li>
-              <li>
-                Use nomes acessíveis em ícones e anuncie a atualização da contagem, mensagens de erro e conclusões.
-              </li>
-            </ul>
-            <p class="references">
-              <a href="https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html">Operação por teclado</a> ·
-              <a href="https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html">Indicador de foco</a>
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <section id="validacao" class="guide-section" aria-labelledby="implementation-title">
-        <div class="section-heading"><h2 id="implementation-title">Adoção nos sistemas</h2></div>
-        <article class="spec-panel">
-          <ul class="spec-list">
-            <li>
-              Aplique os tokens no tema raiz a partir do ambiente configurado. Em MUI, mapeie paleta, tipografia,
-              espaçamento e componentes no ThemeProvider.
-            </li>
-            <li>
-              Use os limites de 600 px para controles em telas estreitas e 900 px para navegação compacta como ponto de
-              partida. Teste o layout com teclado, zoom e rolagem interna de modais.
-            </li>
-            <li>
-              Em telas existentes, preserve as regras de negócio e mapeie os estados específicos para a apresentação
-              definida pelo sistema. O protótipo utiliza dados fictícios e as mudanças ficam na documentação.
-            </li>
-          </ul>
-        </article>
-      </section>
-    </main>
-    <footer class="guide-footer guide-width">Nexus Investimentos · Design system</footer>
-
-    <template id="transfer-model">
-      <div class="product-shell">
-        <aside class="product-sidebar" id="demo-nav" aria-label="Menu ilustrativo do Back Office">
-          <img src="../../src/assets/images/logo-white.png" alt="Nexus Investimentos" width="115" height="41" />
-          <div class="product-nav" role="list">
-            <div class="nav-parent" role="listitem">
-              <svg class="icon" aria-hidden="true"><use href="#i-grid" /></svg>Cadastros
-            </div>
-            <div class="nav-parent" role="listitem">
-              <svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>Conciliações
-            </div>
-            <div class="nav-parent current-group" role="listitem">
-              <svg class="icon" aria-hidden="true"><use href="#i-swap" /></svg>Movimentos
-            </div>
-            <div class="nav-child" role="listitem">Boletagem</div>
-            <div class="nav-child" role="listitem">Conta bancária</div>
-            <div class="nav-child current-page" role="listitem" aria-current="page">Transferências</div>
-            <div class="nav-parent" role="listitem">
-              <svg class="icon" aria-hidden="true"><use href="#i-chart" /></svg>Posição
-            </div>
-          </div>
-        </aside>
-        <div class="product-content">
-          <div class="product-top">
-            <button
-              type="button"
-              class="button icon-button menu-toggle"
-              aria-label="Menu do protótipo"
-              aria-controls="demo-nav"
-              aria-expanded="false"
-            >
-              <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>
-            </button>
-            <span>Gestão de Carteiras</span><span class="environment-label" id="environment-name"></span>
-          </div>
-          <div class="product-body">
-            <div class="breadcrumb">Movimentos <span aria-hidden="true">/</span> Transferências</div>
-            <div class="page-head">
-              <div>
-                <h3>Transferências</h3>
-                <p>Consulte e registre movimentações entre contas e operações de câmbio.</p>
-              </div>
-              <div class="page-actions">
-                <button
-                  class="button secondary filter-toggle"
-                  id="filter-toggle"
-                  type="button"
-                  aria-expanded="false"
-                  aria-controls="filter-form"
-                >
-                  <svg class="icon" aria-hidden="true"><use href="#i-filter" /></svg>FILTROS
-                  <span aria-hidden="true">⌄</span>
-                </button>
-                <button class="button primary" id="new-transfer" type="button">
-                  <svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg>NOVA TRANSFERÊNCIA
-                </button>
-              </div>
-            </div>
-            <div class="toast-region" id="save-feedback" aria-live="polite" aria-atomic="false"></div>
-            <div class="table-card">
-              <form id="filter-form" class="filters" aria-label="Filtrar transferências" hidden>
-                <label class="field"
-                  ><span>Busca livre</span
-                  ><input id="filter-search" type="search" placeholder="Conta, operação ou observação"
-                /></label>
-                <label class="field"
-                  ><span>Conta (filtro interno)</span
-                  ><input id="filter-account" list="account-options" placeholder="Digite para filtrar" /><datalist
-                    id="account-options"
-                  >
-                    <option value="Carteira Administrada"></option>
-                    <option value="Conta investimento"></option>
-                    <option value="Conta corrente"></option></datalist
-                ></label>
-                <label class="field"
-                  ><span>Tipo de transferência</span
-                  ><select id="filter-type">
-                    <option value="">Todos os tipos</option>
-                    <option value="contas">Entre contas</option>
-                    <option value="cambio">Câmbio</option>
-                  </select></label
-                >
-                <label class="field"
-                  ><span>Estado</span
-                  ><select id="filter-status">
-                    <option value="">Todos os estados</option>
-                    <option value="success">Concluído</option>
-                    <option value="warning">Ação necessária</option>
-                    <option value="danger">Erro</option>
-                    <option value="info">Informação</option>
-                    <option value="neutral">Neutro</option>
-                  </select></label
-                >
-                <label class="field"
-                  ><span>Tipos (multi-seleção)</span
-                  ><select id="filter-types" multiple size="2">
-                    <option value="contas">Entre contas</option>
-                    <option value="cambio">Câmbio</option>
-                  </select></label
-                >
-                <label class="field"><span>Data inicial</span><input id="filter-date-start" type="date" /></label>
-                <label class="field"><span>Data final</span><input id="filter-date-end" type="date" /></label>
-                <label class="field"
-                  ><span>Valor inicial (R$)</span
-                  ><input id="filter-value-start" inputmode="decimal" placeholder="R$ 0,00"
-                /></label>
-                <label class="field"
-                  ><span>Valor final (R$)</span><input id="filter-value-end" inputmode="decimal" placeholder="R$ 0,00"
-                /></label>
-                <fieldset class="field boolean-filter">
-                  <legend>Ativa</legend>
-                  <label><input type="radio" name="filter-active" value="all" checked /> Todos</label
-                  ><label><input type="radio" name="filter-active" value="yes" /> Sim</label
-                  ><label><input type="radio" name="filter-active" value="no" /> Não</label>
-                </fieldset>
-                <button class="button secondary" type="submit">
-                  <svg class="icon" aria-hidden="true"><use href="#i-filter" /></svg>FILTRAR
-                </button>
-                <button
-                  class="button quiet icon-button"
-                  type="reset"
-                  aria-label="Limpar filtros"
-                  title="Limpar filtros"
-                >
-                  <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
-                </button>
-              </form>
-              <div id="applied-filters" class="applied-filters" hidden>
-                <span id="applied-filters-text"></span
-                ><button id="filter-detail-toggle" class="link-button" type="button">Expandir Detalhamento</button>
-                <div id="filter-detail" hidden></div>
-              </div>
-              <div class="table-heading">
-                <span id="result-count" aria-live="polite"></span
-                ><button
-                  type="button"
-                  id="mobile-sort"
-                  class="button quiet mobile-sort"
-                  aria-label="Ordenar por data. Mais recentes primeiro"
-                >
-                  <span>Mais recentes primeiro</span><svg class="icon" aria-hidden="true"><use href="#i-sort" /></svg>
-                </button>
-              </div>
-              <div class="table-scroll" role="region" aria-labelledby="table-title" tabindex="0">
-                <table aria-labelledby="table-title">
-                  <thead>
-                    <tr>
-                      <th scope="col" aria-sort="descending">
-                        <button class="sort-button" data-sort="date" type="button">
-                          Data <svg class="icon" aria-hidden="true"><use href="#i-sort" /></svg></button
-                        ><span class="mobile-column-label">Data</span>
-                      </th>
-                      <th scope="col">
-                        <button class="sort-button" data-sort="kind" type="button">
-                          TIPO <svg class="icon" aria-hidden="true"><use href="#i-sort" /></svg>
-                        </button>
-                      </th>
-                      <th scope="col">
-                        <button class="sort-button" data-sort="account" type="button">
-                          ORIGEM → DESTINO <svg class="icon" aria-hidden="true"><use href="#i-sort" /></svg>
-                        </button>
-                      </th>
-                      <th scope="col" class="number">
-                        <button class="sort-button" data-sort="amount" type="button">
-                          VALOR DE SAÍDA <svg class="icon" aria-hidden="true"><use href="#i-sort" /></svg>
-                        </button>
-                      </th>
-                      <th scope="col">
-                        <button class="sort-button" data-sort="state" type="button">
-                          ESTADO <svg class="icon" aria-hidden="true"><use href="#i-sort" /></svg>
-                        </button>
-                      </th>
-                      <th scope="col" class="actions-heading">
-                        <button class="sort-button" disabled title="Coluna sem ordenação">AÇÕES</button>
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody id="transfer-rows"></tbody>
-                </table>
-                <div id="empty-results" class="empty-results" hidden>
-                  <svg class="icon" aria-hidden="true"><use href="#i-file" /></svg
-                  ><strong>Nenhuma transferência encontrada</strong
-                  ><span>Limpe ou altere os filtros para ver outros resultados.</span>
-                </div>
-              </div>
-              <div class="table-footer">
-                <span id="result-range"></span
-                ><label class="page-size"
-                  >Itens por página
-                  <select id="page-size">
-                    <option>10</option>
-                    <option>25</option>
-                    <option>50</option>
-                    <option>100</option>
-                  </select></label
-                >
-                <nav class="pagination" aria-label="Paginação">
-                  <button id="previous-page" type="button" aria-label="Página anterior">&lt;</button
-                  ><span id="page-numbers"></span
-                  ><button id="next-page" type="button" aria-label="Próxima página">&gt;</button>
-                </nav>
-              </div>
-            </div>
+        <div class="g-panel">
+          <h3>Tokens que mudam</h3>
+          <div class="g-table-wrap">
+            <table class="g-table">
+              <thead><tr><th>Token</th><th>Claro</th><th>Escuro</th></tr></thead>
+              <tbody>
+                <tr><td><code>--nx-canvas</code> (PRD)</td><td><span class="sw"><i style="background:#F3F6FA"></i>#F3F6FA</span></td><td><span class="sw"><i style="background:#0C121B"></i>#0C121B</span></td></tr>
+                <tr><td><code>--nx-surface</code></td><td><span class="sw"><i style="background:#FFFFFF"></i>#FFFFFF</span></td><td><span class="sw"><i style="background:#18202C"></i>#18202C</span></td></tr>
+                <tr><td><code>--nx-text</code></td><td><span class="sw"><i style="background:#14233C"></i>#14233C</span></td><td><span class="sw"><i style="background:#E6ECF4"></i>#E6ECF4</span></td></tr>
+                <tr><td><code>--nx-muted</code></td><td><span class="sw"><i style="background:#4D5D73"></i>#4D5D73</span></td><td><span class="sw"><i style="background:#A7B3C3"></i>#A7B3C3</span></td></tr>
+                <tr><td><code>--nx-brand</code> (PRD)</td><td><span class="sw"><i style="background:#1D3660"></i>#1D3660</span></td><td><span class="sw"><i style="background:#7DB9F0"></i>#7DB9F0</span></td></tr>
+                <tr><td><code>--nx-danger</code></td><td><span class="sw"><i style="background:#A61E35"></i>#A61E35</span></td><td><span class="sw"><i style="background:#FF8A9B"></i>#FF8A9B</span></td></tr>
+                <tr><td><code>--nx-menu</code> e <code>--nx-header</code></td><td colspan="2">Iguais nos dois temas; mudam só por ambiente</td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
-      <dialog id="transfer-dialog" aria-labelledby="dialog-title">
-        <form id="transfer-form">
-          <header class="dialog-header">
-            <div>
-              <h2 id="dialog-title">Nova transferência</h2>
-              <p id="step-caption" aria-live="polite"></p>
+    </section>
+
+    <!-- Tipografia -->
+    <section id="tipografia" class="g-section" aria-labelledby="t-tipo">
+      <header>
+        <span class="g-eyebrow">Fundamentos</span>
+        <h2 id="t-tipo">Tipografia</h2>
+        <p class="g-lead">Roboto, com Segoe UI e Arial como alternativas locais. Poppins fica só nas apresentações. Valores e quantidades usam numerais tabulares.</p>
+      </header>
+      <div class="g-panel g-type">
+        <div><code>--nx-heading-lg</code><span style="font:var(--nx-heading-lg)">Transferências</span><small>32/40 · 700 · título da página</small></div>
+        <div><code>--nx-heading</code><span style="font:var(--nx-heading)">Nova transferência</span><small>24/32 · 600 · seção e modal</small></div>
+        <div><code>--nx-heading-sm</code><span style="font:var(--nx-heading-sm)">Saldo disponível</span><small>18/24 · 600 · título de cartão</small></div>
+        <div><code>--nx-body-lg</code><span style="font:var(--nx-body-lg)">Texto digitado no campo: 48.750,00</span><small>16/24 · 400 · corpo ampliado</small></div>
+        <div><code>--nx-body</code><span style="font:var(--nx-body)">Operacional BRL → Custódia BRL em 27/11/2026</span><small>14/20 · 400 · padrão, tabelas</small></div>
+        <div><code>--nx-label</code><span style="font:var(--nx-label)">Conta bancária de origem</span><small>14/20 · 500 · rótulos e botões</small></div>
+        <div><code>--nx-caption</code><span style="font:var(--nx-caption)">Selecione um controle vinculado à conta de origem.</span><small>12/16 · 400 · auxiliar e erro do campo</small></div>
+      </div>
+    </section>
+
+    <!-- Espaçamento e forma -->
+    <section id="espacamento" class="g-section" aria-labelledby="t-esp">
+      <header>
+        <span class="g-eyebrow">Fundamentos</span>
+        <h2 id="t-esp">Espaçamento e forma</h2>
+        <p class="g-lead">Base de 4 px. Controles de 40 px no desktop, área de toque de 44 × 44 px e linhas de tabela de 48 px.</p>
+      </header>
+      <div class="g-grid-2">
+        <div class="g-panel g-span-2">
+          <h3>Onde e como usar cada passo</h3>
+          <div class="g-table-wrap">
+            <table class="g-table g-space-table">
+              <thead><tr><th>Token</th><th class="num">px</th><th>Escala</th><th>Onde</th><th>Como</th></tr></thead>
+              <tbody><tr><td><code>--nx-space-1</code></td><td class="num">4</td><td><span class="bar" style="width:4px"></span></td><td>Rótulo ↔ campo, campo ↔ mensagem de erro, ícone ↔ texto pequeno, entre chips</td><td><code>gap</code> dentro do componente</td></tr><tr><td><code>--nx-space-2</code></td><td class="num">8</td><td><span class="bar" style="width:8px"></span></td><td>Ícone ↔ texto em botões, botões lado a lado, itens de menu, células compactas</td><td><code>gap</code> de grupos de ação</td></tr><tr><td><code>--nx-space-3</code></td><td class="num">12</td><td><span class="bar" style="width:12px"></span></td><td>Padding vertical de linhas de lista e de opções de dropdown, recuo do toast no celular</td><td><code>padding</code> interno pequeno</td></tr><tr><td><code>--nx-space-4</code></td><td class="num">16</td><td><span class="bar" style="width:16px"></span></td><td>Entre campos de um formulário, padding de botão e alerta, gutter do layout no celular, toast no desktop</td><td><code>gap</code> da grade de campos</td></tr><tr><td><code>--nx-space-6</code></td><td class="num">24</td><td><span class="bar" style="width:24px"></span></td><td>Padding de cartões, modais e painéis; entre grupos de campos; gutter no desktop</td><td><code>padding</code> de superfície</td></tr><tr><td><code>--nx-space-8</code></td><td class="num">32</td><td><span class="bar" style="width:32px"></span></td><td>Entre blocos da página (título → filtros → tabela)</td><td><code>gap</code> vertical do conteúdo</td></tr><tr><td><code>--nx-space-12</code></td><td class="num">48</td><td><span class="bar" style="width:48px"></span></td><td>Entre seções grandes de uma página longa, respiro da tela de login</td><td><code>margin</code> entre seções</td></tr></tbody>
+            </table>
+          </div>
+          <ul class="g-rules">
+            <li>Quanto mais relacionados os elementos, menor o espaço entre eles. Rótulo e campo (4) estão mais perto que dois campos (16), que estão mais perto que dois blocos (32).</li>
+            <li>Espaço entre elementos irmãos é <code>gap</code> de flex ou grid; espaço interno é <code>padding</code>. Evite <code>margin</code> em componentes.</li>
+            <li>Não use valores fora da escala (como 10, 15 ou 20 px). Se nenhum passo serve, use o menor que resolve.</li>
+          </ul>
+        </div>
+        <div class="g-panel">
+          <h3>Raios</h3>
+          <div class="g-shapes">
+            <div class="g-shape"><div style="border-radius:var(--nx-radius-sm)"></div><code>--nx-radius-sm</code><small>4 px · interno</small></div>
+            <div class="g-shape"><div style="border-radius:var(--nx-radius)"></div><code>--nx-radius</code><small>8 px · campo, botão</small></div>
+            <div class="g-shape"><div style="border-radius:var(--nx-radius-lg)"></div><code>--nx-radius-lg</code><small>12 px · cartão, modal</small></div>
+            <div class="g-shape"><div style="border-radius:var(--nx-radius-pill);height:40px"></div><code>--nx-radius-pill</code><small>badge, paginação</small></div>
+          </div>
+          <p class="g-note">Um elemento dentro de outro usa raio menor que o do pai.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ícones -->
+    <section id="icones" class="g-section" aria-labelledby="t-icones">
+      <header>
+        <span class="g-eyebrow">Fundamentos</span>
+        <h2 id="t-icones">Ícones</h2>
+        <p class="g-lead">Todos os sistemas usam o <a href="https://remixicon.com/" target="_blank" rel="noopener">Remix Icon</a>, e só ele. Grade de 24 px, estilo de linha, cor herdada do texto.</p>
+      </header>
+      <div class="g-panel">
+        <ul class="g-icons"><li><svg class="i"><use href="#i-plus" /></svg><code>ri-add-line</code></li><li><svg class="i"><use href="#i-eye" /></svg><code>ri-eye-line</code></li><li><svg class="i"><use href="#i-edit" /></svg><code>ri-pencil-line</code></li><li><svg class="i"><use href="#i-trash" /></svg><code>ri-delete-bin-line</code></li><li><svg class="i"><use href="#i-filter" /></svg><code>ri-filter-3-line</code></li><li><svg class="i"><use href="#i-filter-off" /></svg><code>ri-filter-off-line</code></li><li><svg class="i"><use href="#i-search" /></svg><code>ri-search-line</code></li><li><svg class="i"><use href="#i-close" /></svg><code>ri-close-line</code></li><li><svg class="i"><use href="#i-check" /></svg><code>ri-checkbox-circle-line</code></li><li><svg class="i"><use href="#i-error" /></svg><code>ri-error-warning-line</code></li><li><svg class="i"><use href="#i-warn" /></svg><code>ri-alert-line</code></li><li><svg class="i"><use href="#i-info" /></svg><code>ri-information-line</code></li><li><svg class="i"><use href="#i-calendar" /></svg><code>ri-calendar-line</code></li><li><svg class="i"><use href="#i-time" /></svg><code>ri-time-line</code></li><li><svg class="i"><use href="#i-down" /></svg><code>ri-arrow-down-s-line</code></li><li><svg class="i"><use href="#i-sort" /></svg><code>ri-arrow-down-line</code></li><li><svg class="i"><use href="#i-fold" /></svg><code>ri-menu-fold-line</code></li><li><svg class="i"><use href="#i-unfold" /></svg><code>ri-menu-unfold-line</code></li><li><svg class="i"><use href="#i-user" /></svg><code>ri-user-3-line</code></li><li><svg class="i"><use href="#i-moon" /></svg><code>ri-moon-line</code></li><li><svg class="i"><use href="#i-logout" /></svg><code>ri-logout-box-r-line</code></li><li><svg class="i"><use href="#i-loader" /></svg><code>ri-loader-4-line</code></li><li><svg class="i"><use href="#i-exchange" /></svg><code>ri-exchange-line</code></li><li><svg class="i"><use href="#i-google" /></svg><code>ri-google-fill</code></li></ul>
+      </div>
+      <div class="g-grid-2">
+        <div class="g-panel">
+          <h3>Regras</h3>
+          <ul class="g-rules">
+            <li>Use a variante <code>-line</code>. A <code>-fill</code> só para estado marcado (como favorito ativo) e logos de terceiros.</li>
+            <li>Tamanhos: 16 px dentro de textos pequenos e chips, 20 px em botões e campos, 24 px na navegação.</li>
+            <li>Cor por <code>currentColor</code>. Nunca pinte um ícone com HEX.</li>
+            <li>Ícone sozinho é botão com nome acessível; ícone ao lado de texto é decorativo (<code>aria-hidden</code>).</li>
+            <li>Mesmo significado, mesmo ícone em todo o produto: olho = visualizar, lápis = editar, lixeira = excluir.</li>
+          </ul>
+        </div>
+        <div class="g-panel">
+          <h3>Como usar</h3>
+<pre class="g-code">// React
+npm i @remixicon/react
+import { RiEyeLine, RiPencilLine, RiDeleteBinLine } from '@remixicon/react'
+&lt;RiEyeLine size={20} aria-hidden /&gt;
+
+// HTML (fonte de ícones)
+npm i remixicon
+import 'remixicon/fonts/remixicon.css'
+&lt;i class="ri-eye-line" aria-hidden="true"&gt;&lt;/i&gt;</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Elevação e movimento -->
+    <section id="movimento" class="g-section" aria-labelledby="t-mov">
+      <header>
+        <span class="g-eyebrow">Fundamentos</span>
+        <h2 id="t-mov">Elevação e movimento</h2>
+        <p class="g-lead">Quanto mais o elemento flutua sobre a página, maior a sombra. Movimento informa mudança de estado e respeita <code>prefers-reduced-motion</code>.</p>
+      </header>
+      <div class="g-grid-2">
+        <div class="g-panel">
+          <h3>Elevação</h3>
+          <div class="g-shapes">
+            <div class="g-shape"><div style="border-radius:8px;box-shadow:var(--nx-shadow-xs)"></div><code>-xs</code><small>campo</small></div>
+            <div class="g-shape"><div style="border-radius:12px;box-shadow:var(--nx-shadow-sm)"></div><code>-sm</code><small>cartão</small></div>
+            <div class="g-shape"><div style="border-radius:12px;box-shadow:var(--nx-shadow-md)"></div><code>-md</code><small>dropdown, filtros</small></div>
+            <div class="g-shape"><div style="border-radius:8px;box-shadow:var(--nx-shadow-lg)"></div><code>-lg</code><small>toast</small></div>
+            <div class="g-shape"><div style="border-radius:12px;box-shadow:var(--nx-shadow-overlay)"></div><code>-overlay</code><small>modal</small></div>
+          </div>
+        </div>
+        <div class="g-panel">
+          <h3>Movimento</h3>
+          <div class="g-table-wrap">
+            <table class="g-table">
+              <thead><tr><th>Uso</th><th>Token</th><th class="num">Duração</th></tr></thead>
+              <tbody>
+                <tr><td>Hover, foco, cor</td><td><code>--nx-duration-fast</code></td><td class="num">120 ms</td></tr>
+                <tr><td>Entrada de toast e menu</td><td><code>--nx-duration-enter</code></td><td class="num">200 ms</td></tr>
+                <tr><td>Saída</td><td><code>--nx-duration-exit</code></td><td class="num">150 ms</td></tr>
+                <tr><td>Modal</td><td><code>--nx-duration-modal</code></td><td class="num">250 ms</td></tr>
+                <tr><td>Permanência do toast</td><td><code>--nx-toast-duration</code></td><td class="num">7.000 ms</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Voz -->
+    <section id="voz" class="g-section" aria-labelledby="t-voz">
+      <header>
+        <span class="g-eyebrow">Fundamentos</span>
+        <h2 id="t-voz">Voz e números</h2>
+      </header>
+      <div class="g-grid-2">
+        <div class="g-panel">
+          <h3>Escrita</h3>
+          <ul class="g-rules">
+            <li>Botões em caixa alta, começando com verbo: <code>NOVA TRANSFERÊNCIA</code>, <code>FILTRAR</code>, <code>SALVAR</code>.</li>
+            <li>Demais textos em frase normal, só a primeira letra maiúscula.</li>
+            <li>Mensagens dizem o que houve e como resolver: "Informe o valor da transferência."</li>
+            <li>Sem exclamações e sem emoji nas mensagens do sistema.</li>
+          </ul>
+        </div>
+        <div class="g-panel">
+          <h3>Formatos pt-BR</h3>
+          <div class="g-table-wrap">
+            <table class="g-table">
+              <thead><tr><th>Dado</th><th class="num">Formato</th></tr></thead>
+              <tbody>
+                <tr><td>Moeda</td><td class="num">R$ 1.234,56 · US$ 1.234,56 · € 1.234,56</td></tr>
+                <tr><td>Zero monetário</td><td class="num">R$ 0,00</td></tr>
+                <tr><td>Valor ausente</td><td class="num">—</td></tr>
+                <tr><td>Data</td><td class="num">27/11/2026</td></tr>
+                <tr><td>Data e hora</td><td class="num">27/11/2026 14:30</td></tr>
+                <tr><td>Precisão monetária</td><td class="num">2 casas decimais</td></tr>
+                <tr><td>Decimal não monetário</td><td class="num">1.234.567,1234567891</td></tr>
+                <tr><td>Percentual</td><td class="num">12,3456%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="decimais" class="g-section" aria-labelledby="t-dec">
+      <div class="g-panel">
+        <h3 id="t-dec">Decimais que não são dinheiro</h3>
+        <p>Quantidade de cotas, cotação, taxa, fator, peso e percentual seguem o mesmo padrão: separador de milhar com ponto, decimal com vírgula e <b>até 10 casas decimais</b>. A quantidade de casas vem do domínio; zeros à direita só aparecem quando a precisão é fixa.</p>
+        <div class="g-grid-2">
+          <div class="g-table-wrap">
+            <table class="g-table">
+              <thead><tr><th>Dado</th><th class="num">Exibição</th></tr></thead>
+              <tbody>
+                <tr><td>Quantidade de cotas</td><td class="num">1.234.567,1234567891</td></tr>
+                <tr><td>Cotação (USD/BRL)</td><td class="num">5,4321</td></tr>
+                <tr><td>Taxa ao ano</td><td class="num">13,6500%</td></tr>
+                <tr><td>Fator de correção</td><td class="num">1,0004567812</td></tr>
+                <tr><td>Quantidade inteira</td><td class="num">12.400</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="nx-field">
+            <div class="nx-field__head"><label for="dec-try">Teste: digite um número</label><span class="nx-tip"><button type="button" class="nx-tip__btn" aria-label="Ajuda: Teste de decimal" aria-describedby="dec-try-tip"><svg class="i"><use href="#i-info" /></svg></button><span role="tooltip" id="dec-try-tip" class="nx-tip__bubble">Use vírgula para decimais. Ao sair do campo, o valor é formatado com até 10 casas.</span></span></div>
+            <input id="dec-try" class="nx-input nx-input--num" inputmode="decimal" value="98765,123456789012" data-decimal aria-describedby="dec-try-tip dec-try-msg" />
+            <p id="dec-try-msg" class="nx-field__message" hidden></p>
+<pre class="g-code">const formatarDecimal = (valor, casas = 10) =&gt;
+  new Intl.NumberFormat('pt-BR', {
+    maximumFractionDigits: casas, // até 10
+  }).format(valor)
+
+formatarDecimal(1234567.1234567891) // 1.234.567,1234567891</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Layout -->
+    <section id="layout" class="g-section" aria-labelledby="t-layout">
+      <header>
+        <span class="g-eyebrow">Telas</span>
+        <h2 id="t-layout">Layout padrão</h2>
+        <p class="g-lead">Todo sistema segue o mesmo esqueleto: menu lateral colapsável, cabeçalho com o usuário logado à direita e conteúdo com breadcrumb e título da página. Este guia usa o próprio layout: experimente recolher o menu pelo botão ☰ no cabeçalho, ao lado do menu.</p>
+      </header>
+      <div class="g-panel">
+        <div class="g-wire" aria-hidden="true">
+          <div class="g-wire__side"><b>1</b><span>Menu lateral</span><small>Cor do ambiente · logo e imagem de fundo opcionais</small></div>
+          <div class="g-wire__head"><b>2</b><span class="g-wire__burger">☰</span><span>Cabeçalho</span><small>Mesma cor do menu · usuário à direita</small><i class="g-wire__user">MC ▾</i></div>
+          <div class="g-wire__body">
+            <div class="g-wire__crumb"><b>3</b>Início / Movimentos / Transferências</div>
+            <div class="g-wire__title"><b>4</b>Transferências<i>+ NOVA TRANSFERÊNCIA</i></div>
+            <div class="g-wire__content"><b>5</b>Conteúdo</div>
+          </div>
+        </div>
+        <div class="g-options" role="group" aria-label="Opções do menu lateral">
+          <span class="g-label">Experimente as opções no menu deste guia</span>
+          <button type="button" class="g-option" role="switch" aria-checked="true" data-opt="menu-image"><span>Imagem de fundo no menu</span><span class="nx-switch" aria-hidden="true"></span></button>
+          <button type="button" class="g-option" role="switch" aria-checked="true" data-opt="brand-logo"><span>Logo Nexus no menu e no login</span><span class="nx-switch" aria-hidden="true"></span></button>
+        </div>
+      </div>
+      <div class="g-grid-2">
+        <div class="g-panel">
+          <h3>1 · Menu lateral</h3>
+          <ul class="g-rules">
+            <li>Cor sólida <code>--nx-menu</code> do ambiente (DEV #14392C, HML #342048, PRD #06253A), igual em todos os sistemas e nos dois temas.</li>
+            <li><b>Imagem de fundo opcional:</b> a textura <code>imagens/sidebar2.png</code> só aparece com <code>data-menu-image="on"</code> no <code>&lt;html&gt;</code>. Sem o atributo, fica só a cor sólida.</li>
+            <li><b>Logo opcional:</b> use o logo próprio do sistema (<code>data-brand-logo="own"</code>); se não houver, o logo Nexus é opcional (<code>"nexus"</code>). Sem logo (padrão), o topo mostra as iniciais e o nome do sistema.</li>
+            <li>Expandido: 256 px, ícone + texto, subitens abaixo do grupo. Recolhido: 72 px, só ícones, com nome no tooltip.</li>
+            <li>Recolher e expandir: botão hambúrguer (<code>ri-menu-line</code>) no início do cabeçalho, colado ao menu. A escolha fica salva.</li>
+            <li>Item ativo: fundo <code>--nx-menu-active</code>, faixa lateral branca e texto em negrito.</li>
+            <li>Abaixo de 900 px, o mesmo botão abre o menu como gaveta por cima do conteúdo.</li>
+          </ul>
+        </div>
+        <div class="g-panel">
+          <h3>2 · Cabeçalho</h3>
+          <ul class="g-rules">
+            <li>Altura de 64 px, fixo no topo, na mesma cor do menu lateral (<code>--nx-header</code> = <code>--nx-menu</code>).</li>
+            <li>À esquerda: nome do sistema e o selo do ambiente (DEV, HML ou PRD).</li>
+            <li>À direita: usuário logado com iniciais e nome. O menu dele tem nome e e-mail, a chave <b>Tema escuro</b> e <b>Sair</b>.</li>
+          </ul>
+          <h3>3, 4, 5 · Conteúdo</h3>
+          <ul class="g-rules">
+            <li>Toda página tem, no mínimo, breadcrumb e título (<code>--nx-heading-lg</code>).</li>
+            <li>Breadcrumb acima do título, do nível mais alto até a página atual (que não é link).</li>
+            <li>A ação principal da página fica à direita do título.</li>
+            <li>Fundo <code>--nx-canvas</code>, gutter de 24 px (16 px no celular), largura máxima de 1440 px.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Login -->
+    <section id="login" class="g-section" aria-labelledby="t-login">
+      <header>
+        <span class="g-eyebrow">Telas</span>
+        <h2 id="t-login">Tela de login</h2>
+        <p class="g-lead">Todo login é feito com a conta Google corporativa. A tela é dividida em duas: à esquerda o nome do sistema e o logo (opcional, como no menu); à direita o box de login.</p>
+      </header>
+      <div class="nx-login" role="region" aria-label="Exemplo de tela de login">
+        <div class="nx-login__brand">
+          <img class="nx-login__brandlogo" src="imagens/logo-white.png" alt="Nexus Investimentos" width="180" height="64" />
+          <div><span class="nx-login__system">Gestão de Carteiras</span><small>Sistemas Nexus</small></div>
+        </div>
+        <div class="nx-login__side">
+          <div class="nx-login__box">
+            <img class="nx-login__logo" src="imagens/logo.png" alt="" width="120" height="43" />
+            <h3>Entrar</h3>
+            <p>Use sua conta Google da Nexus (@nexus.com.br).</p>
+            <button type="button" class="nx-btn nx-btn--google" id="login-google"><svg class="i"><use href="#i-google" /></svg><span>Entrar com Google</span></button>
+            <p class="nx-login__msg" id="login-msg" role="status"></p>
+            <small>Problemas para entrar? Fale com o suporte de TI.</small>
+          </div>
+        </div>
+      </div>
+      <div class="g-panel">
+        <ul class="g-rules">
+          <li>Só login com Google (OAuth do Google Workspace). Não há usuário e senha próprios, cadastro nem "esqueci a senha".</li>
+          <li>Esquerda: fundo <code>--nx-menu</code> (com a textura só se o sistema ligou a imagem de fundo), logo branco opcional e o nome do sistema em destaque. Direita: fundo <code>--nx-canvas</code> com o box centralizado (cartão de 400 px).</li>
+          <li>O box tem o logo colorido (se o sistema usa logo), o título "Entrar", a orientação da conta e um único botão ENTRAR COM GOOGLE.</li>
+          <li>Durante o redirecionamento, o botão fica desabilitado com "ENTRANDO". Conta fora do domínio mostra o erro no box: "Use uma conta @nexus.com.br."</li>
+          <li>No celular, a marca vira uma faixa no topo e o box ocupa o resto da tela.</li>
+          <li>O lado da marca segue a cor do menu do ambiente; em DEV e HML, o selo do ambiente aparece no canto do box.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Mensagens: decisão -->
+    <section id="mensagens" class="g-section" aria-labelledby="t-msg">
+      <header>
+        <span class="g-eyebrow">Mensagens do sistema</span>
+        <h2 id="t-msg">Toast ou mensagem no formulário</h2>
+        <p class="g-lead">O sistema tem só dois padrões de mensagem. A escolha depende do escopo: o resultado de uma ação inteira ou um problema num campo específico.</p>
+      </header>
+      <div class="g-choose">
+        <div>
+          <h3><svg class="i"><use href="#i-bell" /></svg>Toast, 7 segundos</h3>
+          <p>Resultado geral de uma ação.</p>
+          <ul><li>Salvou, excluiu, importou, exportou</li><li>Falha de servidor ou de rede</li><li>Aparece no canto superior direito e fecha sozinho</li></ul>
+        </div>
+        <div>
+          <h3><svg class="i"><use href="#i-form" /></svg>Mensagem no formulário</h3>
+          <p>Problema de preenchimento de um campo.</p>
+          <ul><li>Campo obrigatório vazio, formato inválido, regra de negócio</li><li>Borda vermelha e texto logo abaixo do campo</li><li>Fica até o valor ficar válido</li></ul>
+        </div>
+      </div>
+      <div class="g-callout"><p>Não use Toast para validar campo, nem mensagem de campo para informar o resultado de uma operação. Em um modal, os erros ficam nos campos; o Toast de sucesso aparece depois que o modal fecha.</p></div>
+    </section>
+
+    <!-- Toast -->
+    <section id="toast" class="g-section" aria-labelledby="t-toast">
+      <header>
+        <span class="g-eyebrow">Mensagens do sistema</span>
+        <h2 id="t-toast">Toast</h2>
+        <p class="g-lead">Mensagem breve com o resultado geral de uma ação. Aparece no canto superior direito, a 16 px das bordas (12 px no celular), e fecha sozinha após 7 segundos.</p>
+      </header>
+      <div class="g-panel">
+        <h3>Teste ao vivo</h3>
+        <p>Clique para disparar. A barra embaixo mostra os 7 segundos; ela pausa com o mouse em cima ou com foco no toast.</p>
+        <div class="g-demo">
+          <button type="button" class="nx-btn nx-btn--secondary" data-toast="success">Sucesso</button>
+          <button type="button" class="nx-btn nx-btn--secondary" data-toast="danger">Erro</button>
+          <button type="button" class="nx-btn nx-btn--secondary" data-toast="warning">Atenção</button>
+          <button type="button" class="nx-btn nx-btn--secondary" data-toast="info">Informação</button>
+        </div>
+      </div>
+      <div class="g-grid-2">
+        <div class="g-panel">
+          <h3>Variantes</h3>
+          <div class="g-demo g-demo--col">
+            <div class="nx-toast nx-toast--success nx-toast--static"><svg class="i"><use href="#i-check" /></svg><p><b>Concluído.</b> Transferência salva com sucesso.</p><button class="nx-toast__close" type="button" aria-label="Fechar mensagem"><svg class="i"><use href="#i-close" /></svg></button><span class="nx-toast__timer"></span></div>
+            <div class="nx-toast nx-toast--danger nx-toast--static"><svg class="i"><use href="#i-error" /></svg><p><b>Erro.</b> Não foi possível salvar a transferência. Tente novamente.</p><button class="nx-toast__close" type="button" aria-label="Fechar mensagem"><svg class="i"><use href="#i-close" /></svg></button><span class="nx-toast__timer"></span></div>
+            <div class="nx-toast nx-toast--warning nx-toast--static"><svg class="i"><use href="#i-warn" /></svg><p><b>Ação necessária.</b> Revise os dados antes de continuar.</p><button class="nx-toast__close" type="button" aria-label="Fechar mensagem"><svg class="i"><use href="#i-close" /></svg></button><span class="nx-toast__timer"></span></div>
+            <div class="nx-toast nx-toast--static"><svg class="i"><use href="#i-info" /></svg><p><b>Informação.</b> A importação continua em segundo plano.</p><button class="nx-toast__close" type="button" aria-label="Fechar mensagem"><svg class="i"><use href="#i-close" /></svg></button><span class="nx-toast__timer"></span></div>
+          </div>
+        </div>
+        <div class="g-panel">
+          <h3>Regras</h3>
+          <ul class="g-rules">
+            <li>Fecha sozinho após <b>7 segundos</b> (<code>--nx-toast-duration</code>). Sempre tem botão de fechar com o nome "Fechar mensagem".</li>
+            <li>O tempo pausa com o mouse sobre o toast ou com foco nele.</li>
+            <li>O texto começa com o estado: "Concluído.", "Erro.", "Ação necessária.", "Informação."</li>
+            <li>Ícone, texto e cor juntos. A cor reforça, não substitui.</li>
+            <li>Empilha de cima para baixo, no máximo 3 visíveis. O mais novo fica em cima.</li>
+            <li>Largura de 360 px no desktop. No celular, a largura da tela menos 12 px de cada lado.</li>
+            <li>Erro usa <code>role="alert"</code>; os demais, <code>role="status"</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Campo com erro -->
+    <section id="campo-erro" class="g-section" aria-labelledby="t-erro">
+      <header>
+        <span class="g-eyebrow">Mensagens do sistema</span>
+        <h2 id="t-erro">Mensagem no formulário: campo com erro</h2>
+        <p class="g-lead">Quando um campo está inválido, a borda fica vermelha e uma mensagem aparece logo abaixo dele, dizendo como resolver.</p>
+      </header>
+      <div class="g-panel">
+        <div class="g-anatomy">
+          <div class="g-demo g-demo--col" style="background:var(--nx-surface)">
+            <div class="nx-field nx-field--error">
+              <label for="ex-valor">Valor da transferência <span class="req" aria-hidden="true">*</span></label>
+              <div class="nx-input-group"><span>R$</span><input id="ex-valor" class="nx-input" inputmode="decimal" placeholder="0,00" aria-invalid="true" aria-describedby="ex-valor-msg" required /></div>
+              <p id="ex-valor-msg" class="nx-field__message"><svg class="i"><use href="#i-error" /></svg>Informe o valor da transferência.</p>
             </div>
-            <button type="button" class="button quiet icon-button" data-close aria-label="Fechar formulário">
-              <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
-            </button>
-          </header>
-          <div class="dialog-body" role="region" aria-label="Campos da transferência" tabindex="0">
-            <ol class="stepper" aria-label="Etapas da transferência">
-              <li><b aria-hidden="true">1</b><span>Operação e origem</span></li>
-              <li><b aria-hidden="true">2</b><span>Destino e detalhes</span></li>
-              <li><b aria-hidden="true">3</b><span>Revisão da operação</span></li>
+          </div>
+          <ol>
+            <li><b>Rótulo</b> visível, com <code>*</code> quando obrigatório. Continua na cor de texto.</li>
+            <li><b>Borda vermelha</b> de 1 px (<code>--nx-field-border-error</code> = <code>#A61E35</code>). No foco, continua vermelha e o anel aparece por fora.</li>
+            <li><b>Mensagem abaixo do campo</b>, a 4 px, em 12/16 na cor <code>--nx-danger</code>, com ícone de 16 px. Substitui o texto de ajuda enquanto o erro existir.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="g-panel">
+        <h3>Teste ao vivo</h3>
+        <p>Clique em SALVAR com os campos vazios, ou saia de um campo sem preencher. O erro some assim que o valor fica válido. Ao salvar sem erros, o resultado aparece em Toast.</p>
+        <form class="nx-form" id="demo-form" novalidate>
+          <div class="nx-field" data-rule="required" data-msg="Selecione a conta de origem.">
+            <label for="f-conta">Conta bancária de origem <span class="req" aria-hidden="true">*</span></label>
+            <select id="f-conta" class="nx-input" required aria-describedby="f-conta-msg">
+              <option value="">Selecione</option>
+              <option>Operacional BRL</option>
+              <option>Tesouraria USD</option>
+              <option>Custódia BRL</option>
+            </select>
+            <p id="f-conta-msg" class="nx-field__message" hidden></p>
+          </div>
+          <div class="nx-field" data-rule="date" data-msg="Informe a data da transferência.">
+            <div class="nx-field__head"><label for="f-data">Data <span class="req" aria-hidden="true">*</span></label><span class="nx-tip"><button type="button" class="nx-tip__btn" aria-label="Ajuda: Data" aria-describedby="f-data-tip"><svg class="i"><use href="#i-info" /></svg></button><span role="tooltip" id="f-data-tip" class="nx-tip__bubble">Igual ou posterior a hoje.</span></span></div>
+            <input id="f-data" class="nx-input" type="date" required aria-describedby="f-data-tip f-data-msg" />
+            <p id="f-data-msg" class="nx-field__message" hidden></p>
+          </div>
+          <div class="nx-field" data-rule="money" data-msg="Informe o valor da transferência.">
+            <label for="f-valor">Valor <span class="req" aria-hidden="true">*</span></label>
+            <div class="nx-input-group"><span aria-hidden="true">R$</span><input id="f-valor" class="nx-input" inputmode="decimal" placeholder="0,00" required aria-label="Valor em reais" aria-describedby="f-valor-msg" /></div>
+            <p id="f-valor-msg" class="nx-field__message" hidden></p>
+          </div>
+          <div class="nx-field" data-rule="email" data-msg="Informe o e-mail do responsável.">
+            <label for="f-email">E-mail do responsável <span class="req" aria-hidden="true">*</span></label>
+            <input id="f-email" class="nx-input" type="email" placeholder="nome@nexus.com.br" required aria-describedby="f-email-msg" />
+            <p id="f-email-msg" class="nx-field__message" hidden></p>
+          </div>
+          <div class="nx-field full">
+            <div class="nx-field__head"><label for="f-obs">Observações</label><span class="nx-tip"><button type="button" class="nx-tip__btn" aria-label="Ajuda: Observações" aria-describedby="f-obs-tip"><svg class="i"><use href="#i-info" /></svg></button><span role="tooltip" id="f-obs-tip" class="nx-tip__bubble">Opcional. Até 200 caracteres.</span></span></div>
+            <input id="f-obs" class="nx-input" maxlength="200" aria-describedby="f-obs-tip" />
+          </div>
+          <div class="nx-form__actions">
+            <button type="reset" class="nx-btn nx-btn--text">Cancelar</button>
+            <button type="submit" class="nx-btn nx-btn--primary">Salvar</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="g-grid-2">
+        <div class="g-panel">
+          <h3>Regras</h3>
+          <ul class="g-rules">
+            <li>Valide ao sair do campo e ao enviar, nunca a cada tecla.</li>
+            <li>Ao enviar com erros, mova o foco para o primeiro campo inválido.</li>
+            <li>Com mais de três erros, mostre também um resumo no topo do formulário.</li>
+            <li>Preserve o que foi digitado ao mostrar o erro e ao voltar de etapa.</li>
+            <li>A borda vermelha sozinha não basta: sempre há texto.</li>
+          </ul>
+        </div>
+        <div class="g-panel">
+          <h3>Código</h3>
+<pre class="g-code">&lt;div class="nx-field nx-field--error"&gt;
+  &lt;label for="valor"&gt;Valor *&lt;/label&gt;
+  &lt;input id="valor" aria-invalid="true"
+    aria-describedby="valor-msg" required /&gt;
+  &lt;p id="valor-msg" class="nx-field__message"&gt;
+    Informe o valor da transferência.
+  &lt;/p&gt;
+&lt;/div&gt;
+
+&lt;!-- MUI --&gt;
+&lt;TextField error
+  helperText="Informe o valor da transferência." /&gt;</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Botões -->
+    <section id="botoes" class="g-section" aria-labelledby="t-btn">
+      <header>
+        <span class="g-eyebrow">Componentes</span>
+        <h2 id="t-btn">Botões</h2>
+        <p class="g-lead">Dispara uma ação. A variante diz o quanto ela importa. Uma ação principal por região.</p>
+      </header>
+      <div class="g-panel">
+        <div class="g-demo">
+          <button type="button" class="nx-btn nx-btn--primary"><svg class="i"><use href="#i-plus" /></svg>Nova transferência</button>
+          <button type="button" class="nx-btn nx-btn--secondary"><svg class="i"><use href="#i-filter" /></svg>Filtros<svg class="i"><use href="#i-down" /></svg></button>
+          <button type="button" class="nx-btn nx-btn--text">Cancelar</button>
+          <button type="button" class="nx-btn nx-btn--danger">Excluir</button>
+          <button type="button" class="nx-btn nx-btn--primary" aria-busy="true" disabled><svg class="i nx-spin"><use href="#i-loader" /></svg>Salvando</button>
+          <button type="button" class="nx-btn nx-btn--icon" aria-label="Visualizar transferência de 27/11/2026"><svg class="i"><use href="#i-eye" /></svg></button>
+          <button type="button" class="nx-btn nx-btn--icon" aria-label="Editar transferência de 27/11/2026"><svg class="i"><use href="#i-edit" /></svg></button>
+          <button type="button" class="nx-btn nx-btn--icon is-danger" aria-label="Excluir transferência de 27/11/2026"><svg class="i"><use href="#i-trash" /></svg></button>
+        </div>
+        <div class="g-table-wrap">
+          <table class="g-table">
+            <thead><tr><th>Variante</th><th>Uso</th></tr></thead>
+            <tbody>
+              <tr><td>Primário</td><td>A ação principal da região. Fundo <code>--nx-brand</code>.</td></tr>
+              <tr><td>Secundário</td><td>Ações de apoio, como FILTROS e EXPORTAR. Borda <code>--nx-control-border</code>.</td></tr>
+              <tr><td>Texto</td><td>Cancelar, voltar, ações de baixa ênfase.</td></tr>
+              <tr><td>Perigo</td><td>Só na confirmação de exclusão.</td></tr>
+              <tr><td>Ícone</td><td>Visualizar, editar e excluir em tabelas, nessa ordem, sempre com nome acessível que identifica o registro.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="g-rules">
+          <li>Texto em caixa alta. Ícone Remix de 20 px à esquerda, quando ajuda.</li>
+          <li>Durante o envio, troque o texto pelo gerúndio (SALVAR → SALVANDO), mostre o ícone girando, desabilite e marque <code>aria-busy</code>.</li>
+        </ul>
+      </div>
+      <div class="g-panel">
+        <h3>Botões no celular: mantenha o verbo</h3>
+        <p>Em telas estreitas o texto do botão às vezes não cabe. Quando precisar encurtar, corte o complemento e deixe o verbo, porque é o verbo que diz o que acontece ao tocar. Não troque o texto só por um ícone na ação principal.</p>
+        <div class="g-verb">
+          <div><span class="g-label">Desktop</span><button type="button" class="nx-btn nx-btn--primary" tabindex="-1">Exportar relatório</button></div>
+          <div class="is-do"><span class="g-label"><svg class="i"><use href="#i-check" /></svg>Celular: faça</span><button type="button" class="nx-btn nx-btn--primary" tabindex="-1">Exportar</button><small>O verbo continua: a pessoa sabe que vai exportar.</small></div>
+          <div class="is-dont"><span class="g-label"><svg class="i"><use href="#i-error" /></svg>Celular: evite</span><button type="button" class="nx-btn nx-btn--primary" tabindex="-1">Relatório</button><small>Sem o verbo, não diz se abre, baixa ou exclui.</small></div>
+          <div class="is-dont"><span class="g-label"><svg class="i"><use href="#i-error" /></svg>Celular: evite</span><button type="button" class="nx-btn nx-btn--primary nx-btn--square" tabindex="-1" aria-label="Exportar relatório"><svg class="i"><use href="#i-form" /></svg></button><small>Só ícone na ação principal é ambíguo.</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Campos -->
+    <section id="campos" class="g-section" aria-labelledby="t-campos">
+      <header>
+        <span class="g-eyebrow">Componentes</span>
+        <h2 id="t-campos">Campos</h2>
+        <p class="g-lead">Rótulo sempre visível e campo de 40 px com texto digitado em 16 px. Explicações ficam no tooltip do ícone de informação; abaixo do campo fica só a mensagem de erro.</p>
+      </header>
+      <div class="g-panel">
+        <h3>Texto e números</h3>
+        <div class="g-grid-3">
+          <div class="nx-field"><div class="nx-field__head"><label for="s-1">Padrão</label><span class="nx-tip"><button type="button" class="nx-tip__btn" aria-label="Ajuda: Padrão" aria-describedby="s-1-tip"><svg class="i"><use href="#i-info" /></svg></button><span role="tooltip" id="s-1-tip" class="nx-tip__bubble">Nome da conta como aparece no extrato.</span></span></div><input id="s-1" class="nx-input" placeholder="Operacional BRL" aria-describedby="s-1-tip" /></div>
+          <div class="nx-field"><label for="s-2">Preenchido</label><input id="s-2" class="nx-input" value="Tesouraria USD" /></div>
+          <div class="nx-field nx-field--error"><label for="s-3">Com erro</label><input id="s-3" class="nx-input" value="Tesouraria" aria-invalid="true" aria-describedby="s-3-msg" /><p id="s-3-msg" class="nx-field__message"><svg class="i"><use href="#i-error" /></svg>Conta não encontrada. Confira o nome.</p></div>
+          <div class="nx-field"><label for="s-4">Monetário</label><div class="nx-input-group"><span aria-hidden="true">US$</span><input id="s-4" class="nx-input" value="12.400,00" aria-label="Monetário em dólares" /></div></div>
+          <div class="nx-field"><div class="nx-field__head"><label for="s-dec">Decimal (não monetário)</label><span class="nx-tip"><button type="button" class="nx-tip__btn" aria-label="Ajuda: Decimal" aria-describedby="s-dec-tip"><svg class="i"><use href="#i-info" /></svg></button><span role="tooltip" id="s-dec-tip" class="nx-tip__bubble">Separador de milhar e até 10 casas decimais. Formata ao sair do campo.</span></span></div><input id="s-dec" class="nx-input nx-input--num" inputmode="decimal" value="1.234.567,1234567891" data-decimal aria-describedby="s-dec-tip s-dec-msg" /><p id="s-dec-msg" class="nx-field__message" hidden></p></div>
+          <div class="nx-field"><label for="s-6">Desabilitado</label><input id="s-6" class="nx-input" value="Custódia BRL" disabled /></div>
+        </div>
+      </div>
+      <div class="g-panel">
+        <h3>Data e hora</h3>
+        <div class="g-grid-3">
+          <div class="nx-field"><label for="d-1">Data</label><input id="d-1" class="nx-input" type="date" value="2026-11-27" /></div>
+          <div class="nx-field"><label for="d-2">Hora</label><input id="d-2" class="nx-input" type="time" value="14:30" /></div>
+          <div class="nx-field"><div class="nx-field__head"><label for="d-3">Data e hora</label><span class="nx-tip"><button type="button" class="nx-tip__btn" aria-label="Ajuda: Data e hora" aria-describedby="d-3-tip"><svg class="i"><use href="#i-info" /></svg></button><span role="tooltip" id="d-3-tip" class="nx-tip__bubble">Horário de Brasília (UTC−3).</span></span></div><input id="d-3" class="nx-input" type="datetime-local" value="2026-11-27T14:30" aria-describedby="d-3-tip" /></div>
+          <div class="nx-field">
+            <span class="nx-field__label" id="d-4-label">Período (data)</span>
+            <div class="nx-range" role="group" aria-labelledby="d-4-label"><input class="nx-input" type="date" value="2026-11-01" aria-label="Data inicial" /><span aria-hidden="true">até</span><input class="nx-input" type="date" value="2026-11-30" aria-label="Data final" /></div>
+          </div>
+          <div class="nx-field">
+            <span class="nx-field__label" id="d-5-label">Período (data e hora)</span>
+            <div class="nx-range nx-range--stack" role="group" aria-labelledby="d-5-label"><input class="nx-input" type="datetime-local" value="2026-11-27T09:00" aria-label="Início" /><span aria-hidden="true">até</span><input class="nx-input" type="datetime-local" value="2026-11-27T18:00" aria-label="Fim" /></div>
+          </div>
+          <div class="nx-field nx-field--error"><label for="d-6">Hora com erro</label><input id="d-6" class="nx-input" type="time" value="23:30" aria-invalid="true" aria-describedby="d-6-msg" /><p id="d-6-msg" class="nx-field__message"><svg class="i"><use href="#i-error" /></svg>Informe um horário entre 09:00 e 18:00.</p></div>
+        </div>
+        <div class="g-table-wrap">
+          <table class="g-table">
+            <thead><tr><th>Tipo</th><th>Exibição</th><th>Valor enviado à API</th><th>Uso</th></tr></thead>
+            <tbody>
+              <tr><td>Data</td><td>27/11/2026</td><td><code>2026-11-27</code></td><td>Data de operação, vencimento</td></tr>
+              <tr><td>Hora</td><td>14:30</td><td><code>14:30:00</code></td><td>Horário de corte, agendamento</td></tr>
+              <tr><td>Data e hora</td><td>27/11/2026 14:30</td><td><code>2026-11-27T14:30:00-03:00</code></td><td>Registro de evento, auditoria</td></tr>
+              <tr><td>Período</td><td>01/11/2026 até 30/11/2026</td><td>dois campos ISO</td><td>Filtros e relatórios</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="g-rules">
+          <li>Hora sempre em 24 h (<code>HH:mm</code>). Segundos só quando o domínio exigir (<code>HH:mm:ss</code>).</li>
+          <li>Use o seletor nativo do navegador (<code>type="date"</code>, <code>"time"</code>, <code>"datetime-local"</code>) ou, em MUI, <code>DatePicker</code>, <code>TimePicker</code> e <code>DateTimePicker</code> com <code>adapterLocale="pt-br"</code>.</li>
+          <li>Em períodos, a data final não pode ser anterior à inicial. O erro aparece abaixo do grupo.</li>
+          <li>Guarde e envie em ISO 8601 com fuso; mostre sempre em pt-BR, no horário de Brasília, salvo regra do domínio.</li>
+        </ul>
+      </div>
+      <div class="g-grid-2">
+        <div class="g-panel">
+          <h3>Tooltip de ajuda</h3>
+          <div class="g-demo" style="background:var(--nx-surface)">
+            <div class="nx-field" style="width:100%">
+              <div class="nx-field__head"><label for="t-1">Controle gerencial</label><span class="nx-tip"><button type="button" class="nx-tip__btn" aria-label="Ajuda: Controle gerencial" aria-describedby="t-1-tip"><svg class="i"><use href="#i-info" /></svg></button><span role="tooltip" id="t-1-tip" class="nx-tip__bubble">Agrupa movimentações para relatórios internos. Não altera o extrato bancário.</span></span></div>
+              <input id="t-1" class="nx-input" value="Caixa operacional" aria-describedby="t-1-tip" />
+            </div>
+          </div>
+          <ul class="g-rules">
+            <li>Todo texto que explica um campo fica num tooltip, aberto ao passar o mouse ou focar o ícone de informação ao lado do rótulo.</li>
+            <li>Abaixo do campo fica só a mensagem de erro.</li>
+            <li>Tooltip com até 2 linhas (cerca de 120 caracteres), fundo <code>--nx-tooltip-bg</code>. Fecha com Esc.</li>
+            <li>O ícone é um botão com nome "Ajuda: rótulo do campo", e o campo aponta para o tooltip com <code>aria-describedby</code>.</li>
+            <li>Em MUI: <code>Tooltip</code> com <code>InfoOutlined</code> trocado por <code>RiInformationLine</code>.</li>
+          </ul>
+        </div>
+        <div class="g-panel">
+          <h3>Regras gerais</h3>
+          <ul class="g-rules">
+            <li>Placeholder é exemplo de formato, não instrução.</li>
+            <li>Campo monetário mostra o símbolo junto ao campo e identifica a moeda no rótulo acessível.</li>
+            <li>Decimal não monetário: separador de milhar e até 10 casas (ver <a href="#voz">Voz e números</a>). Alinhado à direita.</li>
+            <li>Hover escurece a borda; foco mostra o anel na cor do ambiente.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dropdowns -->
+    <section id="dropdowns" class="g-section" aria-labelledby="t-dd">
+      <header>
+        <span class="g-eyebrow">Componentes</span>
+        <h2 id="t-dd">Dropdowns com filtro</h2>
+        <p class="g-lead">Seleção única e multisseleção usam o mesmo componente. Os dois têm filtro interno: ao abrir, o foco vai para a busca e a lista filtra enquanto se digita.</p>
+      </header>
+      <div class="g-panel">
+        <h3>Teste ao vivo</h3>
+        <div class="g-grid-2">
+          <div class="nx-field">
+            <div class="nx-field__head"><span class="nx-field__label" id="dd1-label">Moeda</span><span class="nx-tip"><button type="button" class="nx-tip__btn" aria-label="Ajuda: Moeda" aria-describedby="dd1-tip"><svg class="i"><use href="#i-info" /></svg></button><span role="tooltip" id="dd1-tip" class="nx-tip__bubble">Seleção única. Escolher uma opção fecha a lista.</span></span></div>
+            <div class="nx-select" id="dd1" data-labelledby="dd1-label" data-describedby="dd1-tip" data-options='[["BRL", "Real brasileiro · R$"], ["USD", "Dólar americano · US$"], ["EUR", "Euro · €"], ["GBP", "Libra esterlina · £"], ["CHF", "Franco suíço · CHF"], ["JPY", "Iene japonês · ¥"], ["CAD", "Dólar canadense · C$"], ["ARS", "Peso argentino · ARS"]]' data-value='["BRL"]'></div>
+          </div>
+          <div class="nx-field">
+            <div class="nx-field__head"><span class="nx-field__label" id="dd2-label">Contas bancárias</span><span class="nx-tip"><button type="button" class="nx-tip__btn" aria-label="Ajuda: Contas bancárias" aria-describedby="dd2-tip"><svg class="i"><use href="#i-info" /></svg></button><span role="tooltip" id="dd2-tip" class="nx-tip__bubble">Multisseleção. A lista fica aberta para marcar várias.</span></span></div>
+            <div class="nx-select" id="dd2" data-multiple data-labelledby="dd2-label" data-describedby="dd2-tip" data-options='[["Operacional BRL", "Itaú · Ag 0001 · CC 12345-6"], ["Custódia BRL", "Bradesco · Ag 0420 · CC 88812-0"], ["Reserva BRL", "Santander · Ag 1010 · CC 40001-3"], ["Garantias BRL", "BTG · Ag 0050 · CC 77300-1"], ["Investimentos BRL", "XP · Ag 0001 · CC 55120-9"], ["Tesouraria USD", "JP Morgan · Nova York"], ["Tesouraria EUR", "Deutsche Bank · Frankfurt"], ["Câmbio USD/BRL", "Itaú BBA · Mesa de câmbio"]]' data-value='["Operacional BRL","Custódia BRL"]'></div>
+          </div>
+          <div class="nx-field nx-field--error">
+            <span class="nx-field__label" id="dd3-label">Conta de destino <span class="req" aria-hidden="true">*</span></span>
+            <div class="nx-select" id="dd3" data-labelledby="dd3-label" data-describedby="dd3-msg" data-invalid data-options='[["Operacional BRL", "Itaú · Ag 0001 · CC 12345-6"], ["Custódia BRL", "Bradesco · Ag 0420 · CC 88812-0"], ["Reserva BRL", "Santander · Ag 1010 · CC 40001-3"], ["Garantias BRL", "BTG · Ag 0050 · CC 77300-1"], ["Investimentos BRL", "XP · Ag 0001 · CC 55120-9"], ["Tesouraria USD", "JP Morgan · Nova York"], ["Tesouraria EUR", "Deutsche Bank · Frankfurt"], ["Câmbio USD/BRL", "Itaú BBA · Mesa de câmbio"]]'></div>
+            <p id="dd3-msg" class="nx-field__message"><svg class="i"><use href="#i-error" /></svg>Selecione a conta de destino.</p>
+          </div>
+          <div class="nx-field">
+            <span class="nx-field__label" id="dd4-label">Contas bancárias (desabilitado)</span>
+            <div class="nx-select" id="dd4" data-multiple data-disabled data-labelledby="dd4-label" data-options='[["Operacional BRL", "Itaú · Ag 0001 · CC 12345-6"], ["Custódia BRL", "Bradesco · Ag 0420 · CC 88812-0"], ["Reserva BRL", "Santander · Ag 1010 · CC 40001-3"], ["Garantias BRL", "BTG · Ag 0050 · CC 77300-1"], ["Investimentos BRL", "XP · Ag 0001 · CC 55120-9"], ["Tesouraria USD", "JP Morgan · Nova York"], ["Tesouraria EUR", "Deutsche Bank · Frankfurt"], ["Câmbio USD/BRL", "Itaú BBA · Mesa de câmbio"]]' data-value='["Reserva BRL"]'></div>
+          </div>
+        </div>
+      </div>
+      <div class="g-grid-2">
+        <div class="g-panel">
+          <h3>Anatomia</h3>
+          <ol class="g-rules">
+            <li><b>Gatilho</b> com a aparência de campo (40 px). Mostra o valor, ou "Selecione" quando vazio.</li>
+            <li><b>Filtro interno</b> no topo da lista, com ícone de busca. Ignora maiúsculas e acentos e destaca o trecho encontrado.</li>
+            <li><b>Lista</b> com até 6 opções visíveis (240 px) e rolagem. Cada opção pode ter uma linha auxiliar.</li>
+            <li><b>Multisseleção</b>: caixas de marcação, contador no gatilho ("Operacional BRL" + "+1") e rodapé com a quantidade e LIMPAR.</li>
+            <li><b>Sem resultado</b>: "Nenhuma opção para “texto”."</li>
+          </ol>
+        </div>
+        <div class="g-panel">
+          <h3>Regras e teclado</h3>
+          <ul class="g-rules">
+            <li>Seleção única fecha ao escolher. Multisseleção fica aberta até Esc, Tab ou clique fora.</li>
+            <li>Setas para cima e para baixo percorrem as opções filtradas; Enter seleciona ou marca; Esc fecha e devolve o foco ao gatilho.</li>
+            <li>Erro segue o padrão do formulário: borda vermelha no gatilho e mensagem abaixo.</li>
+            <li>Use em filtros (seleção única e multisseleção) e em formulários e modais. Para 2 a 4 opções fixas, prefira rádio.</li>
+            <li>Em MUI: <code>Autocomplete</code> com <code>multiple</code> e <code>disableCloseOnSelect</code> para multisseleção.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Badges e cards -->
+    <section id="badges" class="g-section" aria-labelledby="t-badge">
+      <header>
+        <span class="g-eyebrow">Componentes</span>
+        <h2 id="t-badge">Badges e cards</h2>
+      </header>
+      <div class="g-panel">
+        <h3>Badge de estado</h3>
+        <div class="g-demo">
+          <span class="nx-badge nx-badge--success">Concluído</span>
+          <span class="nx-badge nx-badge--warning">Ação necessária</span>
+          <span class="nx-badge nx-badge--danger">Erro</span>
+          <span class="nx-badge nx-badge--info">Informação</span>
+          <span class="nx-badge nx-badge--neutral">Neutro</span>
+        </div>
+      </div>
+      <div class="g-panel">
+        <h3>Card</h3>
+        <div class="g-demo">
+          <article class="nx-card">
+            <div class="nx-card__head"><div><h4>Operacional BRL</h4><p>Atualizado em 01/12/2026</p></div><span class="nx-badge nx-badge--success">Concluído</span></div>
+            <div class="nx-card__body"><span class="nx-field__help">Saldo disponível</span><span class="nx-card__value">R$ 1.248.750,00</span></div>
+            <div class="nx-card__foot"><button type="button" class="nx-btn nx-btn--text">Ver extrato</button></div>
+          </article>
+          <article class="nx-card">
+            <div class="nx-card__head"><div><h4>Tesouraria USD</h4><p>Atualizado em 01/12/2026</p></div><span class="nx-badge nx-badge--warning">Ação necessária</span></div>
+            <div class="nx-card__body"><span class="nx-field__help">Saldo disponível</span><span class="nx-card__value">US$ 312.400,00</span></div>
+            <div class="nx-card__foot"><button type="button" class="nx-btn nx-btn--text">Ver extrato</button></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabela -->
+    <section id="tabela" class="g-section" aria-labelledby="t-tab">
+      <header>
+        <span class="g-eyebrow">Componentes</span>
+        <h2 id="t-tab">Tabela e paginação</h2>
+        <p class="g-lead">O título do grid é omitido. Valores à direita, com moeda em cada célula. Ações com os ícones de visualizar, editar e excluir.</p>
+      </header>
+      <div class="nx-table-wrap">
+        <table class="nx-table">
+          <thead><tr>
+            <th aria-sort="descending"><span class="sort">Data<svg class="i"><use href="#i-sort" /></svg></span></th>
+            <th>Tipo</th><th>Origem → destino</th><th class="num">Valor de saída</th><th>Estado</th><th class="actions">Ações</th>
+          </tr></thead>
+          <tbody>
+            <tr><td>27/11/2026</td><td>Entre contas</td><td>Operacional BRL → Custódia BRL</td><td class="num">R$ 48.750,00</td><td><span class="nx-badge nx-badge--success">Concluído</span></td><td class="actions"><button class="nx-btn nx-btn--icon" type="button" aria-label="Visualizar transferência de 27/11/2026"><svg class="i"><use href="#i-eye" /></svg></button><button class="nx-btn nx-btn--icon" type="button" aria-label="Editar transferência de 27/11/2026"><svg class="i"><use href="#i-edit" /></svg></button><button class="nx-btn nx-btn--icon is-danger" type="button" aria-label="Excluir transferência de 27/11/2026"><svg class="i"><use href="#i-trash" /></svg></button></td></tr>
+            <tr><td>26/11/2026</td><td>Câmbio</td><td>Tesouraria USD → Operacional BRL</td><td class="num">US$ 12.400,00</td><td><span class="nx-badge nx-badge--warning">Ação necessária</span></td><td class="actions"><button class="nx-btn nx-btn--icon" type="button" aria-label="Visualizar transferência de 26/11/2026"><svg class="i"><use href="#i-eye" /></svg></button><button class="nx-btn nx-btn--icon" type="button" aria-label="Editar transferência de 26/11/2026"><svg class="i"><use href="#i-edit" /></svg></button><button class="nx-btn nx-btn--icon is-danger" type="button" aria-label="Excluir transferência de 26/11/2026"><svg class="i"><use href="#i-trash" /></svg></button></td></tr>
+            <tr><td>25/11/2026</td><td>Entre contas</td><td>Custódia BRL → Reserva BRL</td><td class="num">R$ 95.000,00</td><td><span class="nx-badge nx-badge--info">Informação</span></td><td class="actions"><button class="nx-btn nx-btn--icon" type="button" aria-label="Visualizar transferência de 25/11/2026"><svg class="i"><use href="#i-eye" /></svg></button><button class="nx-btn nx-btn--icon" type="button" aria-label="Editar transferência de 25/11/2026"><svg class="i"><use href="#i-edit" /></svg></button><button class="nx-btn nx-btn--icon is-danger" type="button" aria-label="Excluir transferência de 25/11/2026"><svg class="i"><use href="#i-trash" /></svg></button></td></tr>
+            <tr><td>24/11/2026</td><td>Entre contas</td><td>Operacional BRL → Reserva BRL</td><td class="num">R$ 0,00</td><td><span class="nx-badge nx-badge--danger">Erro</span></td><td class="actions"><button class="nx-btn nx-btn--icon" type="button" aria-label="Visualizar transferência de 24/11/2026"><svg class="i"><use href="#i-eye" /></svg></button><button class="nx-btn nx-btn--icon" type="button" aria-label="Editar transferência de 24/11/2026"><svg class="i"><use href="#i-edit" /></svg></button><button class="nx-btn nx-btn--icon is-danger" type="button" aria-label="Excluir transferência de 24/11/2026"><svg class="i"><use href="#i-trash" /></svg></button></td></tr>
+            <tr><td>23/11/2026</td><td>Câmbio</td><td>Tesouraria EUR → Operacional BRL</td><td class="num">€ 6.840,00</td><td><span class="nx-badge nx-badge--neutral">Neutro</span></td><td class="actions"><button class="nx-btn nx-btn--icon" type="button" aria-label="Visualizar transferência de 23/11/2026"><svg class="i"><use href="#i-eye" /></svg></button><button class="nx-btn nx-btn--icon" type="button" aria-label="Editar transferência de 23/11/2026"><svg class="i"><use href="#i-edit" /></svg></button><button class="nx-btn nx-btn--icon is-danger" type="button" aria-label="Excluir transferência de 23/11/2026"><svg class="i"><use href="#i-trash" /></svg></button></td></tr>
+          </tbody>
+        </table>
+        <div class="nx-pager">
+          <span>Exibindo 1 até 10 de 87 registros</span>
+          <div class="nx-pager__size"><label for="p-size">Itens por página</label><select id="p-size"><option>10</option><option>25</option><option>50</option><option>100</option></select></div>
+          <ul class="nx-pages" aria-label="Paginação">
+            <li><button type="button" aria-label="Página anterior"><svg class="i"><use href="#i-left" /></svg></button></li>
+            <li><button type="button" aria-current="page">1</button></li>
+            <li><button type="button">2</button></li>
+            <li><button type="button">3</button></li>
+            <li><span>...</span></li>
+            <li><button type="button">9</button></li>
+            <li><button type="button" aria-label="Próxima página"><svg class="i"><use href="#i-right" /></svg></button></li>
+          </ul>
+        </div>
+      </div>
+      <div class="g-panel">
+        <ul class="g-rules">
+          <li>10, 25, 50 ou 100 itens por página. Rodapé no formato "Exibindo 1 até 10 de 25 registros".</li>
+          <li>No máximo cinco números, com reticências e setas. Página atual com fundo circular na cor do ambiente.</li>
+          <li>Coluna Ações com três ícones, nesta ordem: visualizar (olho), editar e excluir.</li>
+          <li>Ordenação visível na coluna ativa. Colunas sem ordenação explicam o motivo no <code>title</code>.</li>
+          <li>Moeda em cada valor, inclusive zero (R$ 0,00). Valor ausente: —.</li>
+          <li>No celular, cartões para listas simples; para comparação, rolagem horizontal só no grid.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Filtros -->
+<section id="filtros" class="g-section" aria-labelledby="t-filtros">
+      <header>
+        <span class="g-eyebrow">Componentes</span>
+        <h2 id="t-filtros">Filtros</h2>
+        <p class="g-lead">Painel colapsável que abre para baixo a partir do botão FILTROS. Teste: abra, escolha alguns critérios e clique em FILTRAR.</p>
+      </header>
+      <div class="nx-filter-demo">
+        <div class="nx-toolbar">
+          <button type="button" class="nx-btn nx-btn--secondary" id="filter-toggle" aria-expanded="false" aria-controls="filter-panel"><svg class="i"><use href="#i-filter" /></svg>Filtros<span class="nx-filter-count" id="filter-count" hidden></span><svg class="i nx-chevron"><use href="#i-down" /></svg></button>
+          <button type="button" class="nx-btn nx-btn--primary"><svg class="i"><use href="#i-plus" /></svg>Nova transferência</button>
+        </div>
+        <div class="nx-filter" id="filter-panel" hidden>
+          <form class="nx-filter__form" id="filter-form" novalidate>
+            <div class="nx-field"><label for="fl-texto">Busca</label><input id="fl-texto" class="nx-input" placeholder="Origem ou destino" /></div>
+            <div class="nx-field"><span class="nx-field__label" id="fl-tipo-label">Tipo</span><div class="nx-select" id="fl-tipo" data-labelledby="fl-tipo-label" data-options='[["Entre contas", ""], ["Câmbio", ""], ["Aplicação", ""], ["Resgate", ""]]'></div></div>
+            <div class="nx-field"><span class="nx-field__label" id="fl-contas-label">Contas</span><div class="nx-select" id="fl-contas" data-multiple data-labelledby="fl-contas-label" data-options='[["Operacional BRL", ""], ["Custódia BRL", ""], ["Reserva BRL", ""], ["Tesouraria USD", ""], ["Tesouraria EUR", ""]]'></div></div>
+            <div class="nx-field"><span class="nx-field__label" id="fl-per-label">Período</span><div class="nx-range" role="group" aria-labelledby="fl-per-label"><input id="fl-de" class="nx-input" type="date" aria-label="Data inicial" /><span aria-hidden="true">até</span><input id="fl-ate" class="nx-input" type="date" aria-label="Data final" /></div></div>
+            <div class="nx-field"><span class="nx-field__label" id="fl-val-label">Valor de saída</span><div class="nx-range" role="group" aria-labelledby="fl-val-label"><div class="nx-input-group"><span aria-hidden="true">R$</span><input id="fl-min" class="nx-input" inputmode="decimal" placeholder="mín." aria-label="Valor mínimo em reais" /></div><span aria-hidden="true">até</span><div class="nx-input-group"><span aria-hidden="true">R$</span><input id="fl-max" class="nx-input" inputmode="decimal" placeholder="máx." aria-label="Valor máximo em reais" /></div></div></div>
+            <fieldset class="nx-field nx-radio-group"><legend class="nx-field__label">Com pendência</legend>
+              <div><label class="nx-radio"><input type="radio" name="fl-pend" value="sim" /><span>Sim</span></label><label class="nx-radio"><input type="radio" name="fl-pend" value="nao" /><span>Não</span></label><label class="nx-radio"><input type="radio" name="fl-pend" value="todos" checked /><span>Todos</span></label></div>
+            </fieldset>
+            <div class="nx-filter__actions">
+              <button type="button" class="nx-btn nx-btn--icon" id="filter-clear" aria-label="Limpar filtros" title="Limpar filtros"><svg class="i"><use href="#i-filter-off" /></svg></button>
+              <button type="submit" class="nx-btn nx-btn--primary">Filtrar</button>
+            </div>
+          </form>
+        </div>
+        <div class="nx-filter-summary" id="filter-summary" hidden>
+          <span class="nx-filter-summary__label">Filtros aplicados <em>(opcional)</em></span>
+          <ul class="nx-chips" id="filter-chips"></ul>
+          <span class="nx-filter-summary__count" id="filter-result" role="status"></span>
+        </div>
+        <div class="nx-table-wrap">
+          <table class="nx-table" id="filter-table">
+            <thead><tr><th>Data</th><th>Tipo</th><th>Origem → destino</th><th class="num">Valor de saída</th><th>Estado</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <div class="nx-pager"><span id="filter-pager">Exibindo 1 até 8 de 8 registros</span></div>
+        </div>
+      </div>
+      <div class="g-grid-2">
+        <div class="g-panel">
+          <h3>Painel</h3>
+          <ul class="g-rules">
+            <li>O botão FILTROS fica ao lado da ação principal, começa recolhido e abre o painel para baixo, empurrando o conteúdo. A seta gira e o botão mostra quantos filtros estão aplicados.</li>
+            <li>Tipos de filtro: texto livre, <a href="#dropdowns">dropdown com filtro</a> de seleção única ou de multisseleção, intervalo de datas, intervalo de valores (sempre com símbolo monetário) e booleano por rádio Sim / Não / Todos.</li>
+            <li>O painel termina com FILTRAR e um botão de limpar só com ícone. Aplicar ou limpar volta à primeira página.</li>
+            <li>Carregando: linhas de estrutura. Vazio: como ajustar. Falha: preserve os critérios e ofereça TENTAR NOVAMENTE.</li>
+          </ul>
+        </div>
+        <div class="g-panel">
+          <h3>Resumo dos filtros (opcional)</h3>
+          <ul class="g-rules">
+            <li>Abaixo do painel, separado por uma linha, um resumo com um chip por critério aplicado e a quantidade de resultados.</li>
+            <li><b>O resumo é opcional.</b> Use quando o painel fica recolhido na maior parte do tempo e a pessoa precisa ver o que está filtrando.</li>
+            <li>Cada chip tem um X que remove só aquele critério e refaz a busca.</li>
+            <li>Chip mostra rótulo e valor: "Tipo: Câmbio", "Valor: R$ 1.000,00 até R$ 50.000,00".</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal -->
+    <section id="modal" class="g-section" aria-labelledby="t-modal">
+      <header>
+        <span class="g-eyebrow">Componentes</span>
+        <h2 id="t-modal">Modal em steps</h2>
+        <p class="g-lead">O modal padrão de cadastro é dividido em etapas, e as etapas aparecem no header. Topo e rodapé ficam fixos; só o corpo rola.</p>
+      </header>
+      <div class="g-modal-stage">
+        <div class="nx-modal" id="stepper" role="dialog" aria-labelledby="m-title" aria-describedby="m-sub">
+          <div class="nx-modal__head">
+            <div class="nx-modal__title">
+              <div><h4 id="m-title">Nova transferência</h4><p id="m-sub">Etapa 1 de 3 · Operação e origem</p></div>
+              <button class="nx-btn nx-btn--icon" type="button" data-step-cancel aria-label="Fechar"><svg class="i"><use href="#i-close" /></svg></button>
+            </div>
+            <ol class="nx-steps" aria-label="Etapas">
+              <li class="nx-step" aria-current="step"><span class="nx-step__n">1</span><span class="nx-step__label">Operação e origem</span></li>
+              <li class="nx-step"><span class="nx-step__n">2</span><span class="nx-step__label">Destino e detalhes</span></li>
+              <li class="nx-step"><span class="nx-step__n">3</span><span class="nx-step__label">Revisão</span></li>
             </ol>
-            <fieldset class="form-fields">
-              <legend class="sr-only">Operação e origem</legend>
-              <label class="field"
-                ><span>Operação</span
-                ><select id="transfer-kind" autofocus>
-                  <option value="contas">Entre contas</option>
-                  <option value="cambio">Câmbio</option>
-                </select></label
-              >
-              <label class="field"
-                ><span>Conta bancária de origem</span
-                ><select id="origin-account"></select
-              ></label>
-              <label class="field field-wide"
-                ><span>Controle gerencial de origem</span
-                ><select required aria-describedby="origin-control-help">
-                  <option value="">Selecione um controle</option>
-                  <option selected>Caixa operacional</option></select
-                ><small id="origin-control-help">Selecione um controle vinculado à conta de origem.</small></label
-              >
-            </fieldset>
-            <fieldset class="form-fields" hidden disabled>
-              <legend class="sr-only">Destino e detalhes</legend>
-              <label class="field"
-                ><span>Conta bancária de destino</span
-                ><select id="target-account">
-                  <option>Custódia BRL</option>
-                  <option>Reserva BRL</option>
-                  <option>Operacional BRL</option>
-                </select></label
-              >
-              <label class="field"
-                ><span>Controle gerencial de destino</span
-                ><select required>
-                  <option value="">Selecione um controle</option>
-                  <option selected>Custódia e reservas</option>
-                </select></label
-              >
-              <label class="field"
-                ><span>Data de liquidação</span><input id="transfer-date" type="date" value="2026-11-27" required
-              /></label>
-              <label class="field"
-                ><span id="amount-label">Valor de saída em reais</span
-                ><span class="currency-field"
-                  ><span id="amount-symbol" aria-hidden="true">R$</span
-                  ><input
-                    id="transfer-amount"
-                    inputmode="decimal"
-                    value="48.750,00"
-                    pattern="[0-9]{1,3}([.][0-9]{3})*(,[0-9]{1,2})?|[0-9]+(,[0-9]{1,2})?"
-                    required
-                    aria-describedby="amount-note" /></span
-                ><small id="amount-note">Use vírgula para os centavos.</small></label
-              >
-              <label class="field field-wide"><span>Observações</span><textarea rows="3"></textarea></label>
-            </fieldset>
-            <fieldset class="form-fields" hidden disabled>
-              <legend class="sr-only">Revisão da operação</legend>
-              <div class="notice info field-wide">
-                <strong>Informação</strong><span>Confira os dados antes de salvar.</span>
-              </div>
-              <div class="impact-row field-wide">
-                <span id="impact-movement"></span><strong class="number" id="impact-amount"></strong>
-              </div>
-            </fieldset>
           </div>
-          <footer class="dialog-footer">
-            <button type="button" class="button quiet" data-close>Cancelar</button>
-            <div class="dialog-actions">
-              <button type="button" class="button secondary" id="previous-step" hidden>Voltar</button
-              ><button type="submit" class="button primary" id="next-step">Continuar</button>
+          <div class="nx-modal__body">
+            <div class="nx-step-panel" data-step="1">
+              <div class="nx-field" data-req="Selecione a operação.">
+                <span class="nx-field__label" id="m-op-label">Operação <span class="req" aria-hidden="true">*</span></span>
+                <div class="nx-select" id="m-op" data-labelledby="m-op-label" data-describedby="m-op-msg" data-options='[["Entre contas", ""], ["Câmbio", ""], ["Aplicação", ""], ["Resgate", ""]]' data-value='["Entre contas"]'></div>
+                <p id="m-op-msg" class="nx-field__message" hidden></p>
+              </div>
+              <div class="nx-field" data-req="Selecione a conta de origem.">
+                <span class="nx-field__label" id="m-orig-label">Conta de origem <span class="req" aria-hidden="true">*</span></span>
+                <div class="nx-select" id="m-orig" data-labelledby="m-orig-label" data-describedby="m-orig-msg" data-options='[["Operacional BRL", "Itaú · Ag 0001 · CC 12345-6"], ["Custódia BRL", "Bradesco · Ag 0420 · CC 88812-0"], ["Reserva BRL", "Santander · Ag 1010 · CC 40001-3"], ["Garantias BRL", "BTG · Ag 0050 · CC 77300-1"], ["Investimentos BRL", "XP · Ag 0001 · CC 55120-9"], ["Tesouraria USD", "JP Morgan · Nova York"], ["Tesouraria EUR", "Deutsche Bank · Frankfurt"], ["Câmbio USD/BRL", "Itaú BBA · Mesa de câmbio"]]'></div>
+                <p id="m-orig-msg" class="nx-field__message" hidden></p>
+              </div>
+              <div class="nx-field full">
+                <div class="nx-field__head"><span class="nx-field__label" id="m-ctrl-label">Controles gerenciais</span><span class="nx-tip"><button type="button" class="nx-tip__btn" aria-label="Ajuda: Controles gerenciais" aria-describedby="m-ctrl-tip"><svg class="i"><use href="#i-info" /></svg></button><span role="tooltip" id="m-ctrl-tip" class="nx-tip__bubble">Opcional. Marque um ou mais controles vinculados à conta de origem.</span></span></div>
+                <div class="nx-select" id="m-ctrl" data-multiple data-labelledby="m-ctrl-label" data-describedby="m-ctrl-tip" data-options='[["Caixa operacional", ""], ["Caixa de garantias", ""], ["Fundo de reserva", ""], ["Provisão de impostos", ""], ["Liquidez diária", ""]]'></div>
+              </div>
             </div>
-          </footer>
-        </form>
-      </dialog>
-      <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-summary">
-        <form method="dialog">
-          <header class="dialog-header">
-            <h2 id="delete-title">Excluir transferência?</h2>
-            <button
-              type="button"
-              class="button quiet icon-button"
-              data-close
-              aria-label="Fechar confirmação de exclusão"
-            >
-              <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
-            </button>
-          </header>
-          <div class="dialog-body"><p id="delete-summary"></p></div>
-          <footer class="dialog-footer">
-            <button type="submit" class="button secondary" value="cancel" autofocus>Cancelar</button
-            ><button type="submit" class="button destructive" value="delete">Excluir</button>
-          </footer>
-        </form>
-      </dialog>
-    </template>
-    <template id="transfer-row">
-      <tr>
-        <td class="row-date"></td>
-        <td class="row-type"></td>
-        <td class="row-account"></td>
-        <td class="number row-amount"></td>
-        <td class="row-status"><span class="state-text"></span></td>
-        <td class="row-actions">
-          <div class="row-action-list">
-            <button type="button" class="button quiet icon-button" data-action="edit" title="Editar">
-              <svg class="icon" aria-hidden="true"><use href="#i-edit" /></svg>
-            </button>
-            <button type="button" class="button quiet icon-button delete-icon" data-action="delete" title="Excluir">
-              <svg class="icon" aria-hidden="true"><use href="#i-trash" /></svg>
-            </button>
+            <div class="nx-step-panel" data-step="2" hidden>
+              <div class="nx-field full" data-req="Selecione a conta de destino.">
+                <span class="nx-field__label" id="m-dest-label">Conta de destino <span class="req" aria-hidden="true">*</span></span>
+                <div class="nx-select" id="m-dest" data-labelledby="m-dest-label" data-describedby="m-dest-msg" data-options='[["Operacional BRL", "Itaú · Ag 0001 · CC 12345-6"], ["Custódia BRL", "Bradesco · Ag 0420 · CC 88812-0"], ["Reserva BRL", "Santander · Ag 1010 · CC 40001-3"], ["Garantias BRL", "BTG · Ag 0050 · CC 77300-1"], ["Investimentos BRL", "XP · Ag 0001 · CC 55120-9"], ["Tesouraria USD", "JP Morgan · Nova York"], ["Tesouraria EUR", "Deutsche Bank · Frankfurt"], ["Câmbio USD/BRL", "Itaú BBA · Mesa de câmbio"]]'></div>
+                <p id="m-dest-msg" class="nx-field__message" hidden></p>
+              </div>
+              <div class="nx-field" data-req="Informe o valor da transferência." data-kind="money">
+                <label for="m-valor">Valor <span class="req" aria-hidden="true">*</span></label>
+                <div class="nx-input-group"><span aria-hidden="true">R$</span><input id="m-valor" class="nx-input" inputmode="decimal" placeholder="0,00" aria-label="Valor em reais" aria-describedby="m-valor-msg" /></div>
+                <p id="m-valor-msg" class="nx-field__message" hidden></p>
+              </div>
+              <div class="nx-field" data-req="Informe a data da transferência.">
+                <label for="m-data">Data <span class="req" aria-hidden="true">*</span></label>
+                <input id="m-data" class="nx-input" type="date" aria-describedby="m-data-msg" />
+                <p id="m-data-msg" class="nx-field__message" hidden></p>
+              </div>
+            </div>
+            <div class="nx-step-panel" data-step="3" hidden>
+              <dl class="nx-review full" id="m-review"></dl>
+            </div>
           </div>
-        </td>
-      </tr>
-    </template>
-  </body>
+          <div class="nx-modal__foot">
+            <button type="button" class="nx-btn nx-btn--text" data-step-cancel>Cancelar</button>
+            <span class="spacer"></span>
+            <button type="button" class="nx-btn nx-btn--secondary" data-step-back hidden>Voltar</button>
+            <button type="button" class="nx-btn nx-btn--primary" data-step-next>Continuar</button>
+          </div>
+        </div>
+      </div>
+      <div class="g-grid-2">
+        <div class="g-panel">
+          <h3>Header com as etapas</h3>
+          <ul class="g-rules">
+            <li>Título do fluxo, linha de contexto "Etapa 1 de 3 · Operação e origem" e botão fechar.</li>
+            <li>Abaixo do título, a lista de etapas: número em círculo e nome curto. Etapa atual em destaque na cor do ambiente; concluídas com marca de verificação; futuras em cinza.</li>
+            <li>De 2 a 5 etapas. No celular, só a etapa atual mostra o nome.</li>
+            <li>A lista usa <code>&lt;ol&gt;</code> e a etapa atual tem <code>aria-current="step"</code>.</li>
+          </ul>
+        </div>
+        <div class="g-panel">
+          <h3>Navegação e validação</h3>
+          <ul class="g-rules">
+            <li>Rodapé: CANCELAR à esquerda; VOLTAR e CONTINUAR à direita. Na última etapa, CONTINUAR vira SALVAR. Ao clicar, o botão mostra SALVANDO com o ícone girando e fica desabilitado até a resposta.</li>
+            <li>CONTINUAR valida só a etapa atual. Erros aparecem nos campos e o foco vai para o primeiro inválido.</li>
+            <li>VOLTAR preserva tudo o que foi preenchido. A última etapa é sempre uma revisão.</li>
+            <li>Ao salvar, o modal fecha e o resultado aparece em Toast de 7 segundos.</li>
+            <li>Foco preso no diálogo, Esc fecha, e o foco volta ao botão de origem. Em MUI: <code>Dialog</code> com <code>Stepper</code> no <code>DialogTitle</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Acessibilidade -->
+    <section id="acessibilidade" class="g-section" aria-labelledby="t-a11y">
+      <header>
+        <span class="g-eyebrow">Qualidade</span>
+        <h2 id="t-a11y">Acessibilidade</h2>
+        <p class="g-lead">Meta WCAG 2.2 AA. Meça o par real de texto e fundo em cada ambiente.</p>
+      </header>
+      <div class="g-grid-2">
+        <div class="g-panel">
+          <h3>Contraste</h3>
+          <ul class="g-rules">
+            <li>4,5:1 para texto comum, 3:1 para texto grande, bordas de controle, ícones e foco.</li>
+            <li>Fórmula: <code>(L1 + 0,05) / (L2 + 0,05)</code>, com <code>L = 0,2126R + 0,7152G + 0,0722B</code> em sRGB linear.</li>
+            <li>Borda de erro <code>#A61E35</code> sobre branco: 7,3:1.</li>
+          </ul>
+        </div>
+        <div class="g-panel">
+          <h3>Teclado e leitores de tela</h3>
+          <ul class="g-rules">
+            <li>Foco visível: contorno de 2 px com afastamento de 2 px, na cor do ambiente (branco no menu escuro).</li>
+            <li>Campo com erro: <code>aria-invalid="true"</code> e <code>aria-describedby</code> apontando para a mensagem.</li>
+            <li>Toast de erro com <code>role="alert"</code>; os demais com <code>role="status"</code>.</li>
+            <li>Teste com teclado, zoom de 200% e largura de 320 px.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Adoção -->
+    <section id="adocao" class="g-section" aria-labelledby="t-adocao">
+      <header>
+        <span class="g-eyebrow">Qualidade</span>
+        <h2 id="t-adocao">Adoção nos sistemas</h2>
+      </header>
+      <div class="g-panel">
+        <ol class="g-rules">
+          <li>Importe <code>tokens.css</code> ou mapeie os tokens no <code>ThemeProvider</code> do MUI, e defina <code>data-environment</code> a partir da configuração do ambiente.</li>
+          <li>Use só tokens semânticos nos componentes.</li>
+          <li>Troque alertas soltos por Toast de 7 segundos e validações por mensagem no formulário.</li>
+          <li>Na revisão, confira ambiente, cor da ação principal, menu e fundo, moedas, estados, campos com erro, contraste, teclado e rolagem dos modais.</li>
+        </ol>
+      </div>
+      <p class="g-footer">Fonte: <code>tokens.css</code> e <code>design-system.md</code> (instruções para IA e desenvolvedores criarem sistemas novos). Estrutura baseada no modelo da pasta <code>template/</code>. Dados de exemplo fictícios.</p>
+    </section>
+  </main>
+  </div>
+</div>
+
+<div class="nx-toast-region" id="toasts"></div>
+
+<script src="guide.js"></script>
+</body>
 </html>
