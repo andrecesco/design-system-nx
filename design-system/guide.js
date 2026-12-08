@@ -453,34 +453,58 @@
   }
   if (stepper) initStepper();
 
-  /* ---------- Layout: menu lateral colapsável ---------- */
+  /* ---------- Layout: menu lateral colapsável (hambúrguer no cabeçalho) ---------- */
   var app = document.getElementById('app');
-  var collapseBtn = document.getElementById('sidebar-collapse');
-  var openBtn = document.getElementById('sidebar-open');
+  var toggleBtn = document.getElementById('sidebar-toggle');
   var scrim = document.getElementById('scrim');
   var mqMobile = window.matchMedia('(max-width: 900px)');
+  function syncToggle() {
+    var mobile = mqMobile.matches;
+    var expanded = mobile ? app.classList.contains('is-open') : !app.classList.contains('is-collapsed');
+    var label;
+    if (mobile) label = expanded ? 'Fechar menu' : 'Abrir menu';
+    else label = expanded ? 'Recolher menu' : 'Expandir menu';
+    toggleBtn.setAttribute('aria-expanded', String(expanded));
+    toggleBtn.setAttribute('aria-label', label);
+    toggleBtn.setAttribute('title', label);
+  }
   function setCollapsed(c) {
     app.classList.toggle('is-collapsed', c);
-    collapseBtn.setAttribute('aria-expanded', String(!c));
-    collapseBtn.querySelector('span').textContent = c ? 'Expandir menu' : 'Recolher menu';
-    collapseBtn.querySelector('use').setAttribute('href', c ? '#i-unfold' : '#i-fold');
-    collapseBtn.setAttribute('aria-label', c ? 'Expandir menu' : 'Recolher menu');
     try { localStorage.setItem('nx-sidebar', c ? 'collapsed' : 'expanded'); } catch (e) { /* sem armazenamento */ }
+    syncToggle();
   }
-  collapseBtn.addEventListener('click', function () { setCollapsed(!app.classList.contains('is-collapsed')); });
-  try { if (localStorage.getItem('nx-sidebar') === 'collapsed') setCollapsed(true); } catch (e) { /* sem armazenamento */ }
   function setOpen(o) {
     app.classList.toggle('is-open', o);
     scrim.hidden = !o;
-    openBtn.setAttribute('aria-expanded', String(o));
+    syncToggle();
     if (o) { var f = document.querySelector('.app-nav a'); if (f) f.focus(); }
   }
-  openBtn.addEventListener('click', function () { setOpen(true); });
-  scrim.addEventListener('click', function () { setOpen(false); openBtn.focus(); });
+  toggleBtn.addEventListener('click', function () {
+    if (mqMobile.matches) setOpen(!app.classList.contains('is-open'));
+    else setCollapsed(!app.classList.contains('is-collapsed'));
+  });
+  try { if (localStorage.getItem('nx-sidebar') === 'collapsed') app.classList.add('is-collapsed'); } catch (e) { /* sem armazenamento */ }
+  scrim.addEventListener('click', function () { setOpen(false); toggleBtn.focus(); });
+  document.getElementById('sidebar').addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && mqMobile.matches && app.classList.contains('is-open')) { setOpen(false); toggleBtn.focus(); }
+  });
   document.querySelectorAll('.app-nav a').forEach(function (a) {
     a.addEventListener('click', function () { if (mqMobile.matches) setOpen(false); });
   });
   if (mqMobile.addEventListener) mqMobile.addEventListener('change', function () { setOpen(false); });
+  syncToggle();
+
+  /* ---------- Opções do menu (só no guia): imagem de fundo e logo ---------- */
+  var OPT_ATTR = { 'menu-image': ['data-menu-image', 'on', 'off'], 'brand-logo': ['data-brand-logo', 'nexus', 'none'] };
+  document.querySelectorAll('.g-option[data-opt]').forEach(function (btn) {
+    var cfg = OPT_ATTR[btn.getAttribute('data-opt')];
+    btn.setAttribute('aria-checked', String(document.documentElement.getAttribute(cfg[0]) === cfg[1]));
+    btn.addEventListener('click', function () {
+      var on = btn.getAttribute('aria-checked') !== 'true';
+      btn.setAttribute('aria-checked', String(on));
+      document.documentElement.setAttribute(cfg[0], on ? cfg[1] : cfg[2]);
+    });
+  });
 
   /* ---------- Menu do usuário e tema ---------- */
   var userBtn = document.querySelector('.app-user__btn');

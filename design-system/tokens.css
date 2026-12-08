@@ -73,7 +73,7 @@
   --nx-menu-hover: #0b3352;
   --nx-menu-active: #0e3a5c; /* Item ativo: fundo + faixa lateral branca + texto em negrito. */
   --nx-menu-muted: #b5c4d6; /* Subitens. */
-  --nx-menu-texture: url('imagens/sidebar2.png'); /* Textura institucional sobre a cor sólida. */
+  --nx-menu-texture: none; /* Imagem de fundo do menu: OPCIONAL. Ligue com data-menu-image="on" no <html>. */
 
   /* Superfícies e texto (compartilhados) */
   --nx-surface: var(--nx-p-gray-0); /* Cartões, modais, campos. */
@@ -190,6 +190,11 @@
   --nx-toast-duration: 7000ms; /* Todo toast fecha sozinho após 7 segundos. */
   --nx-toast-width: 360px;
   --nx-toast-offset: 16px; /* 12 px no celular. */
+}
+
+/* Imagem de fundo opcional no menu lateral e no lado da marca do login */
+[data-menu-image='on'] {
+  --nx-menu-texture: url('imagens/sidebar2.png');
 }
 
 [data-environment='hml'] {

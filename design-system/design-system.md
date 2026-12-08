@@ -18,7 +18,7 @@ Arquivos de referência nesta pasta:
 1. **SEMPRE** use tokens (`var(--nx-…)`) para cor, fonte, espaço, raio, sombra e duração. **NUNCA** escreva HEX, RGB ou px soltos em componente (exceção: valores já documentados como tamanho fixo de componente neste arquivo).
 2. **SEMPRE** defina `data-environment="dev" | "hml" | "prd"` no `<html>` a partir da configuração do ambiente. Sem o atributo, vale PRD.
 3. **SEMPRE** ofereça tema claro e escuro (`data-theme="light" | "dark"` no `<html>`). A troca fica no menu do usuário logado.
-4. **SEMPRE** use o layout padrão (seção 4): menu lateral colapsável, cabeçalho com usuário logado à direita, breadcrumb e título em toda página.
+4. **SEMPRE** use o layout padrão (seção 4): menu lateral colapsável pelo botão hambúrguer no cabeçalho, cabeçalho com usuário logado à direita, breadcrumb e título em toda página. Logo e imagem de fundo do menu são **opcionais** (seção 4.1).
 5. **SEMPRE** faça login só com conta Google (seção 5). **NUNCA** crie usuário/senha, cadastro ou "esqueci a senha".
 6. **SEMPRE** use ícones do **Remix Icon** (https://remixicon.com/). **NUNCA** use Material Icons, Font Awesome, emoji ou SVG desenhado à mão.
 7. Mensagens do sistema têm **só dois padrões**: **Toast de 7 segundos** para o resultado geral de uma ação e **mensagem no formulário** (borda vermelha + texto abaixo do campo) para erro de preenchimento. **NUNCA** use `alert()`, `confirm()`, banner solto ou Toast para validar campo.
@@ -203,7 +203,7 @@ const formatarDecimal = (valor, casas = 10) =>
 | Sucesso / erro / atenção | `ri-checkbox-circle-line` / `ri-error-warning-line` / `ri-alert-line` |
 | Fechar | `ri-close-line` |
 | Carregando | `ri-loader-4-line` (girando) |
-| Recolher / expandir menu | `ri-menu-fold-line` / `ri-menu-unfold-line` |
+| Recolher / expandir / abrir menu (hambúrguer) | `ri-menu-line` |
 | Abrir lista | `ri-arrow-down-s-line` |
 | Data / hora | `ri-calendar-line` / `ri-time-line` |
 | Tema escuro / claro | `ri-moon-line` / `ri-sun-line` |
@@ -214,10 +214,12 @@ const formatarDecimal = (valor, casas = 10) =>
 
 | Arquivo | Onde usar |
 | --- | --- |
-| `imagens/logo-white.png` | Topo do menu lateral expandido, lado esquerdo do login, box de login no tema escuro |
-| `imagens/logo-white-mobile.png` | Topo do menu lateral recolhido (símbolo X) |
-| `imagens/logo.png` | Box de login no tema claro |
-| `imagens/sidebar2.png` | Textura por cima da cor do menu lateral e do lado esquerdo do login (`background: var(--nx-menu) var(--nx-menu-texture) center bottom / cover no-repeat`) |
+| `imagens/logo-white.png` | **Opcional.** Topo do menu lateral expandido, lado esquerdo do login, box de login no tema escuro |
+| `imagens/logo-white-mobile.png` | **Opcional.** Topo do menu lateral recolhido (símbolo X) |
+| `imagens/logo.png` | **Opcional.** Box de login no tema claro |
+| `imagens/sidebar2.png` | **Opcional.** Imagem de fundo por cima da cor do menu lateral e do lado esquerdo do login. Só aparece com `data-menu-image="on"` no `<html>` (o token `--nx-menu-texture` vale `none` sem ele) |
+
+Os logos Nexus são usados **só quando o sistema não tem logo próprio** e decide exibir a marca Nexus (seção 4.1).
 
 Preserve a proporção e mantenha 16 px de respiro ao redor da marca.
 
@@ -227,34 +229,49 @@ Preserve a proporção e mantenha 16 px de respiro ao redor da marca.
 
 ```
 ┌──────────────┬──────────────────────────────────────────────┐
-│  LOGO        │ Nome do sistema        [DEV]    (MC) Nome ▾  │ ← cabeçalho 64 px
+│  LOGO / NOME │ ☰  Nome do sistema     [DEV]    (MC) Nome ▾  │ ← cabeçalho 64 px
 │              ├──────────────────────────────────────────────┤
 │  ▣ Grupo     │ Início / Grupo / Página                      │ ← breadcrumb
 │    Subitem   │ Título da página            [+ AÇÃO PRINCIPAL]│ ← título
 │  ▣ Grupo     │                                              │
 │              │ Conteúdo                                     │
-│ ⇤ Recolher   │                                              │
 └──────────────┴──────────────────────────────────────────────┘
-  menu lateral
+  menu lateral   ☰ = recolher / expandir o menu
 ```
 
 **Menu lateral**
-- Fundo `--nx-menu` (cor sólida do ambiente, igual ao cabeçalho) + textura `sidebar2.png`. Texto `--nx-on-menu`.
-- Topo: `logo-white.png` (128 px de largura), altura igual à do cabeçalho.
+- Fundo `--nx-menu` (cor sólida do ambiente, igual ao cabeçalho). Texto `--nx-on-menu`.
 - Itens de grupo com ícone 24 px + texto (`--nx-label`, 600). Subitens abaixo do grupo, recuados, em `--nx-menu-muted`.
 - Item ativo: fundo `--nx-menu-active`, faixa branca de 3 px à esquerda, texto branco em negrito, `aria-current="page"`.
-- **Colapsável:** botão "Recolher menu" (`ri-menu-fold-line`) no rodapé do menu. Expandido 256 px; recolhido 72 px com só os ícones dos grupos, nome no tooltip e `logo-white-mobile.png` no topo. Salve a escolha.
-- Abaixo de 900 px: o menu sai da tela e abre como gaveta (280 px) por cima do conteúdo, pelo botão `ri-menu-unfold-line` no cabeçalho, com fundo `--nx-overlay`. Fecha ao escolher um item, ao tocar fora ou com Esc.
+- **Recolher / expandir:** botão hambúrguer (`ri-menu-line`, 40 × 40 px, ícone 24 px) **no início do cabeçalho, colado ao menu lateral**. **NUNCA** coloque o botão no rodapé do menu.
+  - Desktop (≥ 900 px): alterna entre expandido (256 px) e recolhido (72 px, só os ícones dos grupos, nome no tooltip). Salve a escolha (`localStorage` ou perfil).
+  - Abaixo de 900 px: o mesmo botão abre o menu como gaveta (280 px) por cima do conteúdo, com fundo `--nx-overlay`. Fecha ao escolher um item, ao tocar fora ou com Esc; o foco volta ao botão.
+  - `aria-controls` apontando para o menu, `aria-expanded` com o estado e `aria-label` que diz a ação: "Recolher menu" / "Expandir menu" (desktop), "Abrir menu" / "Fechar menu" (celular).
 
-**Cabeçalho**
+### 4.1 Opcionais do menu: logo e imagem de fundo
+
+Ambos são decididos **por sistema**, com atributos no `<html>`:
+
+| Opção | Atributo | Valores | Padrão |
+| --- | --- | --- | --- |
+| Imagem de fundo do menu (e do lado da marca no login) | `data-menu-image` | `on` = textura `sidebar2.png` por cima da cor · sem atributo = só cor sólida | Sem imagem |
+| Logo no topo do menu (e no login) | `data-brand-logo` | `own` = logo próprio do sistema · `nexus` = logo Nexus · `none` = sem logo | `none` |
+
+- **Logo próprio:** se o sistema tem logo, use-o (versão branca no menu, até 128 × 40 px expandido; símbolo de até 34 px recolhido). Nesse caso o logo Nexus **não** aparece.
+- **Logo Nexus (opcional):** só para sistema **sem logo próprio** que queira exibir a marca: `logo-white.png` expandido, `logo-white-mobile.png` recolhido.
+- **Sem logo:** o topo do menu mostra as **iniciais do sistema** (quadrado 36 px, raio 8 px, fundo branco 14 %, até 3 letras) + o **nome do sistema** (`--nx-heading-sm`). Recolhido, só as iniciais. No desktop com menu expandido, o nome some do cabeçalho para não repetir.
+- O topo do menu tem sempre a altura do cabeçalho (64 px) e leva à página inicial.
+- A imagem de fundo nunca pode reduzir o contraste do texto do menu: use só a textura oficial, que é escura e semitransparente.
+
+### 4.2 Cabeçalho
 - 64 px, fixo no topo (`position: sticky`), fundo `--nx-header` (mesma cor do menu).
-- Esquerda: nome do sistema (`--nx-heading-sm`) e selo do ambiente (`DEV`, `HML` ou `PRD`).
+- Esquerda: botão hambúrguer (`ri-menu-line`) colado ao menu lateral, depois o nome do sistema (`--nx-heading-sm`) e o selo do ambiente (`DEV`, `HML` ou `PRD`).
 - Direita: **usuário logado** (avatar com iniciais + nome; no celular só o avatar). Ao clicar, abre um menu (`role="menu"`) com:
   1. Nome e e-mail do usuário.
   2. Chave **Tema escuro** (`role="menuitemcheckbox"`, `aria-checked`).
   3. **Sair** (`ri-logout-box-r-line`).
 
-**Conteúdo**
+### 4.3 Conteúdo
 - Fundo `--nx-canvas`; gutter 24 px (16 px no celular); largura máxima 1440 px.
 - Toda página tem **no mínimo**: breadcrumb (`<nav aria-label="Você está em">` com `<ol>`, separador `/`, página atual sem link e com `aria-current="page"`) e título `<h1>` em `--nx-heading-lg`.
 - A ação principal da página fica à direita do título.
@@ -265,8 +282,8 @@ Preserve a proporção e mantenha 16 px de respiro ao redor da marca.
 
 - Único método: **conta Google** do Google Workspace da Nexus (domínio `@nexus.com.br`, OAuth). Rejeite outros domínios.
 - Tela dividida em duas metades (grid 1fr 1fr, altura da janela):
-  - **Esquerda:** fundo `--nx-menu` + textura `sidebar2.png`; `logo-white.png` (180 px) e, abaixo, o **nome do sistema** em 32/40 bold branco, com "Sistemas Nexus" em `--nx-menu-muted`.
-  - **Direita:** fundo `--nx-canvas`, box centralizado (cartão `--nx-surface`, até 400 px, padding 32 px, raio 12 px) com: `logo.png` (120 px), título **"Entrar"**, texto "Use sua conta Google da Nexus (@nexus.com.br).", um único botão **`ENTRAR COM GOOGLE`** (largura total, 44 px, ícone `ri-google-fill`) e "Problemas para entrar? Fale com o suporte de TI." em `--nx-caption`.
+  - **Esquerda:** fundo `--nx-menu` (+ textura se `data-menu-image="on"`); logo branco (180 px) **se o sistema usa logo** (seção 4.1) e, abaixo, o **nome do sistema** em 32/40 bold branco, com "Sistemas Nexus" em `--nx-menu-muted`.
+  - **Direita:** fundo `--nx-canvas`, box centralizado (cartão `--nx-surface`, até 400 px, padding 32 px, raio 12 px) com: logo colorido (120 px, só se o sistema usa logo), título **"Entrar"**, texto "Use sua conta Google da Nexus (@nexus.com.br).", um único botão **`ENTRAR COM GOOGLE`** (largura total, 44 px, ícone `ri-google-fill`) e "Problemas para entrar? Fale com o suporte de TI." em `--nx-caption`.
 - Ao clicar: botão desabilitado, texto `ENTRANDO`, ícone `ri-loader-4-line` girando, até o redirecionamento.
 - Erro (conta fora do domínio ou falha): mensagem no próprio box, em `--nx-danger`: "Use uma conta @nexus.com.br."
 - Em DEV e HML, mostre o selo do ambiente no canto do box.
@@ -452,7 +469,7 @@ Rotule período, unidade e séries; combine cor com marcador ou rótulo; ofereç
 ## 9. Checklist antes de entregar uma tela
 
 - [ ] `tokens.css` importado; `data-environment` vindo da configuração; tema claro e escuro funcionando pelo menu do usuário.
-- [ ] Layout padrão: menu lateral colapsável na cor do ambiente com textura e logo; cabeçalho na mesma cor com usuário à direita; breadcrumb e título.
+- [ ] Layout padrão: menu lateral na cor do ambiente, recolhido pelo hambúrguer no início do cabeçalho; logo e imagem de fundo conforme a opção do sistema; cabeçalho na mesma cor com usuário à direita; breadcrumb e título.
 - [ ] Nenhum HEX, px fora da escala ou fonte diferente de Roboto em componente.
 - [ ] Só ícones Remix Icon, `-line`.
 - [ ] Botões em caixa alta, uma ação principal por região, carregamento com gerúndio + ícone girando.

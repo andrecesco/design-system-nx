@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-environment="prd">
+<html lang="pt-BR" data-environment="prd" data-menu-image="on" data-brand-logo="nexus">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -34,6 +34,7 @@
   <symbol id="i-right" viewBox="0 0 24 24"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"/></symbol><!-- arrow-right-s-line -->
   <symbol id="i-search" viewBox="0 0 24 24"><path d="M18.031 16.6168L22.3137 20.8995L20.8995 22.3137L16.6168 18.031C15.0769 19.263 13.124 20 11 20C6.032 20 2 15.968 2 11C2 6.032 6.032 2 11 2C15.968 2 20 6.032 20 11C20 13.124 19.263 15.0769 18.031 16.6168ZM16.0247 15.8748C17.2475 14.6146 18 12.8956 18 11C18 7.1325 14.8675 4 11 4C7.1325 4 4 7.1325 4 11C4 14.8675 7.1325 18 11 18C12.8956 18 14.6146 17.2475 15.8748 16.0247L16.0247 15.8748Z"/></symbol><!-- search-line -->
   <symbol id="i-tick" viewBox="0 0 24 24"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"/></symbol><!-- check-line -->
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 4H21V6H3V4ZM3 11H21V13H3V11ZM3 18H21V20H3V18Z"/></symbol><!-- menu-line -->
   <symbol id="i-fold" viewBox="0 0 24 24"><path d="M21 17.9995V19.9995H3V17.9995H21ZM6.59619 3.90332L8.01041 5.31753L4.82843 8.49951L8.01041 11.6815L6.59619 13.0957L2 8.49951L6.59619 3.90332ZM21 10.9995V12.9995H12V10.9995H21ZM21 3.99951V5.99951H12V3.99951H21Z"/></symbol><!-- menu-fold-line -->
   <symbol id="i-unfold" viewBox="0 0 24 24"><path d="M21 17.9995V19.9995H3V17.9995H21ZM17.4038 3.90332L22 8.49951L17.4038 13.0957L15.9896 11.6815L19.1716 8.49951L15.9896 5.31753L17.4038 3.90332ZM12 10.9995V12.9995H3V10.9995H12ZM12 3.99951V5.99951H3V3.99951H12Z"/></symbol><!-- menu-unfold-line -->
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M13 19H19V9.97815L12 4.53371L5 9.97815V19H11V13H13V19ZM21 20C21 20.5523 20.5523 21 20 21H4C3.44772 21 3 20.5523 3 20V9.48907C3 9.18048 3.14247 8.88917 3.38606 8.69972L11.3861 2.47749C11.7472 2.19663 12.2528 2.19663 12.6139 2.47749L20.6139 8.69972C20.8575 8.88917 21 9.18048 21 9.48907V20Z"/></symbol><!-- home-5-line -->
@@ -62,9 +63,12 @@
 
 <div class="app" id="app">
   <aside class="app-sidebar" id="sidebar" aria-label="Menu principal">
-    <a class="app-sidebar__brand" href="#inicio">
-      <img class="app-logo-full" src="imagens/logo-white.png" alt="Nexus Investimentos" width="128" height="45" />
-      <img class="app-logo-mini" src="imagens/logo-white-mobile.png" alt="Nexus" width="34" height="28" />
+    <a class="app-sidebar__brand" href="#inicio" aria-label="Design system, página inicial">
+      <span class="app-brand-logo">
+        <img class="app-logo-full" src="imagens/logo-white.png" alt="" width="128" height="45" />
+        <img class="app-logo-mini" src="imagens/logo-white-mobile.png" alt="" width="34" height="28" />
+      </span>
+      <span class="app-brand-text"><span class="app-brand-mono" aria-hidden="true">DS</span><span class="app-brand-name">Design system</span></span>
     </a>
     <nav class="app-nav" aria-label="Seções do guia">
       <ul>
@@ -94,15 +98,12 @@
         </li>
       </ul>
     </nav>
-    <button type="button" class="app-sidebar__collapse" id="sidebar-collapse" aria-controls="sidebar" aria-expanded="true">
-      <svg class="i"><use href="#i-fold" /></svg><span>Recolher menu</span>
-    </button>
   </aside>
   <div class="app-scrim" id="scrim" hidden></div>
 
   <div class="app-main">
     <header class="app-header">
-      <button type="button" class="app-header__menu" id="sidebar-open" aria-controls="sidebar" aria-expanded="false" aria-label="Abrir menu"><svg class="i"><use href="#i-unfold" /></svg></button>
+      <button type="button" class="app-header__menu" id="sidebar-toggle" aria-controls="sidebar" aria-expanded="true" aria-label="Recolher menu" title="Recolher menu"><svg class="i"><use href="#i-menu" /></svg></button>
       <span class="app-header__system">Design system</span>
       <div class="g-env" role="group" aria-label="Ambiente (troca disponível só neste guia)">
         <div class="g-env__group">
@@ -470,29 +471,35 @@ formatarDecimal(1234567.1234567891) // 1.234.567,1234567891</pre>
       <header>
         <span class="g-eyebrow">Telas</span>
         <h2 id="t-layout">Layout padrão</h2>
-        <p class="g-lead">Todo sistema segue o mesmo esqueleto: menu lateral colapsável, cabeçalho com o usuário logado à direita e conteúdo com breadcrumb e título da página. Este guia usa o próprio layout: experimente recolher o menu no rodapé dele.</p>
+        <p class="g-lead">Todo sistema segue o mesmo esqueleto: menu lateral colapsável, cabeçalho com o usuário logado à direita e conteúdo com breadcrumb e título da página. Este guia usa o próprio layout: experimente recolher o menu pelo botão ☰ no cabeçalho, ao lado do menu.</p>
       </header>
       <div class="g-panel">
         <div class="g-wire" aria-hidden="true">
-          <div class="g-wire__side"><b>1</b><span>Menu lateral</span><small>Cor do ambiente + textura sidebar2.png</small></div>
-          <div class="g-wire__head"><b>2</b><span>Cabeçalho</span><small>Mesma cor do menu · usuário à direita</small><i class="g-wire__user">MC ▾</i></div>
+          <div class="g-wire__side"><b>1</b><span>Menu lateral</span><small>Cor do ambiente · logo e imagem de fundo opcionais</small></div>
+          <div class="g-wire__head"><b>2</b><span class="g-wire__burger">☰</span><span>Cabeçalho</span><small>Mesma cor do menu · usuário à direita</small><i class="g-wire__user">MC ▾</i></div>
           <div class="g-wire__body">
             <div class="g-wire__crumb"><b>3</b>Início / Movimentos / Transferências</div>
             <div class="g-wire__title"><b>4</b>Transferências<i>+ NOVA TRANSFERÊNCIA</i></div>
             <div class="g-wire__content"><b>5</b>Conteúdo</div>
           </div>
         </div>
+        <div class="g-options" role="group" aria-label="Opções do menu lateral">
+          <span class="g-label">Experimente as opções no menu deste guia</span>
+          <button type="button" class="g-option" role="switch" aria-checked="true" data-opt="menu-image"><span>Imagem de fundo no menu</span><span class="nx-switch" aria-hidden="true"></span></button>
+          <button type="button" class="g-option" role="switch" aria-checked="true" data-opt="brand-logo"><span>Logo Nexus no menu e no login</span><span class="nx-switch" aria-hidden="true"></span></button>
+        </div>
       </div>
       <div class="g-grid-2">
         <div class="g-panel">
           <h3>1 · Menu lateral</h3>
           <ul class="g-rules">
-            <li>Cor sólida <code>--nx-menu</code> do ambiente (DEV #14392C, HML #342048, PRD #06253A), igual em todos os sistemas e nos dois temas, com a textura <code>imagens/sidebar2.png</code> por cima.</li>
-            <li>Logo branco no topo (<code>logo-white.png</code>); recolhido, só o símbolo (<code>logo-white-mobile.png</code>).</li>
+            <li>Cor sólida <code>--nx-menu</code> do ambiente (DEV #14392C, HML #342048, PRD #06253A), igual em todos os sistemas e nos dois temas.</li>
+            <li><b>Imagem de fundo opcional:</b> a textura <code>imagens/sidebar2.png</code> só aparece com <code>data-menu-image="on"</code> no <code>&lt;html&gt;</code>. Sem o atributo, fica só a cor sólida.</li>
+            <li><b>Logo opcional:</b> use o logo próprio do sistema (<code>data-brand-logo="own"</code>); se não houver, o logo Nexus é opcional (<code>"nexus"</code>). Sem logo (padrão), o topo mostra as iniciais e o nome do sistema.</li>
             <li>Expandido: 256 px, ícone + texto, subitens abaixo do grupo. Recolhido: 72 px, só ícones, com nome no tooltip.</li>
-            <li>Botão "Recolher menu" no rodapé do menu. A escolha fica salva.</li>
+            <li>Recolher e expandir: botão hambúrguer (<code>ri-menu-line</code>) no início do cabeçalho, colado ao menu. A escolha fica salva.</li>
             <li>Item ativo: fundo <code>--nx-menu-active</code>, faixa lateral branca e texto em negrito.</li>
-            <li>Abaixo de 900 px, o menu sai da tela e abre por cima do conteúdo pelo botão no cabeçalho.</li>
+            <li>Abaixo de 900 px, o mesmo botão abre o menu como gaveta por cima do conteúdo.</li>
           </ul>
         </div>
         <div class="g-panel">
@@ -518,11 +525,11 @@ formatarDecimal(1234567.1234567891) // 1.234.567,1234567891</pre>
       <header>
         <span class="g-eyebrow">Telas</span>
         <h2 id="t-login">Tela de login</h2>
-        <p class="g-lead">Todo login é feito com a conta Google corporativa. A tela é dividida em duas: à esquerda o nome do sistema e a marca Nexus; à direita o box de login.</p>
+        <p class="g-lead">Todo login é feito com a conta Google corporativa. A tela é dividida em duas: à esquerda o nome do sistema e o logo (opcional, como no menu); à direita o box de login.</p>
       </header>
       <div class="nx-login" role="region" aria-label="Exemplo de tela de login">
         <div class="nx-login__brand">
-          <img src="imagens/logo-white.png" alt="Nexus Investimentos" width="180" height="64" />
+          <img class="nx-login__brandlogo" src="imagens/logo-white.png" alt="Nexus Investimentos" width="180" height="64" />
           <div><span class="nx-login__system">Gestão de Carteiras</span><small>Sistemas Nexus</small></div>
         </div>
         <div class="nx-login__side">
@@ -539,8 +546,8 @@ formatarDecimal(1234567.1234567891) // 1.234.567,1234567891</pre>
       <div class="g-panel">
         <ul class="g-rules">
           <li>Só login com Google (OAuth do Google Workspace). Não há usuário e senha próprios, cadastro nem "esqueci a senha".</li>
-          <li>Esquerda: fundo <code>--nx-menu</code> com a textura, logo branco e o nome do sistema em destaque. Direita: fundo <code>--nx-canvas</code> com o box centralizado (cartão de 400 px).</li>
-          <li>O box tem o logo colorido, o título "Entrar", a orientação da conta e um único botão ENTRAR COM GOOGLE.</li>
+          <li>Esquerda: fundo <code>--nx-menu</code> (com a textura só se o sistema ligou a imagem de fundo), logo branco opcional e o nome do sistema em destaque. Direita: fundo <code>--nx-canvas</code> com o box centralizado (cartão de 400 px).</li>
+          <li>O box tem o logo colorido (se o sistema usa logo), o título "Entrar", a orientação da conta e um único botão ENTRAR COM GOOGLE.</li>
           <li>Durante o redirecionamento, o botão fica desabilitado com "ENTRANDO". Conta fora do domínio mostra o erro no box: "Use uma conta @nexus.com.br."</li>
           <li>No celular, a marca vira uma faixa no topo e o box ocupa o resto da tela.</li>
           <li>O lado da marca segue a cor do menu do ambiente; em DEV e HML, o selo do ambiente aparece no canto do box.</li>

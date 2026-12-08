@@ -39,16 +39,28 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 .app-sidebar {
   position: sticky; top: 0; height: 100vh; z-index: var(--nx-z-sidebar);
-  display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+  display: grid; grid-template-rows: auto minmax(0, 1fr);
   background: var(--nx-menu) var(--nx-menu-texture) center bottom / cover no-repeat;
   color: var(--nx-on-menu); overflow: hidden;
   padding-top: env(safe-area-inset-top, 0px);
   padding-left: env(safe-area-inset-left, 0px);
 }
-.app-sidebar__brand { display: flex; align-items: center; height: var(--nx-header-height); padding: 0 20px; border-bottom: 1px solid rgb(255 255 255 / 10%); }
+.app-sidebar__brand { display: flex; align-items: center; height: var(--nx-header-height); padding: 0 20px; border-bottom: 1px solid rgb(255 255 255 / 10%); color: var(--nx-on-menu); text-decoration: none; min-width: 0; }
 .app-sidebar__brand img { display: block; height: auto; }
+.app-brand-logo { display: contents; }
 .app-logo-full { width: 128px; }
 .app-logo-mini { width: 34px; display: none !important; }
+/* Sem logo: iniciais + nome do sistema */
+.app-brand-text { display: none; align-items: center; gap: var(--nx-space-3); min-width: 0; }
+.app-brand-mono { flex: none; width: 36px; height: 36px; border-radius: var(--nx-radius); display: grid; place-items: center; background: rgb(255 255 255 / 14%); border: 1px solid rgb(255 255 255 / 28%); font: 700 0.875rem/1 var(--nx-font); letter-spacing: 0.04em; }
+.app-brand-name { font: var(--nx-heading-sm); font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:root:not([data-brand-logo="nexus"]):not([data-brand-logo="own"]) .app-brand-logo { display: none; }
+:root:not([data-brand-logo="nexus"]):not([data-brand-logo="own"]) .app-brand-text { display: flex; }
+:root:not([data-brand-logo="nexus"]):not([data-brand-logo="own"]) .nx-login__brandlogo, :root:not([data-brand-logo="nexus"]):not([data-brand-logo="own"]) .nx-login__logo { display: none; }
+@media (min-width: 901px) {
+  /* nome já aparece no topo do menu: não repete no cabeçalho */
+  :root:not([data-brand-logo="nexus"]):not([data-brand-logo="own"]) .app:not(.is-collapsed) .app-header__system { visibility: hidden; }
+}
 .app-nav { overflow-y: auto; padding: var(--nx-space-3) var(--nx-space-2); scrollbar-width: thin; }
 .app-nav ul { list-style: none; margin: 0; padding: 0; }
 .app-nav__group + .app-nav__group { margin-top: 2px; }
@@ -64,21 +76,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .app-nav__item:hover, .app-nav__sub a:hover { background: var(--nx-menu-hover); color: var(--nx-on-menu); }
 .app-nav__sub a[aria-current="true"] { background: var(--nx-menu-active); color: var(--nx-on-menu); font-weight: 600; }
 .app-nav__sub a[aria-current="true"]::before, .app-nav__item.is-active::before { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 3px; border-radius: 2px; background: var(--nx-on-menu); }
-.app-nav a:focus-visible, .app-sidebar button:focus-visible { outline-color: var(--nx-on-menu); outline-offset: -2px; }
-.app-sidebar__collapse {
-  display: flex; align-items: center; gap: var(--nx-space-3); min-height: 48px; padding: 0 22px; margin: 0;
-  background: transparent; border: 0; border-top: 1px solid rgb(255 255 255 / 10%); color: var(--nx-menu-muted);
-  font: var(--nx-label); cursor: pointer; text-align: left; white-space: nowrap;
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-.app-sidebar__collapse:hover { color: var(--nx-on-menu); background: var(--nx-menu-hover); }
+.app-nav a:focus-visible, .app-sidebar__brand:focus-visible { outline-color: var(--nx-on-menu); outline-offset: -2px; }
+.app-nav { padding-bottom: max(var(--nx-space-3), env(safe-area-inset-bottom, 0px)); }
 
 /* recolhido: só ícones */
-.app.is-collapsed .app-logo-full, .app.is-collapsed .app-nav__item span, .app.is-collapsed .app-nav__sub, .app.is-collapsed .app-sidebar__collapse span { display: none; }
+.app.is-collapsed .app-logo-full, .app.is-collapsed .app-nav__item span, .app.is-collapsed .app-nav__sub, .app.is-collapsed .app-brand-name { display: none; }
 .app.is-collapsed .app-logo-mini { display: block !important; }
 .app.is-collapsed .app-sidebar__brand { justify-content: center; padding: 0; }
 .app.is-collapsed .app-nav__item { justify-content: center; padding: 0; }
-.app.is-collapsed .app-sidebar__collapse { justify-content: center; padding-left: 0; padding-right: 0; }
 
 .app-main { min-width: 0; display: flex; flex-direction: column; }
 .app-header {
@@ -88,7 +93,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   background: var(--nx-header); color: var(--nx-on-header);
   transition: background var(--nx-duration-fast) var(--nx-ease);
 }
-.app-header__menu { display: none; width: 40px; height: 40px; place-items: center; border: 0; border-radius: var(--nx-radius); background: transparent; color: inherit; cursor: pointer; }
+.app-header__menu { display: grid; flex: none; width: 40px; height: 40px; margin-left: -12px; place-items: center; border: 0; border-radius: var(--nx-radius); background: transparent; color: inherit; cursor: pointer; }
+.app-header__menu svg.i { width: var(--nx-icon-lg); height: var(--nx-icon-lg); }
 .app-header__menu:hover { background: rgb(255 255 255 / 12%); }
 .app-header__system { font: var(--nx-heading-sm); font-size: 1rem; margin-right: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .app-header :focus-visible { outline-color: var(--nx-on-header); }
@@ -528,6 +534,12 @@ fieldset.nx-field legend { padding: 0; margin-bottom: var(--nx-space-1); }
 .g-wire__side small, .g-wire__head small { opacity: 0.8; }
 .g-wire__head { background: var(--nx-header); color: var(--nx-on-header); display: flex; align-items: center; gap: 8px; padding: 0 var(--nx-space-4); }
 .g-wire__head small { margin-right: auto; }
+.g-wire__burger { font-size: 1rem; line-height: 1; opacity: 0.9; }
+/* Opções do menu (só no guia) */
+.g-options { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nx-space-2) var(--nx-space-4); margin-top: var(--nx-space-4); padding-top: var(--nx-space-4); border-top: 1px solid var(--nx-divider); }
+.g-options .g-label { flex-basis: 100%; }
+.g-option { display: inline-flex; align-items: center; gap: var(--nx-space-3); min-height: 44px; padding: 0 var(--nx-space-3); border: 1px solid var(--nx-control-border); border-radius: var(--nx-radius); background: var(--nx-surface); color: var(--nx-text); font: var(--nx-body); cursor: pointer; }
+.g-option:hover { background: var(--nx-subtle); }
 .g-wire__user { font-style: normal; background: rgb(255 255 255 / 15%); padding: 4px 10px; border-radius: var(--nx-radius-pill); }
 .g-wire__body { background: var(--nx-canvas); padding: var(--nx-space-4); display: grid; gap: var(--nx-space-2); align-content: start; }
 .g-wire__crumb { color: var(--nx-muted); display: flex; align-items: center; }
@@ -565,10 +577,9 @@ fieldset.nx-field legend { padding: 0; margin-bottom: var(--nx-space-1); }
   .app, .app.is-collapsed { grid-template-columns: minmax(0, 1fr); }
   .app-sidebar { position: fixed; left: 0; top: 0; bottom: 0; width: 280px; height: auto; transform: translateX(-100%); transition: transform var(--nx-duration-modal) var(--nx-ease); visibility: hidden; }
   .app.is-open .app-sidebar { transform: none; visibility: visible; box-shadow: var(--nx-shadow-overlay); }
-  .app.is-collapsed .app-logo-full, .app.is-collapsed .app-nav__item span, .app.is-collapsed .app-nav__sub { display: revert; }
+  .app.is-collapsed .app-logo-full, .app.is-collapsed .app-nav__item span, .app.is-collapsed .app-nav__sub, .app.is-collapsed .app-brand-name { display: revert; }
   .app.is-collapsed .app-logo-mini { display: none !important; }
-  .app-sidebar__collapse { display: none; }
-  .app-header__menu { display: grid; margin-left: -8px; }
+  .app-header__menu { margin-left: -8px; }
   .app-header { padding-left: max(16px, env(safe-area-inset-left, 0px)); }
   .nx-filter__form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .g-verb { grid-template-columns: repeat(2, minmax(0, 1fr)); }
